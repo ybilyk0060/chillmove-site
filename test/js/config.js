@@ -1,7 +1,7 @@
 // Every switch and outside value of the funnel lives here.
 export const CONFIG = {
   name: 'Chill Move',
-  supportEmail: '', // [SUPPORT_EMAIL] — owner
+  supportEmail: 'support@chill-move.com', // forwards to the owner (mail redirect of the domain at the registrar)
   minIos: 16,
   stores: {
     ios: { url: '', live: false, providerToken: '' }, // fill after Apple approves
