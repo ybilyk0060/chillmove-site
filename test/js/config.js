@@ -18,5 +18,5 @@ export const CONFIG = {
   legal: { privacy: 'https://chill-move.com/test/privacy.html', terms: 'https://chillmove-f6de7.web.app/terms/', impressum: '' },
   camera: false,
   langs: ['en', 'de'],
-  analytics: { posthogKey: '', posthogHost: 'https://eu.i.posthog.com', pixelId: '3030902453936918', capiUrl: '' },
+  analytics: { posthogKey: 'phc_AfhhsP7znm7dZiNtsycEcsq8R6qhMcqjdUaLb9vY72yn', posthogHost: 'https://eu.i.posthog.com', pixelId: '3030902453936918', capiUrl: '' },
 };

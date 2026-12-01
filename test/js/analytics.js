@@ -2,7 +2,7 @@
 // Never answers about the child. With no keys in CONFIG nothing is loaded and nothing is sent.
 import { CONFIG } from './config.js';
 
-export const SAFE = ['q', 'n', 'store', 'via', 'lang', 'device', 'in_app', 'live',
+export const SAFE = ['site', 'q', 'n', 'store', 'via', 'lang', 'device', 'in_app', 'live',
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 const META = { open: 'PageView', quiz_start: 'ViewContent', quiz_complete: 'Lead' };
 const CAPI = ['quiz_complete', 'store_click'];
@@ -38,13 +38,20 @@ function loadPosthog() {
   s.async = true;
   s.src = A.posthogHost.replace('.i.posthog.com', '-assets.i.posthog.com') + '/static/array.js';
   s.onload = () => {
+    // Cookieless for everyone: PostHog keeps nothing in the browser and builds no person profiles,
+    // so it needs no consent banner. The project setting "Enable cookieless tracking" must be on.
     window.posthog.init(A.posthogKey, {
       api_host: A.posthogHost,
+      cookieless_mode: 'always',
+      person_profiles: 'never',
       autocapture: false,
       capture_pageview: false,
-      disable_session_recording: !consent,
-      persistence: consent ? 'localStorage+cookie' : 'memory',
-      ...(consent ? {} : { cookieless_mode: 'always' }),
+      capture_pageleave: false,
+      capture_dead_clicks: false,
+      capture_exceptions: false,
+      capture_performance: false,
+      disable_session_recording: true,
+      disable_surveys: true,
     });
     queue.forEach(([n, p]) => window.posthog.capture(n, p));
     queue = [];
@@ -66,7 +73,7 @@ function loadPixel() {
 }
 
 export function initAnalytics(props, lang, askConsent) {
-  base = clean(props);
+  base = clean({ site: 'chill-move-test', ...props }); // the PostHog project is shared with the owner's other sites
   if (!A.posthogKey && !A.pixelId) return;
   if (!needsConsent(undefined, lang)) consent = true;
   else if (store('cm_consent') === '1') consent = true;
