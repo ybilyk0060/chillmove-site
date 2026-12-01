@@ -4,9 +4,10 @@ import { detect } from './env.js';
 import { initAnalytics, track } from './analytics.js';
 import en from './i18n/en.js';
 import de from './i18n/de.js';
+import uk from './i18n/uk.js';
 import ru from './i18n/ru.js';
 
-const DICT = { en, de, ru };
+const DICT = { en, de, uk, ru };
 const REVIEW = ['ru']; // owner's review copy: only by ?lang=, never saved or detected
 const root = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -23,7 +24,8 @@ function pickLang() {
   if (CONFIG.langs.includes(q)) { ls.set('cm_lang', q); return q; }
   const saved = ls.get('cm_lang');
   if (CONFIG.langs.includes(saved)) return saved;
-  return (navigator.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
+  const nav = (navigator.language || 'en').toLowerCase().slice(0, 2);
+  return CONFIG.langs.includes(nav) ? nav : 'en';
 }
 const lang = pickLang();
 const T = DICT[lang];
@@ -60,19 +62,22 @@ function save() {
 const utm = {};
 for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (params.get(k)) utm[k] = params.get(k).slice(0, 80);
 const device = E.ios ? 'ios' : E.android ? 'android' : 'desktop';
-const price = CONFIG.prices[/^Europe\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'eur' : 'usd'];
+const price = CONFIG.prices[lang === 'uk' ? 'ua' : /^Europe\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'eur' : 'usd'];
 const trialVars = { days: CONFIG.trial.days, year: price.year, month: price.month, v: CONFIG.minIos };
 
 // ---- shared pieces ----
 const brand = () => el('div', { class: 'brand' }, el('img', { src: 'img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name);
 function footer() {
-  const other = lang === 'en' ? 'de' : 'en';
-  const p = new URLSearchParams(location.search); p.set('lang', other);
   const l = (href, text) => el('a', { href, rel: 'noopener' }, text);
+  // The other public languages; the page keeps its place in the test.
+  const others = CONFIG.langs.filter((x) => x !== lang).map((x) => {
+    const p = new URLSearchParams(location.search); p.set('lang', x);
+    return [' · ', el('a', { href: '?' + p.toString(), lang: x }, CONFIG.langNames[x])];
+  });
   return el('footer', { class: 'links' },
     l(CONFIG.legal.privacy, T.foot.privacy), ' · ', l(CONFIG.legal.terms, T.foot.terms),
     CONFIG.legal.impressum && [' · ', l(CONFIG.legal.impressum, T.foot.impressum)],
-    ' · ', el('a', { href: '?' + p.toString() }, T.foot.other));
+    ...others.flat());
 }
 function screen(cls, body, foot) {
   root.replaceChildren(el('main', { class: 'screen ' + cls }, el('div', { class: 'pad' }, body), foot && el('div', { class: 'foot' }, foot)));

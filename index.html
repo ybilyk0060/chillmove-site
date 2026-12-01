@@ -73,6 +73,7 @@
 // The home page reuses the texts and numbers of the test, so the two never drift apart.
 import en from './test/js/i18n/en.js';
 import de from './test/js/i18n/de.js';
+import uk from './test/js/i18n/uk.js';
 import { CONFIG } from './test/js/config.js';
 import { CHILLIKI, QUESTIONS } from './test/js/quiz.js';
 import { initAnalytics, track } from './test/js/analytics.js';
@@ -80,60 +81,86 @@ import { initAnalytics, track } from './test/js/analytics.js';
 const OWN = {
   en: {
     navCta: 'Take the test',
-    sub: 'Chill Move is a family app for screen time. You set the limit and a weekly allowance of Chilliki. Your child earns more by moving and doing tasks, and decides what they go to.',
+    sub: 'Chill Move is a family screen-time app. You set the limit and a weekly allowance of Chilliki. Your child earns more by moving and doing tasks, and decides what to spend them on.',
     cta: 'Take the test for parents',
     how: 'How it works',
     soon: 'Coming soon to the App Store and Google Play',
     painH: 'Sound familiar?',
-    pains: ['“Five more minutes!” every evening', 'You are the one who always says no', 'Chores and homework after the tenth reminder'],
-    featH: 'What is inside',
+    pains: ['“Five more minutes!” every evening', 'You’re always the one saying no', 'Chores and homework only after the tenth reminder'],
+    featH: 'What’s inside',
     feats: [
       ['⏱️', 'A limit the app announces', 'You set the main time for each day. When it is up, the app says so, not you.'],
       ['🪙', 'Chilliki of their own', 'A weekly allowance with no conditions, plus what your child earns. Theirs to spend or to save.'],
       ['🏃', 'Missions with the camera', 'A short exercise mission each day. The camera counts reps on the phone. Video never leaves the phone and is not saved.'],
-      ['✅', 'Tasks from you', 'Tidy the room, pack the school bag. Your child marks it done, you confirm, the Chilliki arrive.'],
-      ['🎁', 'Rewards with a price', 'Ice cream, picking the movie, a trip to the cinema. You make the list and hand the rewards over yourself.'],
+      ['✅', 'Tasks from you', 'Tidy the room, pack the school bag. Your child marks it as done, you confirm, and the Chilliki arrive.'],
+      ['🎁', 'Rewards with set prices', 'Ice cream, picking the movie, a trip to the cinema. You make the list and give the rewards yourself.'],
       ['🎯', 'A family goal', 'The whole family saves Chilliki for one thing to do together.'],
     ],
     priceH: 'Price',
     free: 'There is a free plan. Chill Move Family is the full version.',
     sees: 'What Chill Move sees',
-    seesText: 'Only which apps are open and for how many minutes. No location, no messages, no browser history. Camera video is not stored.',
+    seesText: 'Only which apps are used and for how long. No location, no messages, no browser history. Camera video is not saved.',
     endH: 'Start with the test',
     endSub: '{n} questions about your family. You get a plan for the first week: rules and Chilliki.',
     contact: 'Questions',
   },
   de: {
     navCta: 'Zum Test',
-    sub: 'Chill Move ist eine Familien-App für die Bildschirmzeit. Sie legen das Limit und einen Wochenvorrat an Chilliki fest. Ihr Kind verdient mit Bewegung und Aufgaben dazu und entscheidet selbst, wofür.',
+    sub: 'Chill Move ist eine Familien-App für die Bildschirmzeit. Sie legen das Limit und einen Wochenvorrat an Chilliki fest. Ihr Kind verdient mit Bewegung und Aufgaben dazu und entscheidet selbst, wofür es sie nutzt.',
     cta: 'Zum Test für Eltern',
     how: 'So funktioniert es',
     soon: 'Bald im App Store und bei Google Play',
     painH: 'Kommt Ihnen das bekannt vor?',
-    pains: ['Jeden Abend „Noch fünf Minuten!“', 'Sie sind es, die immer Nein sagen müssen', 'Aufgaben und Hausaufgaben erst nach der zehnten Erinnerung'],
+    pains: ['Jeden Abend „Noch fünf Minuten!“', 'Immer müssen Sie Nein sagen', 'Aufgaben und Hausaufgaben erst nach der zehnten Erinnerung'],
     featH: 'Was in der App steckt',
     feats: [
       ['⏱️', 'Ein Limit, das die App ansagt', 'Sie legen die Grundzeit für jeden Tag fest. Ist sie um, sagt das die App, nicht Sie.'],
-      ['🪙', 'Eigene Chilliki', 'Ein Wochenvorrat ohne Bedingungen und dazu, was Ihr Kind verdient. Ausgeben oder sparen, das entscheidet Ihr Kind.'],
+      ['🪙', 'Eigene Chilliki', 'Ein Wochenvorrat ohne Bedingungen, dazu das, was Ihr Kind verdient. Ausgeben oder sparen, das entscheidet Ihr Kind.'],
       ['🏃', 'Missionen mit der Kamera', 'Jeden Tag eine kurze Bewegungsmission. Die Kamera zählt mit. Das Video bleibt auf dem Handy und wird nicht gespeichert.'],
-      ['✅', 'Aufgaben von Ihnen', 'Zimmer aufräumen, Schulranzen packen. Ihr Kind meldet es als erledigt, Sie bestätigen, die Chilliki kommen.'],
-      ['🎁', 'Wünsche mit Preis', 'Eis, den Film aussuchen, Kino. Sie legen die Liste an und übergeben die Wünsche selbst.'],
+      ['✅', 'Aufgaben von Ihnen', 'Zimmer aufräumen, Schulranzen packen. Ihr Kind meldet die Aufgabe als erledigt, Sie bestätigen, die Chilliki kommen.'],
+      ['🎁', 'Wünsche mit Preis', 'Eis, den Film aussuchen, Kino. Sie legen die Liste an und erfüllen die Wünsche selbst.'],
       ['🎯', 'Ein Familienziel', 'Die ganze Familie spart Chilliki für etwas Gemeinsames.'],
     ],
     priceH: 'Preis',
     free: 'Es gibt einen kostenlosen Tarif. Chill Move Family ist die Vollversion.',
     sees: 'Was Chill Move sieht',
-    seesText: 'Nur, welche Apps geöffnet sind und wie viele Minuten. Kein Standort, keine Nachrichten, kein Browserverlauf. Kamera-Videos werden nicht gespeichert.',
+    seesText: 'Nur, welche Apps geöffnet sind und wie lange. Kein Standort, keine Nachrichten, kein Browserverlauf. Kamera-Videos werden nicht gespeichert.',
     endH: 'Beginnen Sie mit dem Test',
     endSub: '{n} Fragen zu Ihrer Familie. Sie bekommen einen Plan für die erste Woche: Regeln und Chilliki.',
     contact: 'Fragen',
+  },
+  uk: {
+    navCta: 'Пройти тест',
+    sub: 'Chill Move — сімейний застосунок для екранного часу. Ви задаєте ліміт і запас чіліків на тиждень. Дитина заробляє більше рухом і завданнями та сама вирішує, на що їх витратити.',
+    cta: 'Пройти тест для батьків',
+    how: 'Як це працює',
+    soon: 'Скоро в App Store і Google Play',
+    painH: 'Знайомо?',
+    pains: ['«Ну ще п’ять хвилин!» щовечора', 'Саме вам завжди доводиться казати «ні»', 'Хатні справи й уроки лише після десятого нагадування'],
+    featH: 'Що всередині',
+    feats: [
+      ['⏱️', 'Ліміт, про який каже застосунок', 'Ви задаєте основний час на кожен день. Коли він виходить, про це каже застосунок, а не ви.'],
+      ['🪙', 'Власні чіліки', 'Запас на тиждень без умов і те, що дитина заробила. Витратити чи зібрати, вирішує вона.'],
+      ['🏃', 'Місії з камерою', 'Щодня коротка місія з вправ. Камера рахує повтори на телефоні. Відео не залишає телефон і не зберігається.'],
+      ['✅', 'Завдання від вас', 'Прибрати в кімнаті, зібрати рюкзак. Дитина позначає, що зробила, ви підтверджуєте, чіліки надходять.'],
+      ['🎁', 'Нагороди з ціною', 'Морозиво, обрати фільм, похід у кіно. Ви складаєте список і вручаєте нагороди самі.'],
+      ['🎯', 'Ціль родини', 'Уся родина збирає чіліки на одну спільну справу.'],
+    ],
+    priceH: 'Ціна',
+    free: 'Є безкоштовний тариф. Chill Move Family — повна версія.',
+    sees: 'Що бачить Chill Move',
+    seesText: 'Лише які застосунки відкриті й скільки часу. Жодної геолокації, листування чи історії браузера. Відео з камери не зберігається.',
+    endH: 'Почніть із тесту',
+    endSub: '{n} запитань про вашу родину. Ви отримаєте план на перший тиждень: правила й чіліки.',
+    contact: 'Запитання',
   },
 };
 
 const params = new URLSearchParams(location.search);
 const q = params.get('lang');
-const lang = ['en', 'de'].includes(q) ? q : (navigator.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
-const T = { en, de }[lang], O = OWN[lang];
+const nav = (navigator.language || 'en').toLowerCase().slice(0, 2);
+const lang = CONFIG.langs.includes(q) ? q : CONFIG.langs.includes(nav) ? nav : 'en';
+const T = { en, de, uk }[lang], O = OWN[lang];
 document.documentElement.lang = lang;
 document.title = T.title;
 
@@ -149,7 +176,7 @@ function el(tag, attrs = {}, ...kids) {
 }
 const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 
-const price = CONFIG.prices[/^Europe\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'eur' : 'usd'];
+const price = CONFIG.prices[lang === 'uk' ? 'ua' : /^Europe\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'eur' : 'usd'];
 const vars = {
   allowance: CHILLIKI.allowance, perAction: CHILLIKI.perAction, perDay: CHILLIKI.perDay, block: CHILLIKI.block,
   days: CONFIG.trial.days, year: price.year, month: price.month, v: CONFIG.minIos, n: QUESTIONS.length,
@@ -190,7 +217,7 @@ document.getElementById('app').replaceChildren(el('main', { cls: 'lp' },
   el('header', { cls: 'top' },
     el('div', { cls: 'brand' }, el('img', { src: 'test/img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name),
     el('nav', {},
-      el('a', { href: '?lang=' + (lang === 'en' ? 'de' : 'en') }, T.foot.other),
+      CONFIG.langs.filter((x) => x !== lang).map((x) => el('a', { href: '?lang=' + x, lang: x }, x.toUpperCase())),
       el('a', { cls: 'btn', href: test, onclick: () => track('home_cta_click', { via: 'top' }) }, O.navCta))),
 
   el('section', { cls: 'hero2' },
