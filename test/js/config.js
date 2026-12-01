@@ -16,7 +16,8 @@ export const CONFIG = {
   },
   // Privacy: the site's own page (it links to the app's policy). Terms: the app's page, the one the stores link to.
   // Impressum: empty until impressum.html has the postal address; then 'https://chill-move.com/test/impressum.html'.
-  legal: { privacy: 'https://chill-move.com/test/privacy.html', terms: 'https://chillmove-f6de7.web.app/terms/', impressum: 'https://chill-move.com/test/impressum.html' },
+  legal: { privacy: 'https://chill-move.com/test/privacy.html', terms: 'https://chill-move.com/terms.html', impressum: 'https://chill-move.com/test/impressum.html',
+    pricing: 'https://chill-move.com/pricing.html', refund: 'https://chill-move.com/refund.html' },
   camera: false,
   langs: ['en', 'de', 'uk'],
   langNames: { en: 'English', de: 'Deutsch', uk: 'Українська' },

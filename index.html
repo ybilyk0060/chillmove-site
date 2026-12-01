@@ -211,6 +211,7 @@ const say = (x, n) => el('div', { cls: 'talk' },
 const legal = [
   el('a', { href: CONFIG.legal.privacy }, T.foot.privacy), ' · ', el('a', { href: CONFIG.legal.terms }, T.foot.terms),
   CONFIG.legal.impressum && [' · ', el('a', { href: CONFIG.legal.impressum }, T.foot.impressum)],
+  ' · ', el('a', { href: CONFIG.legal.pricing }, 'Pricing'), ' · ', el('a', { href: CONFIG.legal.refund }, 'Refunds'),
 ];
 
 document.getElementById('app').replaceChildren(el('main', { cls: 'lp' },
