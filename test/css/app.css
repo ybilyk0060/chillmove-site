@@ -133,3 +133,5 @@ h3{font-size:18px;line-height:1.14;font-weight:600}
 .final .terms{margin-top:10px}
 @media (max-height:700px){.hero{min-height:118px;max-height:128px;padding:8px 10px 6px}.hero img{width:30%}.bub{font-size:13px;padding:6px 10px}.bubs{gap:5px}.gets li{margin-top:5px}.gets span{width:28px;height:28px;font-size:15px}.land h1{margin-top:12px}.land .tiny{display:none}}
 @media (prefers-reduced-motion:reduce){.bub{opacity:1}.bubs.go .bub{animation:none}}
+
+.card.web{background:var(--cm-green-tint)}.web .btn{background:var(--cm-green);color:#0B3D1E}.price .web{margin-top:16px;padding-top:12px;border-top:1px solid var(--cm-stroke)}

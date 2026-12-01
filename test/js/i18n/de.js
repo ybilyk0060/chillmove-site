@@ -146,6 +146,7 @@ export default {
     soonIos: 'Bald im App Store',
     soonAndroid: 'Bald bei Google Play',
     desktop: 'Öffnen Sie diese Seite auf Ihrem Handy, um die App zu installieren.',
+    web: { title: 'Günstiger auf der Website: {webYear} pro Jahr', cta: 'Auf der Website starten', note: '{days} Tage kostenlos, danach {webYear} pro Jahr. Nach der Zahlung bekommen Sie einen Link: Öffnen Sie ihn auf dem Handy, auf dem Chill Move installiert ist.' },
     faqH: 'Fragen',
     faq: [
       { q: 'Sind Chilliki Geld?', a: 'Nein. Man kann sie nicht kaufen, und sie werden nie von selbst zu Geld. Die Wünsche versprechen und erfüllen Sie selbst.' },

@@ -63,7 +63,7 @@ const utm = {};
 for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (params.get(k)) utm[k] = params.get(k).slice(0, 80);
 const device = E.ios ? 'ios' : E.android ? 'android' : 'desktop';
 const price = CONFIG.prices[lang === 'uk' ? 'ua' : /^Europe\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'eur' : 'usd'];
-const trialVars = { days: CONFIG.trial.days, year: price.year, month: price.month, v: CONFIG.minIos };
+const trialVars = { days: CONFIG.trial.days, year: price.year, month: price.month, v: CONFIG.minIos, webYear: CONFIG.webPay.year };
 
 // ---- shared pieces ----
 const brand = () => el('div', { class: 'brand' }, el('img', { src: 'img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name);
@@ -263,6 +263,11 @@ function result() {
     storeButtons(),
     el('p', { class: 'terms' }, fmt(T.fin.terms, trialVars)),
     el('p', { class: 'small' }, fmt(T.fin.small, trialVars)),
+    // The same plan paid on the website, cheaper than in the stores.
+    CONFIG.webPay.live && el('div', { class: 'card web' },
+      el('h3', {}, fmt(T.fin.web.title, trialVars)),
+      el('a', { class: 'btn', href: CONFIG.webPay.url, rel: 'noopener', onclick: () => track('web_pay_click', { via: 'result' }) }, T.fin.web.cta),
+      el('p', { class: 'small' }, fmt(T.fin.web.note, trialVars))),
     E.desktop && el('p', { class: 'small' }, T.fin.desktop),
     el('h3', { class: 'faqh' }, T.fin.faqH),
     T.fin.faq.map((f) => el('details', { class: 'card faq' }, el('summary', {}, f.q), el('p', { class: 'body' }, fmt(f.a, trialVars)))),
