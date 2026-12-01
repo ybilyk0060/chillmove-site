@@ -55,6 +55,7 @@ function loadPosthog() {
 function loadPixel() {
   if (!A.pixelId || window.fbq || !consent) return;
   const n = (window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); });
+  if (!window._fbq) window._fbq = n; // as in Meta's own snippet; without it the library reports a version conflict
   n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
   const s = document.createElement('script');
   s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js';
