@@ -1,0 +1,312 @@
+import { CONFIG } from './config.js';
+import { QUESTIONS, MID_AFTER, HOW_AFTER, CHILLIKI, score, isComplete, encode, decode, storeUrl } from './quiz.js';
+import { detect } from './env.js';
+import { initAnalytics, track } from './analytics.js';
+import en from './i18n/en.js';
+import de from './i18n/de.js';
+import ru from './i18n/ru.js';
+
+const DICT = { en, de, ru };
+const REVIEW = ['ru']; // owner's review copy: only by ?lang=, never saved or detected
+const root = document.getElementById('app');
+const params = new URLSearchParams(location.search);
+const E = detect();
+
+const ls = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
+};
+
+function pickLang() {
+  const q = params.get('lang');
+  if (REVIEW.includes(q)) return q;
+  if (CONFIG.langs.includes(q)) { ls.set('cm_lang', q); return q; }
+  const saved = ls.get('cm_lang');
+  if (CONFIG.langs.includes(saved)) return saved;
+  return (navigator.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
+}
+const lang = pickLang();
+const T = DICT[lang];
+const pubLang = CONFIG.langs.includes(lang) ? lang : 'en'; // store screenshots exist only in public languages
+document.documentElement.lang = lang;
+document.title = T.title;
+
+const fmt = (s, v = {}) => s.replace(/\{(\w+)\}/g, (_, k) => (v[k] ?? ''));
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) n.append(c);
+  return n;
+}
+
+// ---- state ----
+let answers = decode(params.get('s') ?? ls.get('cm_answers2') ?? '');
+let started = answers.length > 0;
+const seen = { [MID_AFTER]: answers.length > MID_AFTER, [HOW_AFTER]: answers.length > HOW_AFTER }; // screens between questions
+let loaded = isComplete(answers); // a full link opens the result at once
+
+function save() {
+  ls.set('cm_answers2', encode(answers));
+  const p = new URLSearchParams(location.search);
+  answers.length ? p.set('s', encode(answers)) : p.delete('s');
+  const qs = p.toString();
+  history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+}
+
+const utm = {};
+for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (params.get(k)) utm[k] = params.get(k).slice(0, 80);
+const device = E.ios ? 'ios' : E.android ? 'android' : 'desktop';
+const price = CONFIG.prices[/^Europe\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'eur' : 'usd'];
+const trialVars = { days: CONFIG.trial.days, year: price.year, month: price.month, v: CONFIG.minIos };
+
+// ---- shared pieces ----
+const brand = () => el('div', { class: 'brand' }, el('img', { src: 'img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name);
+function footer() {
+  const other = lang === 'en' ? 'de' : 'en';
+  const p = new URLSearchParams(location.search); p.set('lang', other);
+  const l = (href, text) => el('a', { href, rel: 'noopener' }, text);
+  return el('footer', { class: 'links' },
+    l(CONFIG.legal.privacy, T.foot.privacy), ' · ', l(CONFIG.legal.terms, T.foot.terms),
+    CONFIG.legal.impressum && [' · ', l(CONFIG.legal.impressum, T.foot.impressum)],
+    ' · ', el('a', { href: '?' + p.toString() }, T.foot.other));
+}
+function screen(cls, body, foot) {
+  root.replaceChildren(el('main', { class: 'screen ' + cls }, el('div', { class: 'pad' }, body), foot && el('div', { class: 'foot' }, foot)));
+  window.scrollTo(0, 0);
+}
+
+// ---- screens ----
+let heroTimer;
+function hero() {
+  const num = el('b', { class: 'count' }, '20');
+  clearInterval(heroTimer);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let n = 0;
+    num.textContent = '1';
+    heroTimer = setInterval(() => { n = (n + 1) % 24; num.textContent = String(Math.min(n + 1, 20)); }, 650);
+  }
+  return el('div', { class: 'hero' },
+    el('div', { class: 'reps' }, num, el('span', {}, T.land.unit)),
+    el('img', { src: 'img/hero.png', alt: '', width: 400, height: 271 }));
+}
+
+function landing() {
+  const old = E.iosVersion && E.iosVersion < CONFIG.minIos;
+  screen('land', [
+    brand(), hero(),
+    el('h1', {}, T.land.h),
+    el('p', { class: 'body' }, T.land.sub + ' ' + T.land.time),
+    old && el('p', { class: 'note' }, fmt(T.land.oldIos, trialVars)),
+  ], [
+    el('button', { class: 'btn', onclick: () => { started = true; track('quiz_start', {}, { once: true }); show(); } }, T.land.cta),
+    el('p', { class: 'small' }, T.land.under),
+    el('p', { class: 'tiny' }, T.land.trust),
+    footer(),
+  ]);
+}
+
+function progress(i) {
+  return el('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': QUESTIONS.length, 'aria-valuenow': i },
+    el('i', { style: `width:${Math.max(4, (i / QUESTIONS.length) * 100)}%` }));
+}
+
+function back() {
+  if (answers.length === 0) started = false;
+  else { answers.pop(); for (const k of [MID_AFTER, HOW_AFTER]) if (answers.length < k) seen[k] = false; }
+  save(); show();
+}
+
+function question(i) {
+  clearInterval(heroTimer);
+  const q = QUESTIONS[i];
+  const t = T.q[i];
+  let locked = false;
+  screen('quiz', [
+    brand(), progress(i),
+    el('h2', {}, t.t),
+    el('div', { class: 'opts' }, t.a.map((text, n) => {
+      const b = el('button', { class: 'opt', onclick: () => {
+        if (locked) return; locked = true;
+        b.classList.add('on');
+        answers = answers.slice(0, i); answers.push(n); save();
+        track('quiz_answer', { q: i + 1 });
+        setTimeout(show, 180);
+      } }, el('span', { 'aria-hidden': 'true' }, q.icons[n]), text);
+      return b;
+    })),
+  ], el('button', { class: 'back', onclick: back }, T.back));
+}
+
+function between(k, body) {
+  screen('quiz', [brand(), progress(k), ...body], [
+    el('button', { class: 'btn', onclick: () => { seen[k] = true; show(); } }, T.next),
+    el('button', { class: 'back', onclick: back }, T.back),
+  ]);
+}
+
+function mid() {
+  const row = (k, qi) => el('div', { class: 'rule' }, el('span', {}, T.mid[k]), el('b', {}, T.q[qi].a[answers[qi]]));
+  between(MID_AFTER, [
+    el('h2', {}, T.mid.h),
+    el('div', { class: 'card' }, row('screen', 1), row('argue', 2), row('ask', 5)),
+    el('p', { class: 'body' }, T.mid.text),
+  ]);
+}
+
+const steps = (items) => el('ol', { class: 'steps' }, items.map((x, i) =>
+  el('li', {}, el('i', { 'aria-hidden': 'true' }, String(i + 1)), el('div', {}, el('b', {}, x.t), el('p', {}, x.d)))));
+
+// How Chilliki work, with the numbers for the child's age.
+function how() {
+  const small = answers[0] === 0;
+  const v = { allowance: small ? CHILLIKI.allowanceSmall : CHILLIKI.allowance, perAction: CHILLIKI.perAction, perDay: CHILLIKI.perDay, block: CHILLIKI.block };
+  const items = T.how.steps.map((x, i) => ({ t: x.t, d: fmt(i === 2 && small ? T.how.spendSmall : x.d, v) }));
+  between(HOW_AFTER, [
+    el('h2', {}, T.how.h),
+    el('p', { class: 'body' }, T.how.sub),
+    steps(items),
+    el('p', { class: 'note' }, T.how.note),
+  ]);
+  track('how_shown', {}, { once: true });
+}
+
+function loading() {
+  screen('load', [el('div', { class: 'spinner', role: 'status' }), el('p', { class: 'body center' }, T.load)]);
+  setTimeout(() => { loaded = true; show(); }, 3000);
+}
+
+function mainTime(min) {
+  const h = Math.floor(min / 60), m = min % 60;
+  return h === 0 ? fmt(T.res.min, { m }) : m === 0 ? fmt(T.res.hours, { h }) : fmt(T.res.hoursMin, { h, m });
+}
+
+function storeButtons() {
+  const which = E.ios ? ['ios'] : E.android ? ['android'] : ['ios', 'android'];
+  return which.map((s) => {
+    const url = CONFIG.trial.trialConfirmed ? storeUrl(s, CONFIG, utm.utm_campaign) : null;
+    if (!url) {
+      return el('button', { class: 'btn soon', onclick: () => track('store_soon_click', { store: s }) }, s === 'ios' ? T.fin.soonIos : T.fin.soonAndroid);
+    }
+    const a = el('a', { class: 'btn', href: url, rel: 'noopener', onclick: () => {
+      a.classList.add('busy');
+      track('store_click', { store: s, via: params.get('from') === 'qr' ? 'qr' : 'button' });
+      setTimeout(() => a.classList.remove('busy'), 4000);
+    } }, s === 'ios' ? T.fin.ios : T.fin.android);
+    return a;
+  });
+}
+
+function result() {
+  clearInterval(heroTimer);
+  const r = score(answers);
+  const P = T.res.profiles[r.profile];
+  const list = (items) => el('ul', {}, items.map((t) => el('li', {}, t)));
+  const rule = (k, v) => el('div', { class: 'rule' }, el('span', {}, k), el('b', {}, v));
+
+  const rate = el('div', { class: 'rate' }, [1, 2, 3, 4, 5].map((n) => el('button', { 'aria-label': String(n), onclick: (e) => {
+    rate.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i < n));
+    rateNote.textContent = T.res.rateThanks;
+    track('result_rating', { n });
+  } }, String(n))));
+  const rateNote = el('p', { class: 'tiny' }, `1 — ${T.res.rateLow} · 5 — ${T.res.rateHigh}`);
+
+  const p = r.plan;
+  const reward = T.res.rewards[p.reward];
+  const task = T.res.tasks[p.task];
+  const n = CHILLIKI.perAction;
+  const plan = el('div', { class: 'card rules' }, el('h3', {}, T.res.planH),
+    rule(T.res.pMain, fmt(T.res.pMainV, { time: mainTime(p.mainMin) })),
+    rule(T.res.pAllow, fmt(T.res.pAllowV, { n: p.allowance })),
+    rule(T.res.pEarn, fmt(T.res.pEarnV, { n, d: CHILLIKI.perDay })),
+    rule(T.res.pTask, task),
+    p.minutes && rule(T.res.pMinutes, fmt(T.res.pMinutesV, { n: CHILLIKI.block })),
+    rule(T.res.pReward, fmt(T.res.pRewardV, { name: reward, n: p.price })),
+    p.familyGoal && rule(T.res.pGoal, T.res.pGoalV),
+    el('p', { class: 'tiny left' }, T.res.planNote));
+
+  const part = (num, label) => el('div', {}, el('b', {}, String(num)), el('span', {}, label));
+  const week = el('div', { class: 'card' }, el('h3', {}, T.res.weekH),
+    el('div', { class: 'sum' },
+      part(p.allowance, T.res.weekA), el('em', {}, '+'),
+      part(p.week.earned, fmt(T.res.weekE, { m: CHILLIKI.exampleMissions })), el('em', {}, '='),
+      part(p.week.total, T.res.weekT)),
+    el('p', { class: 'body' }, fmt(p.week.left >= 0 ? T.res.weekEnough : T.res.weekShort, { name: reward, p: p.price, left: Math.abs(p.week.left) })));
+
+  const says = [p.minutes ? T.res.talk.time : T.res.talk.timeSmall, T.res.talk.want, T.res.talk.chore];
+  const talk = el('div', { class: 'card' }, el('h3', {}, T.res.talkH), says.map((x) => el('div', { class: 'talk' },
+    el('p', { class: 'was' }, el('span', {}, T.res.talkBefore), x.b),
+    el('p', { class: 'now' }, el('span', {}, T.res.talkAfter), fmt(x.a, { n: x === T.res.talk.chore ? n : CHILLIKI.block, name: reward, p: p.price, task })))));
+
+  const final = el('section', { class: 'final', id: 'final' },
+    el('h2', {}, T.fin.h),
+    el('p', { class: 'body' }, fmt(T.fin.sub, { profile: P.name })),
+    el('div', { class: 'card' },
+      el('h3', {}, T.fin.family, ' ', el('span', { class: 'chip' }, fmt(T.fin.chip, trialVars))),
+      el('ul', { class: 'checks' }, T.fin.points.map((t) => el('li', {}, t)))),
+    el('p', { class: 'terms' }, fmt(T.fin.terms, trialVars)),
+    storeButtons(),
+    el('p', { class: 'small' }, fmt(T.fin.small, trialVars)),
+    E.desktop && el('p', { class: 'small' }, T.fin.desktop),
+    el('h3', { class: 'faqh' }, T.fin.faqH),
+    T.fin.faq.map((f) => el('details', { class: 'card faq' }, el('summary', {}, f.q), el('p', { class: 'body' }, fmt(f.a, trialVars)))),
+    storeButtons(),
+    el('p', { class: 'small' }, fmt(T.fin.terms, trialVars)),
+  );
+
+  const sticky = el('div', { class: 'sticky' }, el('button', { class: 'btn', onclick: () => final.scrollIntoView({ behavior: 'smooth' }) }, T.res.sticky));
+
+  root.replaceChildren(el('main', { class: 'screen result' }, el('div', { class: 'pad' },
+    brand(),
+    el('p', { class: 'label' }, T.res.label),
+    el('h1', {}, P.name),
+    el('p', { class: 'body' }, P.d),
+    el('div', { class: 'card' }, el('h3', {}, T.res.strengthsH), el('ul', { class: 'checks' }, r.strengths.map((k) => el('li', {}, T.res.strengths[k])))),
+    el('div', { class: 'card' }, el('h3', {}, T.res.growthH), list(r.growth.map((k) => T.res.growth[k]))),
+    plan, week, talk,
+    el('div', { class: 'card' }, el('h3', {}, T.res.whyH), el('ul', { class: 'checks' }, T.res.why.map((t) => el('li', {}, t)))),
+    el('div', { class: 'card center' }, el('h3', {}, T.res.rateH), rate, rateNote),
+    el('h3', { class: 'faqh' }, T.res.startH),
+    steps(T.res.start),
+    el('p', { class: 'note' }, T.res.startNote),
+    el('h3', { class: 'faqh' }, T.res.insideH),
+    el('div', { class: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `img/store-${pubLang}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 }))),
+    el('p', { class: 'tiny left' }, T.res.disclaimer),
+    final,
+    footer(),
+  ), sticky));
+  window.scrollTo(0, 0);
+  track('result_shown', {}, { once: true });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es) => {
+      const on = es[0].isIntersecting;
+      sticky.classList.toggle('hide', on);
+      if (on) track('trial_shown', {}, { once: true });
+    }, { threshold: 0.05 }).observe(final);
+  }
+}
+
+function show() {
+  if (!started) return landing();
+  if (!isComplete(answers)) {
+    if (answers.length === MID_AFTER && !seen[MID_AFTER]) return mid();
+    if (answers.length === HOW_AFTER && !seen[HOW_AFTER]) return how();
+    return question(answers.length);
+  }
+  if (!loaded) { track('quiz_complete', {}, { once: true }); return loading(); }
+  result();
+}
+
+function askConsent(done) {
+  const bar = el('div', { class: 'cookie' }, el('p', {}, T.cookie.text),
+    el('button', { onclick: () => { bar.remove(); done(true); } }, T.cookie.yes),
+    el('button', { class: 'ghost', onclick: () => { bar.remove(); done(false); } }, T.cookie.no));
+  document.body.append(bar);
+}
+
+initAnalytics({ ...utm, lang, device, in_app: E.inApp }, lang, askConsent);
+track('open', {}, { once: true });
+show();

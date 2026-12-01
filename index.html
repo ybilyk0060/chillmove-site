@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chill Move: less arguing about the phone</title>
+<meta name="description" content="Chill Move: you set the screen limit and a weekly allowance of Chilliki. Your child earns more by moving and doing tasks.">
+<meta property="og:title" content="Chill Move: less arguing about the phone, more moving">
+<meta property="og:image" content="test/img/store-en-01-limit.jpg">
+<meta name="theme-color" content="#F6F7F9">
+<link rel="icon" href="test/img/icon.png">
+<link rel="stylesheet" href="test/css/app.css">
+<style>
+.home{max-width:560px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+.home .hero{min-height:220px;max-height:none;padding:20px 0 14px}
+.home .hero img{width:48%}
+.home .btn{text-decoration:none}
+.home .soon{margin-top:8px}
+</style>
+</head>
+<body>
+<div id="app"><noscript><p style="padding:16px">Chill Move. This page needs JavaScript.</p></noscript></div>
+<script type="module">
+// The home page reuses the texts of the test, so the two never drift apart.
+import en from './test/js/i18n/en.js';
+import de from './test/js/i18n/de.js';
+import { CONFIG } from './test/js/config.js';
+import { CHILLIKI } from './test/js/quiz.js';
+
+const OWN = {
+  en: { sub: 'You set the screen limit and a weekly allowance of Chilliki. Your child earns more by moving and doing tasks, and chooses what they go to: minutes, a reward or a family goal.', cta: 'Take the test for parents', soon: 'Coming soon to the App Store and Google Play', sees: 'What Chill Move sees', seesText: 'Only which apps are open and for how many minutes. No location, no messages, no browser history. Camera video is not stored.' },
+  de: { sub: 'Sie legen das Bildschirm-Limit und einen Wochenvorrat an Chilliki fest. Ihr Kind verdient mit Bewegung und Aufgaben dazu und wählt selbst, wofür: Minuten, ein Wunsch oder ein Familienziel.', cta: 'Zum Test für Eltern', soon: 'Bald im App Store und bei Google Play', sees: 'Was Chill Move sieht', seesText: 'Nur, welche Apps geöffnet sind und wie viele Minuten. Kein Standort, keine Nachrichten, kein Browserverlauf. Kamera-Videos werden nicht gespeichert.' },
+};
+const q = new URLSearchParams(location.search).get('lang');
+const lang = ['en', 'de'].includes(q) ? q : (navigator.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
+const T = { en, de }[lang], O = OWN[lang];
+document.documentElement.lang = lang;
+document.title = T.title;
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k === 'cls' ? 'class' : k, v);
+  for (const k of kids.flat()) if (k) n.append(k);
+  return n;
+}
+const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+const v = { allowance: CHILLIKI.allowance, perAction: CHILLIKI.perAction, perDay: CHILLIKI.perDay, block: CHILLIKI.block };
+const test = 'test/?lang=' + lang;
+const cta = () => el('a', { cls: 'btn', href: test }, O.cta + ' · ' + T.land.time);
+
+document.getElementById('app').replaceChildren(el('main', { cls: 'home' },
+  el('div', { cls: 'brand' }, el('img', { src: 'test/img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name),
+  el('div', { cls: 'hero' }, el('img', { src: 'test/img/hero.png', alt: '', width: 400, height: 271 })),
+  el('h1', {}, T.land.h),
+  el('p', { cls: 'body' }, O.sub),
+  cta(),
+  el('p', { cls: 'small soon' }, O.soon),
+  el('h3', { cls: 'faqh' }, T.how.h),
+  el('ol', { cls: 'steps' }, T.how.steps.map((x, i) => el('li', {}, el('i', { 'aria-hidden': 'true' }, String(i + 1)), el('div', {}, el('b', {}, x.t), el('p', {}, fmt(x.d, v)))))),
+  el('div', { cls: 'card' }, el('h3', {}, T.res.whyH), el('ul', { cls: 'checks' }, T.res.why.map((t) => el('li', {}, t)))),
+  el('h3', { cls: 'faqh' }, T.res.insideH),
+  el('div', { cls: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `test/img/store-${lang}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 }))),
+  el('div', { cls: 'card' }, el('h3', {}, O.sees), el('p', { cls: 'body' }, O.seesText)),
+  cta(),
+  el('footer', { cls: 'links' },
+    el('a', { href: CONFIG.legal.privacy }, T.foot.privacy), ' · ', el('a', { href: CONFIG.legal.terms }, T.foot.terms),
+    ' · ', el('a', { href: '?lang=' + (lang === 'en' ? 'de' : 'en') }, T.foot.other)),
+));
+</script>
+</body>
+</html>
