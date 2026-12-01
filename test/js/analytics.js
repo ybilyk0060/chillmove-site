@@ -38,11 +38,12 @@ function loadPosthog() {
   s.async = true;
   s.src = A.posthogHost.replace('.i.posthog.com', '-assets.i.posthog.com') + '/static/array.js';
   s.onload = () => {
-    // Cookieless for everyone: PostHog keeps nothing in the browser and builds no person profiles,
-    // so it needs no consent banner. The project setting "Enable cookieless tracking" must be on.
+    // Nothing is kept in the browser: the visitor id lives in page memory and is gone with the tab,
+    // so PostHog needs no consent banner. (PostHog's own cookieless mode lost about half of the events
+    // sent close together in the check of 01.12.2026, so it is not used.)
     window.posthog.init(A.posthogKey, {
       api_host: A.posthogHost,
-      cookieless_mode: 'always',
+      persistence: 'memory',
       person_profiles: 'never',
       autocapture: false,
       capture_pageview: false,
