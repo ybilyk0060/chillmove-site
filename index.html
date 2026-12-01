@@ -179,7 +179,7 @@ const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 const price = CONFIG.prices[lang === 'uk' ? 'ua' : /^Europe\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'eur' : 'usd'];
 const vars = {
   allowance: CHILLIKI.allowance, perAction: CHILLIKI.perAction, perDay: CHILLIKI.perDay, block: CHILLIKI.block,
-  days: CONFIG.trial.days, year: price.year, month: price.month, v: CONFIG.minIos, n: QUESTIONS.length,
+  days: CONFIG.trial.days, year: price.year, month: price.month, v: CONFIG.minIos, n: QUESTIONS.length, webYear: CONFIG.webPay.year,
 };
 
 // The campaign tags of the ad travel on to the test.
@@ -258,6 +258,10 @@ document.getElementById('app').replaceChildren(el('main', { cls: 'lp' },
       el('p', { cls: 'big' }, fmt(T.fin.terms, vars)),
       el('p', { cls: 'small' }, fmt(T.fin.small, vars)),
       el('p', { cls: 'small' }, O.free),
+      CONFIG.webPay.live && el('div', { cls: 'web' },
+        el('p', { cls: 'big' }, fmt(T.fin.web.title, vars)),
+        el('a', { cls: 'btn', href: CONFIG.webPay.url, rel: 'noopener', onclick: () => track('web_pay_click', { via: 'home' }) }, T.fin.web.cta),
+        el('p', { cls: 'small' }, fmt(T.fin.web.note, vars))),
       cta('price'))),
 
   el('section', { cls: 'sec' },

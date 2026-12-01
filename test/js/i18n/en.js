@@ -146,6 +146,7 @@ export default {
     soonIos: 'Coming soon to the App Store',
     soonAndroid: 'Coming soon to Google Play',
     desktop: 'Open this page on your phone to install the app.',
+    web: { title: 'Cheaper on the website: {webYear} a year', cta: 'Start on the website', note: '{days} days free, then {webYear} a year. After paying you get a link: open it on the phone where Chill Move is installed.' },
     faqH: 'Questions',
     faq: [
       { q: 'Are Chilliki money?', a: 'No. They cannot be bought, and the app never turns them into money. You promise the rewards and give them yourself.' },

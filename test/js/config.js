@@ -18,6 +18,10 @@ export const CONFIG = {
   // Impressum: empty until impressum.html has the postal address; then 'https://chill-move.com/test/impressum.html'.
   legal: { privacy: 'https://chill-move.com/test/privacy.html', terms: 'https://chill-move.com/terms.html', impressum: 'https://chill-move.com/test/impressum.html',
     pricing: 'https://chill-move.com/pricing.html', refund: 'https://chill-move.com/refund.html' },
+  // The yearly plan sold on the website (RevenueCat web purchase link, paid through Paddle). The buyer pays
+  // without an account and gets a one-time link that the app opens. Switch `live` on only when Paddle has
+  // approved pay.rev.cat AND a store version of the app that understands the link is out (build 52 or later).
+  webPay: { url: 'https://pay.rev.cat/rwpbfjavmebtwwqg/', live: false, year: '$79.00' },
   camera: false,
   langs: ['en', 'de', 'uk'],
   langNames: { en: 'English', de: 'Deutsch', uk: 'Українська' },
