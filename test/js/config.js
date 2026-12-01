@@ -12,11 +12,13 @@ export const CONFIG = {
   prices: {
     usd: { year: '$89.00', month: '$9.99' },
     eur: { year: '€99.00', month: '€9.99' },
+    ua: { year: '$99.00', month: '$9.99' }, // the App Store prices for Ukraine; shown with the Ukrainian texts
   },
   // Privacy: the site's own page (it links to the app's policy). Terms: the app's page, the one the stores link to.
   // Impressum: empty until impressum.html has the postal address; then 'https://chill-move.com/test/impressum.html'.
   legal: { privacy: 'https://chill-move.com/test/privacy.html', terms: 'https://chillmove-f6de7.web.app/terms/', impressum: 'https://chill-move.com/test/impressum.html' },
   camera: false,
-  langs: ['en', 'de'],
+  langs: ['en', 'de', 'uk'],
+  langNames: { en: 'English', de: 'Deutsch', uk: 'Українська' },
   analytics: { posthogKey: 'phc_AfhhsP7znm7dZiNtsycEcsq8R6qhMcqjdUaLb9vY72yn', posthogHost: 'https://eu.i.posthog.com', pixelId: '3030902453936918', capiUrl: '' },
 };
