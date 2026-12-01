@@ -4,33 +4,134 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Chill Move: less arguing about the phone</title>
-<meta name="description" content="Chill Move: you set the screen limit and a weekly allowance of Chilliki. Your child earns more by moving and doing tasks.">
+<meta name="description" content="Chill Move is a family app for screen time: you set the limit and a weekly allowance of Chilliki, your child earns more by moving and doing tasks.">
 <meta property="og:title" content="Chill Move: less arguing about the phone, more moving">
-<meta property="og:image" content="test/img/store-en-01-limit.jpg">
+<meta property="og:description" content="A family app for screen time. You set the limit, your child earns more by moving and doing tasks.">
+<meta property="og:image" content="https://chill-move.com/test/img/store-en-01-limit.jpg">
 <meta name="theme-color" content="#F6F7F9">
 <link rel="icon" href="test/img/icon.png">
 <link rel="stylesheet" href="test/css/app.css">
 <style>
-.home{max-width:560px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
-.home .hero{min-height:190px}
-.home .btn{text-decoration:none}
-.home .soon{margin-top:8px}
+/* The home page: the app's own colours and shapes (test/css/app.css), laid out as a landing. */
+.lp{max-width:1040px;margin:0 auto;padding:0 20px calc(40px + env(safe-area-inset-bottom))}
+.lp a.btn{text-decoration:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.top .brand{font-size:17px}
+.top nav{display:flex;align-items:center;gap:14px;font-weight:600;font-size:14px}
+.top .btn{width:auto;min-height:40px;padding:11px 16px;font-size:14px;margin:0;border-radius:12px}
+.hero2{display:grid;gap:20px;align-items:center;padding:8px 0 8px}
+.hero2 h1{font-size:34px;margin-top:0}
+.hero2 .body{font-size:16px}
+.hero2 .btn{max-width:360px}
+.hero2 .small{text-align:left}
+.hero2 .hero{min-height:230px;max-height:none;margin-top:0}
+.link{display:inline-block;margin-top:12px;font-weight:600}
+.sec{margin-top:44px}
+.sec>h2{margin-top:0}
+.pains{display:grid;gap:10px;margin-top:14px}
+.pain{background:var(--cm-surface);border-radius:16px;padding:14px 16px;font-weight:600;display:flex;gap:10px;align-items:center}
+.pain span{font-size:20px}
+.grid{display:grid;gap:12px;margin-top:14px}
+.feat{background:var(--cm-surface);border-radius:16px;padding:16px}
+.feat span{font-size:24px;line-height:1}
+.feat b{display:block;font-size:17px;line-height:1.25;margin-top:8px}
+.feat p{color:var(--cm-body);margin-top:4px}
+.lp .steps li{padding:16px}
+.lp .shots{margin-left:-20px;margin-right:-20px;padding:0 20px}
+.lp .shots img{width:62%;max-width:260px}
+.price{background:var(--cm-surface);border-radius:20px;padding:20px;margin-top:14px}
+.price h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.price .big{font-size:22px;font-weight:700;line-height:1.2;margin-top:12px}
+.price .small{text-align:left}
+.price .btn{max-width:360px;margin-top:16px}
+.end{background:var(--cm-blue-tint);border-radius:20px;padding:24px 20px;text-align:center}
+.end .btn{max-width:360px;margin:16px auto 0}
+.lp footer.links{margin-top:28px;font-size:13px}
+.talks{display:grid;gap:12px;margin-top:14px}
+.talks .talk{margin:0;border:0;padding:16px;background:var(--cm-surface);border-radius:16px}
+@media (min-width:760px){
+  .hero2{grid-template-columns:1.05fr .95fr;gap:40px;padding:28px 0 12px}
+  .hero2 h1{font-size:46px}
+  .hero2 .hero{min-height:320px}
+  .hero2 .bub{font-size:17px;padding:12px 16px}
+  .pains{grid-template-columns:repeat(3,1fr)}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .lp .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .lp .steps li{margin-top:10px}
+  .talks{grid-template-columns:repeat(3,1fr)}
+  .lp .shots{justify-content:center;overflow:visible;margin:14px 0 0;padding:0}
+  .lp .shots img{width:30%}
+  .sec{margin-top:64px}
+  .sec>h2{font-size:30px}
+  .faqs{max-width:720px}
+}
 </style>
 </head>
 <body>
 <div id="app"><noscript><p style="padding:16px">Chill Move. This page needs JavaScript.</p></noscript></div>
 <script type="module">
-// The home page reuses the texts of the test, so the two never drift apart.
+// The home page reuses the texts and numbers of the test, so the two never drift apart.
 import en from './test/js/i18n/en.js';
 import de from './test/js/i18n/de.js';
 import { CONFIG } from './test/js/config.js';
-import { CHILLIKI } from './test/js/quiz.js';
+import { CHILLIKI, QUESTIONS } from './test/js/quiz.js';
+import { initAnalytics, track } from './test/js/analytics.js';
 
 const OWN = {
-  en: { sub: 'You set the screen limit and a weekly allowance of Chilliki. Your child earns more by moving and doing tasks, and chooses what they go to: minutes, a reward or a family goal.', cta: 'Take the test for parents', soon: 'Coming soon to the App Store and Google Play', sees: 'What Chill Move sees', seesText: 'Only which apps are open and for how many minutes. No location, no messages, no browser history. Camera video is not stored.' },
-  de: { sub: 'Sie legen das Bildschirm-Limit und einen Wochenvorrat an Chilliki fest. Ihr Kind verdient mit Bewegung und Aufgaben dazu und wählt selbst, wofür: Minuten, ein Wunsch oder ein Familienziel.', cta: 'Zum Test für Eltern', soon: 'Bald im App Store und bei Google Play', sees: 'Was Chill Move sieht', seesText: 'Nur, welche Apps geöffnet sind und wie viele Minuten. Kein Standort, keine Nachrichten, kein Browserverlauf. Kamera-Videos werden nicht gespeichert.' },
+  en: {
+    navCta: 'Take the test',
+    sub: 'Chill Move is a family app for screen time. You set the limit and a weekly allowance of Chilliki. Your child earns more by moving and doing tasks, and decides what they go to.',
+    cta: 'Take the test for parents',
+    how: 'How it works',
+    soon: 'Coming soon to the App Store and Google Play',
+    painH: 'Sound familiar?',
+    pains: ['“Five more minutes!” every evening', 'You are the one who always says no', 'Chores and homework after the tenth reminder'],
+    featH: 'What is inside',
+    feats: [
+      ['⏱️', 'A limit the app announces', 'You set the main time for each day. When it is up, the app says so, not you.'],
+      ['🪙', 'Chilliki of their own', 'A weekly allowance with no conditions, plus what your child earns. Theirs to spend or to save.'],
+      ['🏃', 'Missions with the camera', 'A short exercise mission each day. The camera counts reps on the phone. Video never leaves the phone and is not saved.'],
+      ['✅', 'Tasks from you', 'Tidy the room, pack the school bag. Your child marks it done, you confirm, the Chilliki arrive.'],
+      ['🎁', 'Rewards with a price', 'Ice cream, picking the movie, a trip to the cinema. You make the list and hand the rewards over yourself.'],
+      ['🎯', 'A family goal', 'The whole family saves Chilliki for one thing to do together.'],
+    ],
+    priceH: 'Price',
+    free: 'There is a free plan. Chill Move Family is the full version.',
+    sees: 'What Chill Move sees',
+    seesText: 'Only which apps are open and for how many minutes. No location, no messages, no browser history. Camera video is not stored.',
+    endH: 'Start with the test',
+    endSub: '{n} questions about your family. You get a plan for the first week: rules and Chilliki.',
+    contact: 'Questions',
+  },
+  de: {
+    navCta: 'Zum Test',
+    sub: 'Chill Move ist eine Familien-App für die Bildschirmzeit. Sie legen das Limit und einen Wochenvorrat an Chilliki fest. Ihr Kind verdient mit Bewegung und Aufgaben dazu und entscheidet selbst, wofür.',
+    cta: 'Zum Test für Eltern',
+    how: 'So funktioniert es',
+    soon: 'Bald im App Store und bei Google Play',
+    painH: 'Kommt Ihnen das bekannt vor?',
+    pains: ['Jeden Abend „Noch fünf Minuten!“', 'Sie sind es, die immer Nein sagen müssen', 'Aufgaben und Hausaufgaben erst nach der zehnten Erinnerung'],
+    featH: 'Was in der App steckt',
+    feats: [
+      ['⏱️', 'Ein Limit, das die App ansagt', 'Sie legen die Grundzeit für jeden Tag fest. Ist sie um, sagt das die App, nicht Sie.'],
+      ['🪙', 'Eigene Chilliki', 'Ein Wochenvorrat ohne Bedingungen und dazu, was Ihr Kind verdient. Ausgeben oder sparen, das entscheidet Ihr Kind.'],
+      ['🏃', 'Missionen mit der Kamera', 'Jeden Tag eine kurze Bewegungsmission. Die Kamera zählt mit. Das Video bleibt auf dem Handy und wird nicht gespeichert.'],
+      ['✅', 'Aufgaben von Ihnen', 'Zimmer aufräumen, Schulranzen packen. Ihr Kind meldet es als erledigt, Sie bestätigen, die Chilliki kommen.'],
+      ['🎁', 'Wünsche mit Preis', 'Eis, den Film aussuchen, Kino. Sie legen die Liste an und übergeben die Wünsche selbst.'],
+      ['🎯', 'Ein Familienziel', 'Die ganze Familie spart Chilliki für etwas Gemeinsames.'],
+    ],
+    priceH: 'Preis',
+    free: 'Es gibt einen kostenlosen Tarif. Chill Move Family ist die Vollversion.',
+    sees: 'Was Chill Move sieht',
+    seesText: 'Nur, welche Apps geöffnet sind und wie viele Minuten. Kein Standort, keine Nachrichten, kein Browserverlauf. Kamera-Videos werden nicht gespeichert.',
+    endH: 'Beginnen Sie mit dem Test',
+    endSub: '{n} Fragen zu Ihrer Familie. Sie bekommen einen Plan für die erste Woche: Regeln und Chilliki.',
+    contact: 'Fragen',
+  },
 };
-const q = new URLSearchParams(location.search).get('lang');
+
+const params = new URLSearchParams(location.search);
+const q = params.get('lang');
 const lang = ['en', 'de'].includes(q) ? q : (navigator.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
 const T = { en, de }[lang], O = OWN[lang];
 document.documentElement.lang = lang;
@@ -38,14 +139,27 @@ document.title = T.title;
 
 function el(tag, attrs = {}, ...kids) {
   const n = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k === 'cls' ? 'class' : k, v);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'cls') n.className = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
   for (const k of kids.flat()) if (k) n.append(k);
   return n;
 }
 const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
-const v = { allowance: CHILLIKI.allowance, perAction: CHILLIKI.perAction, perDay: CHILLIKI.perDay, block: CHILLIKI.block };
-const test = 'test/?lang=' + lang;
-const cta = () => el('a', { cls: 'btn', href: test }, O.cta + ' · ' + T.land.time);
+
+const price = CONFIG.prices[/^Europe\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'eur' : 'usd'];
+const vars = {
+  allowance: CHILLIKI.allowance, perAction: CHILLIKI.perAction, perDay: CHILLIKI.perDay, block: CHILLIKI.block,
+  days: CONFIG.trial.days, year: price.year, month: price.month, v: CONFIG.minIos, n: QUESTIONS.length,
+};
+
+// The campaign tags of the ad travel on to the test.
+const pass = new URLSearchParams({ lang });
+for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (params.get(k)) pass.set(k, params.get(k).slice(0, 80));
+const test = 'test/?' + pass.toString();
+const cta = (via, cls = 'btn') => el('a', { cls, href: test, onclick: () => track('home_cta_click', { via }) }, O.cta + ' · ' + T.land.time);
 
 // The same picture as the first screen of the test: what the child says and the calm answer.
 function hero() {
@@ -62,24 +176,89 @@ function hero() {
   return el('div', { cls: 'hero' }, box, el('img', { src: 'test/img/hero.png', alt: '', width: 400, height: 271 }));
 }
 
-document.getElementById('app').replaceChildren(el('main', { cls: 'home' },
-  el('div', { cls: 'brand' }, el('img', { src: 'test/img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name),
-  hero(),
-  el('h1', {}, T.land.h),
-  el('p', { cls: 'body' }, O.sub),
-  cta(),
-  el('p', { cls: 'small soon' }, O.soon),
-  el('h3', { cls: 'faqh' }, T.how.h),
-  el('ol', { cls: 'steps' }, T.how.steps.map((x, i) => el('li', {}, el('i', { 'aria-hidden': 'true' }, String(i + 1)), el('div', {}, el('b', {}, x.t), el('p', {}, fmt(x.d, v)))))),
-  el('div', { cls: 'card' }, el('h3', {}, T.res.whyH), el('ul', { cls: 'checks' }, T.res.why.map((t) => el('li', {}, t)))),
-  el('h3', { cls: 'faqh' }, T.res.insideH),
-  el('div', { cls: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `test/img/store-${lang}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 }))),
-  el('div', { cls: 'card' }, el('h3', {}, O.sees), el('p', { cls: 'body' }, O.seesText)),
-  cta(),
+const reward = T.res.rewards.ice, task = T.res.tasks[2];
+const say = (x, n) => el('div', { cls: 'talk' },
+  el('p', { cls: 'was' }, el('span', {}, T.res.talkBefore), x.b),
+  el('p', { cls: 'now' }, el('span', {}, T.res.talkAfter), fmt(x.a, { n, name: reward, p: CHILLIKI.rewards.ice, task })));
+
+const legal = [
+  el('a', { href: CONFIG.legal.privacy }, T.foot.privacy), ' · ', el('a', { href: CONFIG.legal.terms }, T.foot.terms),
+  CONFIG.legal.impressum && [' · ', el('a', { href: CONFIG.legal.impressum }, T.foot.impressum)],
+];
+
+document.getElementById('app').replaceChildren(el('main', { cls: 'lp' },
+  el('header', { cls: 'top' },
+    el('div', { cls: 'brand' }, el('img', { src: 'test/img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name),
+    el('nav', {},
+      el('a', { href: '?lang=' + (lang === 'en' ? 'de' : 'en') }, T.foot.other),
+      el('a', { cls: 'btn', href: test, onclick: () => track('home_cta_click', { via: 'top' }) }, O.navCta))),
+
+  el('section', { cls: 'hero2' },
+    el('div', {},
+      el('h1', {}, T.land.h),
+      el('p', { cls: 'body' }, O.sub),
+      cta('hero'),
+      el('p', { cls: 'small' }, O.soon),
+      el('a', { cls: 'link', href: '#how' }, O.how + ' ↓')),
+    hero()),
+
+  el('section', { cls: 'sec' },
+    el('h2', {}, O.painH),
+    el('div', { cls: 'pains' }, O.pains.map((t, i) => el('div', { cls: 'pain' }, el('span', { 'aria-hidden': 'true' }, ['🙏', '🙅', '🔁'][i]), t)))),
+
+  el('section', { cls: 'sec', id: 'how' },
+    el('h2', {}, T.how.h),
+    el('p', { cls: 'body' }, T.how.sub),
+    el('ol', { cls: 'steps' }, T.how.steps.map((x, i) => el('li', {}, el('i', { 'aria-hidden': 'true' }, String(i + 1)), el('div', {}, el('b', {}, x.t), el('p', {}, fmt(x.d, vars))))))),
+
+  el('section', { cls: 'sec' },
+    el('h2', {}, T.res.talkH),
+    el('div', { cls: 'talks' }, say(T.res.talk.time, CHILLIKI.block), say(T.res.talk.want, 0), say(T.res.talk.chore, CHILLIKI.perAction))),
+
+  el('section', { cls: 'sec' },
+    el('h2', {}, O.featH),
+    el('div', { cls: 'grid' }, O.feats.map(([i, t, d]) => el('div', { cls: 'feat' }, el('span', { 'aria-hidden': 'true' }, i), el('b', {}, t), el('p', {}, d))))),
+
+  el('section', { cls: 'sec' },
+    el('h2', {}, T.res.insideH),
+    el('div', { cls: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `test/img/store-${lang}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 })))),
+
+  el('section', { cls: 'sec' },
+    el('h2', {}, O.priceH),
+    el('div', { cls: 'price' },
+      el('h3', {}, T.fin.family, el('span', { cls: 'chip' }, fmt(T.fin.chip, vars))),
+      el('p', { cls: 'big' }, fmt(T.fin.terms, vars)),
+      el('p', { cls: 'small' }, fmt(T.fin.small, vars)),
+      el('p', { cls: 'small' }, O.free),
+      cta('price'))),
+
+  el('section', { cls: 'sec' },
+    el('h2', {}, O.sees),
+    el('p', { cls: 'body' }, O.seesText)),
+
+  el('section', { cls: 'sec faqs' },
+    el('h2', {}, T.fin.faqH),
+    T.fin.faq.map((f) => el('details', { cls: 'card faq' }, el('summary', {}, f.q), el('p', { cls: 'body' }, fmt(f.a, vars))))),
+
+  el('section', { cls: 'sec end' },
+    el('h2', {}, O.endH),
+    el('p', { cls: 'body' }, fmt(O.endSub, vars)),
+    cta('end')),
+
   el('footer', { cls: 'links' },
-    el('a', { href: CONFIG.legal.privacy }, T.foot.privacy), ' · ', el('a', { href: CONFIG.legal.terms }, T.foot.terms),
-    ' · ', el('a', { href: '?lang=' + (lang === 'en' ? 'de' : 'en') }, T.foot.other)),
+    legal, ' · ', el('a', { href: 'mailto:' + CONFIG.supportEmail }, O.contact + ': ' + CONFIG.supportEmail)),
 ));
+
+function askConsent(done) {
+  const bar = el('div', { cls: 'cookie' }, el('p', {}, T.cookie.text),
+    el('button', { onclick: () => { bar.remove(); done(true); } }, T.cookie.yes),
+    el('button', { cls: 'ghost', onclick: () => { bar.remove(); done(false); } }, T.cookie.no));
+  document.body.append(bar);
+}
+const utm = {};
+for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (params.get(k)) utm[k] = params.get(k).slice(0, 80);
+initAnalytics({ site: 'chill-move-home', ...utm, lang }, lang, askConsent);
+track('home_open', {}, { once: true });
 </script>
 </body>
 </html>
