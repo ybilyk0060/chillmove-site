@@ -13,8 +13,9 @@ export const CONFIG = {
     usd: { year: '$89.00', month: '$9.99' },
     eur: { year: '€99.00', month: '€9.99' },
   },
-  // The app's own legal pages (the same ones the stores link to). Impressum: empty until the owner gives the data.
-  legal: { privacy: 'https://chillmove-f6de7.web.app/privacy/', terms: 'https://chillmove-f6de7.web.app/terms/', impressum: '' },
+  // Privacy: the site's own page (it links to the app's policy). Terms: the app's page, the one the stores link to.
+  // Impressum: empty until impressum.html has the postal address; then 'https://chill-move.com/test/impressum.html'.
+  legal: { privacy: 'https://chill-move.com/test/privacy.html', terms: 'https://chillmove-f6de7.web.app/terms/', impressum: '' },
   camera: false,
   langs: ['en', 'de'],
   analytics: { posthogKey: '', posthogHost: 'https://eu.i.posthog.com', pixelId: '', capiUrl: '' },
