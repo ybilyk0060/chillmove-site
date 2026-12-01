@@ -12,8 +12,7 @@
 <link rel="stylesheet" href="test/css/app.css">
 <style>
 .home{max-width:560px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
-.home .hero{min-height:220px;max-height:none;padding:20px 0 14px}
-.home .hero img{width:48%}
+.home .hero{min-height:190px}
 .home .btn{text-decoration:none}
 .home .soon{margin-top:8px}
 </style>
@@ -48,9 +47,24 @@ const v = { allowance: CHILLIKI.allowance, perAction: CHILLIKI.perAction, perDay
 const test = 'test/?lang=' + lang;
 const cta = () => el('a', { cls: 'btn', href: test }, O.cta + ' · ' + T.land.time);
 
+// The same picture as the first screen of the test: what the child says and the calm answer.
+function hero() {
+  const kid = el('p', { cls: 'bub kid' }), app = el('p', { cls: 'bub app' });
+  const box = el('div', { cls: 'bubs' }, kid, app);
+  let i = 0;
+  const put = () => {
+    const x = T.land.says[i++ % T.land.says.length];
+    kid.textContent = x.kid; app.textContent = x.app;
+    box.classList.remove('go'); void box.offsetWidth; box.classList.add('go');
+  };
+  put();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(put, 3400);
+  return el('div', { cls: 'hero' }, box, el('img', { src: 'test/img/hero.png', alt: '', width: 400, height: 271 }));
+}
+
 document.getElementById('app').replaceChildren(el('main', { cls: 'home' },
   el('div', { cls: 'brand' }, el('img', { src: 'test/img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name),
-  el('div', { cls: 'hero' }, el('img', { src: 'test/img/hero.png', alt: '', width: 400, height: 271 })),
+  hero(),
   el('h1', {}, T.land.h),
   el('p', { cls: 'body' }, O.sub),
   cta(),

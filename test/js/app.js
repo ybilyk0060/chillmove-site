@@ -81,28 +81,34 @@ function screen(cls, body, foot) {
 
 // ---- screens ----
 let heroTimer;
+// The first screen shows the idea in one glance: what the child says, and the calm answer with Chilliki.
 function hero() {
-  const num = el('b', { class: 'count' }, '20');
+  const kid = el('p', { class: 'bub kid' }), app = el('p', { class: 'bub app' });
+  const box = el('div', { class: 'bubs', 'aria-live': 'off' }, kid, app);
+  let i = 0;
+  const put = () => {
+    const x = T.land.says[i % T.land.says.length];
+    kid.textContent = x.kid; app.textContent = x.app;
+    box.classList.remove('go'); void box.offsetWidth; box.classList.add('go');
+    i++;
+  };
+  put();
   clearInterval(heroTimer);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let n = 0;
-    num.textContent = '1';
-    heroTimer = setInterval(() => { n = (n + 1) % 24; num.textContent = String(Math.min(n + 1, 20)); }, 650);
-  }
-  return el('div', { class: 'hero' },
-    el('div', { class: 'reps' }, num, el('span', {}, T.land.unit)),
-    el('img', { src: 'img/hero.png', alt: '', width: 400, height: 271 }));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) heroTimer = setInterval(put, 3400);
+  return el('div', { class: 'hero' }, box, el('img', { src: 'img/hero.png', alt: '', width: 400, height: 271 }));
 }
 
 function landing() {
   const old = E.iosVersion && E.iosVersion < CONFIG.minIos;
+  const icons = ['🧭', '📋', '💬'];
   screen('land', [
     brand(), hero(),
     el('h1', {}, T.land.h),
-    el('p', { class: 'body' }, T.land.sub + ' ' + T.land.time),
+    el('p', { class: 'body' }, fmt(T.land.sub, { n: QUESTIONS.length })),
+    el('ul', { class: 'gets' }, T.land.gets.map((t, n) => el('li', {}, el('span', { 'aria-hidden': 'true' }, icons[n]), t))),
     old && el('p', { class: 'note' }, fmt(T.land.oldIos, trialVars)),
   ], [
-    el('button', { class: 'btn', onclick: () => { started = true; track('quiz_start', {}, { once: true }); show(); } }, T.land.cta),
+    el('button', { class: 'btn', onclick: () => { started = true; track('quiz_start', {}, { once: true }); show(); } }, T.land.cta + ' · ' + T.land.time),
     el('p', { class: 'small' }, T.land.under),
     el('p', { class: 'tiny' }, T.land.trust),
     footer(),
@@ -204,29 +210,18 @@ function result() {
   clearInterval(heroTimer);
   const r = score(answers);
   const P = T.res.profiles[r.profile];
-  const list = (items) => el('ul', {}, items.map((t) => el('li', {}, t)));
-  const rule = (k, v) => el('div', { class: 'rule' }, el('span', {}, k), el('b', {}, v));
-
-  const rate = el('div', { class: 'rate' }, [1, 2, 3, 4, 5].map((n) => el('button', { 'aria-label': String(n), onclick: (e) => {
-    rate.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i < n));
-    rateNote.textContent = T.res.rateThanks;
-    track('result_rating', { n });
-  } }, String(n))));
-  const rateNote = el('p', { class: 'tiny' }, `1 — ${T.res.rateLow} · 5 — ${T.res.rateHigh}`);
-
   const p = r.plan;
   const reward = T.res.rewards[p.reward];
   const task = T.res.tasks[p.task];
   const n = CHILLIKI.perAction;
-  const plan = el('div', { class: 'card rules' }, el('h3', {}, T.res.planH),
-    rule(T.res.pMain, fmt(T.res.pMainV, { time: mainTime(p.mainMin) })),
-    rule(T.res.pAllow, fmt(T.res.pAllowV, { n: p.allowance })),
-    rule(T.res.pEarn, fmt(T.res.pEarnV, { n, d: CHILLIKI.perDay })),
-    rule(T.res.pTask, task),
-    p.minutes && rule(T.res.pMinutes, fmt(T.res.pMinutesV, { n: CHILLIKI.block })),
-    rule(T.res.pReward, fmt(T.res.pRewardV, { name: reward, n: p.price })),
-    p.familyGoal && rule(T.res.pGoal, T.res.pGoalV),
-    el('p', { class: 'tiny left' }, T.res.planNote));
+
+  // The plan as four tiles: a number and a few words each.
+  const tile = (icon, big, text) => el('div', { class: 'tile' }, el('span', { 'aria-hidden': 'true' }, icon), el('b', {}, big), el('p', {}, text));
+  const plan = el('div', { class: 'tiles' },
+    tile('⏱️', mainTime(p.mainMin), T.res.tMain),
+    tile('🪙', String(p.allowance), T.res.tAllow),
+    tile('🏃', '+' + n, T.res.tEarn),
+    tile('🎁', String(p.price), fmt(T.res.tReward, { name: reward })));
 
   const part = (num, label) => el('div', {}, el('b', {}, String(num)), el('span', {}, label));
   const week = el('div', { class: 'card' }, el('h3', {}, T.res.weekH),
@@ -234,27 +229,38 @@ function result() {
       part(p.allowance, T.res.weekA), el('em', {}, '+'),
       part(p.week.earned, fmt(T.res.weekE, { m: CHILLIKI.exampleMissions })), el('em', {}, '='),
       part(p.week.total, T.res.weekT)),
-    el('p', { class: 'body' }, fmt(p.week.left >= 0 ? T.res.weekEnough : T.res.weekShort, { name: reward, p: p.price, left: Math.abs(p.week.left) })));
+    el('p', { class: 'body' }, fmt(p.week.left >= 0 ? T.res.weekEnough : T.res.weekShort, { name: reward, left: Math.abs(p.week.left) })));
 
-  const says = [p.minutes ? T.res.talk.time : T.res.talk.timeSmall, T.res.talk.want, T.res.talk.chore];
-  const talk = el('div', { class: 'card' }, el('h3', {}, T.res.talkH), says.map((x) => el('div', { class: 'talk' },
+  const say = (x) => el('div', { class: 'talk' },
     el('p', { class: 'was' }, el('span', {}, T.res.talkBefore), x.b),
-    el('p', { class: 'now' }, el('span', {}, T.res.talkAfter), fmt(x.a, { n: x === T.res.talk.chore ? n : CHILLIKI.block, name: reward, p: p.price, task })))));
+    el('p', { class: 'now' }, el('span', {}, T.res.talkAfter), fmt(x.a, { n: x === T.res.talk.chore ? n : CHILLIKI.block, name: reward, p: p.price, task })));
+  const talk = el('div', { class: 'card' }, el('h3', {}, T.res.talkH),
+    say(p.minutes ? T.res.talk.time : T.res.talk.timeSmall),
+    el('details', { class: 'more' }, el('summary', {}, T.res.moreTalk), say(T.res.talk.want), say(T.res.talk.chore)));
 
+  const about = el('details', { class: 'card faq' }, el('summary', {}, T.res.aboutChild),
+    el('h3', { class: 'sub' }, T.res.strengthsH), el('ul', { class: 'checks' }, r.strengths.map((k) => el('li', {}, T.res.strengths[k]))),
+    el('h3', { class: 'sub' }, T.res.growthH), el('ul', {}, r.growth.map((k) => el('li', {}, T.res.growth[k]))));
+  const start = el('details', { class: 'card faq' }, el('summary', {}, T.res.startH), steps(T.res.start));
+
+  const rate = el('div', { class: 'rate' }, [1, 2, 3, 4, 5].map((v) => el('button', { 'aria-label': String(v), onclick: () => {
+    rate.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i < v));
+    rateNote.textContent = T.res.rateThanks;
+    track('result_rating', { n: v });
+  } }, String(v))));
+  const rateNote = el('p', { class: 'tiny' }, `1 — ${T.res.rateLow} · 5 — ${T.res.rateHigh}`);
+
+  // The download block: one headline, three points, the price line, the button. The rest is folded.
   const final = el('section', { class: 'final', id: 'final' },
     el('h2', {}, T.fin.h),
-    el('p', { class: 'body' }, fmt(T.fin.sub, { profile: P.name })),
-    el('div', { class: 'card' },
-      el('h3', {}, T.fin.family, ' ', el('span', { class: 'chip' }, fmt(T.fin.chip, trialVars))),
-      el('ul', { class: 'checks' }, T.fin.points.map((t) => el('li', {}, t)))),
-    el('p', { class: 'terms' }, fmt(T.fin.terms, trialVars)),
+    el('p', { class: 'trial' }, el('span', { class: 'chip' }, fmt(T.fin.chip, trialVars)), ' ', T.fin.family),
+    el('ul', { class: 'checks plain' }, T.fin.points.map((t) => el('li', {}, t))),
     storeButtons(),
+    el('p', { class: 'terms' }, fmt(T.fin.terms, trialVars)),
     el('p', { class: 'small' }, fmt(T.fin.small, trialVars)),
     E.desktop && el('p', { class: 'small' }, T.fin.desktop),
     el('h3', { class: 'faqh' }, T.fin.faqH),
     T.fin.faq.map((f) => el('details', { class: 'card faq' }, el('summary', {}, f.q), el('p', { class: 'body' }, fmt(f.a, trialVars)))),
-    storeButtons(),
-    el('p', { class: 'small' }, fmt(T.fin.terms, trialVars)),
   );
 
   const sticky = el('div', { class: 'sticky' }, el('button', { class: 'btn', onclick: () => final.scrollIntoView({ behavior: 'smooth' }) }, T.res.sticky));
@@ -264,18 +270,14 @@ function result() {
     el('p', { class: 'label' }, T.res.label),
     el('h1', {}, P.name),
     el('p', { class: 'body' }, P.d),
-    el('div', { class: 'card' }, el('h3', {}, T.res.strengthsH), el('ul', { class: 'checks' }, r.strengths.map((k) => el('li', {}, T.res.strengths[k])))),
-    el('div', { class: 'card' }, el('h3', {}, T.res.growthH), list(r.growth.map((k) => T.res.growth[k]))),
-    plan, week, talk,
-    el('div', { class: 'card' }, el('h3', {}, T.res.whyH), el('ul', { class: 'checks' }, T.res.why.map((t) => el('li', {}, t)))),
-    el('div', { class: 'card center' }, el('h3', {}, T.res.rateH), rate, rateNote),
-    el('h3', { class: 'faqh' }, T.res.startH),
-    steps(T.res.start),
-    el('p', { class: 'note' }, T.res.startNote),
-    el('h3', { class: 'faqh' }, T.res.insideH),
-    el('div', { class: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `img/store-${pubLang}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 }))),
-    el('p', { class: 'tiny left' }, T.res.disclaimer),
+    el('h3', { class: 'faqh' }, T.res.planH),
+    plan,
+    el('p', { class: 'tiny left' }, T.res.planNote),
+    week, talk, about, start,
+    el('div', { class: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((v) => el('img', { src: `img/store-${pubLang}-${v}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 }))),
     final,
+    el('div', { class: 'card center' }, el('h3', {}, T.res.rateH), rate, rateNote),
+    el('p', { class: 'tiny' }, T.res.disclaimer),
     footer(),
   ), sticky));
   window.scrollTo(0, 0);
