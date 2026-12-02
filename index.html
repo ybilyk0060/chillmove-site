@@ -24,16 +24,23 @@ body{background:#0B0D12;overflow-x:hidden}
 .lp{max-width:1080px;margin:0 auto;padding:0 20px calc(110px + env(safe-area-inset-bottom))}
 .lp a.btn{text-decoration:none}
 .top{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -20px;padding:calc(10px + env(safe-area-inset-top)) 20px 10px;background:rgba(11,13,18,.62);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
-.top .brand{font-size:17px;letter-spacing:-.01em}
-.top nav{display:flex;align-items:center;gap:14px;font-weight:600;font-size:13px}
-.top nav a:not(.btn){color:var(--cm-gray);padding:8px 2px}
-.top .btn{width:auto;min-height:38px;padding:10px 16px;font-size:14px;margin:0;border-radius:999px}
+.top .brand{font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.top nav{display:flex;align-items:center;gap:4px;white-space:nowrap;font-weight:600;font-size:13px}
+.top nav a:not(.btn){color:var(--cm-gray);min-width:32px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.top .btn{width:auto;min-height:38px;padding:10px 14px;font-size:14px;margin:0 0 0 6px;border-radius:999px}
 .btn{background:linear-gradient(135deg,#6C8BFF,#4A63F0 55%,#7B5BFF);box-shadow:0 10px 30px -8px rgba(90,122,247,.7),inset 0 1px 0 rgba(255,255,255,.25);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;border-radius:18px}
 .btn:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
 @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
 @media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(90,122,247,.85),inset 0 1px 0 rgba(255,255,255,.25)}}
 .ghost{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:10px;border-radius:18px;font-weight:600;font-size:15px;color:var(--cm-text);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .ghost svg{width:20px;height:20px;flex:none}
+.btn:active,.ghost:active{transform:scale(.97);opacity:1}
+.feat:active,.faqs summary:active{background:rgba(255,255,255,.1)}
+a,summary,.spot{-webkit-tap-highlight-color:transparent}
+a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3px;border-radius:12px}
+#how{scroll-margin-top:80px}
+.spot.hop .mascot{animation-name:f20,hop;animation-duration:2.4s,.6s;animation-timing-function:steps(20),cubic-bezier(.3,1.6,.5,1);animation-iteration-count:infinite,1}
+@keyframes hop{0%{transform:none}35%{transform:translateY(-34px) scale(1.04,.97)}70%{transform:translateY(0) scale(.97,1.03)}100%{transform:none}}
 .under{font-size:13px;color:var(--cm-gray);text-align:center;margin-top:10px}
 
 .hero2{display:grid;gap:8px;padding:22px 0 0}
@@ -55,11 +62,15 @@ body{background:#0B0D12;overflow-x:hidden}
 .mascot{position:absolute;left:50%;bottom:0;width:220px;height:220px;margin-left:-110px;background:0 0/auto 100% no-repeat}
 .mascot.idle{background-image:url(test/img/hero-idle.webp);animation:f20 2.4s steps(20) infinite}
 .mascot.run{background-image:url(test/img/hero-run.webp);animation:f12 .8s steps(12) infinite}
-.mascot.cheer{background-image:url(test/img/hero-cheer.webp);animation:f16 1.5s steps(16) infinite}
+.mascot.cheer{-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 71%);mask-image:radial-gradient(circle,#000 58%,transparent 71%);background-image:url(test/img/hero-cheer.webp);animation:f16 1.5s steps(16) infinite}
 @keyframes f20{to{background-position:calc(100% * 20 / 19) 0}}
 @keyframes f12{to{background-position:calc(100% * 12 / 11) 0}}
 @keyframes f16{to{background-position:calc(100% * 16 / 15) 0}}
-.coin{position:absolute;display:flex;align-items:center;justify-content:center;min-width:44px;height:28px;padding:0 9px;border-radius:999px;font-weight:700;font-size:13px;color:#3A2A00;background:linear-gradient(180deg,#FFE27A,#FBCD43);box-shadow:0 6px 18px -4px rgba(251,205,67,.7);opacity:0;animation:rise 3.6s ease-out infinite}
+.coin{position:absolute;display:flex;align-items:center;gap:5px;height:32px;padding:0 11px 0 5px;border-radius:999px;font-weight:700;font-size:14px;color:#FFD65C;background:rgba(20,22,30,.78);border:1px solid rgba(255,214,92,.35);box-shadow:0 8px 20px -6px rgba(251,205,67,.55);opacity:0;animation:rise 3.6s ease-out infinite}
+.c{width:22px;height:22px;flex:none;display:block}
+.pick span{display:inline-flex;align-items:center;gap:6px}.pick .c{width:18px;height:18px}
+.num .c{width:30px;height:30px}
+.feat .c{width:42px;height:42px;filter:drop-shadow(0 8px 12px rgba(251,205,67,.35))}
 .coin.a{left:2%;bottom:40%}.coin.b{right:0;bottom:55%;animation-delay:1.2s}.coin.c{right:14%;bottom:18%;animation-delay:2.4s}
 @keyframes rise{0%{opacity:0;transform:translateY(14px) scale(.8)}18%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}
 
@@ -87,13 +98,14 @@ body{background:#0B0D12;overflow-x:hidden}
 .picks{display:flex;flex-direction:column;gap:8px;width:78%}
 .pick{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-radius:14px;font-weight:600;font-size:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);animation:pick 6s ease-in-out infinite}
 .pick:nth-child(2){animation-delay:2s}.pick:nth-child(3){animation-delay:4s}
-.pick span{color:#FBCD43;font-weight:700;white-space:nowrap}
+.pick span{color:#FFD65C;font-weight:700;white-space:nowrap}
 @keyframes pick{0%,28%{background:rgba(90,122,247,.38);border-color:rgba(143,166,255,.6);transform:scale(1.03)}36%,100%{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08);transform:none}}
 /* numbers */
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.num{padding:16px 8px 14px;text-align:center}
-.num b{display:block;font-size:clamp(26px,8vw,40px);line-height:1;letter-spacing:-.03em;font-weight:700;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFE27A,#FBCD43);-webkit-background-clip:text;background-clip:text;color:transparent}
-.num span{display:block;margin-top:8px;font-size:12px;line-height:1.3;color:var(--cm-body)}
+.nums{margin-top:14px;padding:4px 18px}
+.num{display:flex;align-items:center;gap:12px;padding:14px 0}
+.num+.num{border-top:1px solid rgba(255,255,255,.08)}
+.num b{flex:none;min-width:2.6em;font-size:30px;line-height:1;letter-spacing:-.03em;font-weight:700;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFE27A,#FBCD43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num span{font-size:15px;line-height:1.3;color:var(--cm-body)}
 /* what is inside: six tiles, a name each */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
 .feat{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:112px;justify-content:space-between;transition:transform .25s,border-color .25s}
@@ -118,8 +130,13 @@ body{background:#0B0D12;overflow-x:hidden}
 .price h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:16px;color:var(--cm-body);font-weight:600}
 .price .chip{font-size:12px;padding:4px 10px;border-radius:999px}
 .price .big{font-size:26px;font-weight:700;line-height:1.12;letter-spacing:-.02em;margin-top:12px;text-wrap:balance}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.plan{padding:14px 14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.plan.main{background:rgba(90,122,247,.22);border-color:rgba(143,166,255,.65)}
+.plan span{display:block;font-size:13px;font-weight:600;color:var(--cm-body)}
+.plan b{display:block;margin-top:6px;font-size:26px;line-height:1.1;letter-spacing:-.02em;font-weight:700;font-variant-numeric:tabular-nums}
 .price .small{text-align:left;font-size:12px;color:var(--cm-gray)}
-.price .free{font-size:14px;color:var(--cm-body);margin-top:10px}
+.price .free{font-size:14px;color:var(--cm-body);margin-top:12px}
 .price .btn{margin-top:16px}
 .faqs .faq{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:0;margin-top:10px}
 .faqs summary{list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 18px;font-size:16px}
@@ -147,7 +164,7 @@ body{background:#0B0D12;overflow-x:hidden}
   .hero2 h1{font-size:64px}
   .lead{font-size:20px}
   .acts{display:flex;gap:12px;max-width:520px;margin-top:22px}
-  .acts .btn,.acts .ghost{margin-top:0}
+  .acts .btn,.acts .ghost{margin-top:0;white-space:nowrap}
   .under{text-align:left}
   .stage{grid-column:2;grid-row:1 / span 6;margin:0}
   .stage .bub{font-size:17px;padding:12px 16px}
@@ -158,7 +175,7 @@ body{background:#0B0D12;overflow-x:hidden}
   .steps3{grid-template-columns:repeat(3,1fr);gap:18px}
   .step .pic{height:180px}
   @keyframes dash{from{transform:translateX(-130px)}to{transform:translateX(380px)}}
-  .nums{gap:18px}.num{padding:26px 12px}.num b{font-size:52px}.num span{font-size:14px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 0;margin-top:18px}.num{flex-direction:column;text-align:center;padding:22px 16px;gap:10px}.num+.num{border-top:0;border-left:1px solid rgba(255,255,255,.08)}.num b{font-size:52px;min-width:0}
   .grid{grid-template-columns:repeat(3,1fr);gap:18px}
   .feat{padding:22px;min-height:140px}.feat b{font-size:19px}
   .lp .shots{justify-content:center;overflow:visible;margin:28px 0 0;padding:0;gap:26px}
@@ -167,12 +184,14 @@ body{background:#0B0D12;overflow-x:hidden}
   .lp .shots img:nth-child(3){transform:rotate(4deg) translateY(14px)}
   .dots,.dock{display:none}
   .price{max-width:560px;padding:32px}
-  .price .big{font-size:34px}
+  .plan{padding:20px}.plan b{font-size:34px}
   .faqs{max-width:720px}
   .end{padding:20px 20px 44px}
+  .end .acts{max-width:560px;justify-content:center}.end .acts>*{flex:1;white-space:nowrap}.end .under{text-align:center}
+  .end .spot{width:300px;height:280px}.end .mascot{width:280px;height:280px;margin-left:-140px}
 }
 @media (prefers-reduced-motion:reduce){
-  .sky i,.btn:after,.spot:before,.coin,.pick,.ring .fg,.mascot,.pic .mascot.run{animation:none!important}
+  .sky i,.btn:after,.spot:before,.coin,.pick,.ring .fg,.mascot,.pic .mascot.run,.spot.hop .mascot{animation:none!important}
   .coin{display:none}.pic .mascot.run{left:calc(50% - 60px)}
   .rv{opacity:1;transform:none;transition:none}
   .dock{transition:none}
@@ -208,7 +227,7 @@ const OWN = {
     nums: ['Chilliki a week, no conditions', 'for a mission or a task', '1 Chilliki = 1 minute'],
     featH: 'What’s inside',
     feats: ['Daily limit', 'Chilliki of their own', 'Camera missions', 'Tasks from you', 'Rewards you choose', 'Family goal'],
-    priceH: 'Price',
+    priceH: 'Price', perYear: 'Yearly', perMonth: 'Monthly',
     free: 'There is a free plan too.',
     sees: 'What Chill Move sees',
     seesText: 'Only which apps are open and for how long.',
@@ -233,7 +252,7 @@ const OWN = {
     nums: ['Chilliki pro Woche, ohne Bedingungen', 'für eine Mission oder Aufgabe', '1 Chilliki = 1 Minute'],
     featH: 'Was in der App steckt',
     feats: ['Tageslimit', 'Eigene Chilliki', 'Missionen mit Kamera', 'Aufgaben von Ihnen', 'Wünsche mit Preis', 'Familienziel'],
-    priceH: 'Preis',
+    priceH: 'Preis', perYear: 'Jährlich', perMonth: 'Monatlich',
     free: 'Es gibt auch einen kostenlosen Tarif.',
     sees: 'Was Chill Move sieht',
     seesText: 'Nur, welche Apps geöffnet sind und wie lange.',
@@ -258,7 +277,7 @@ const OWN = {
     nums: ['чіліків на тиждень без умов', 'за місію або завдання', '1 чілік = 1 хвилина'],
     featH: 'Що всередині',
     feats: ['Ліміт на день', 'Власні чіліки', 'Місії з камерою', 'Завдання від вас', 'Нагороди з ціною', 'Ціль родини'],
-    priceH: 'Ціна',
+    priceH: 'Ціна', perYear: 'На рік', perMonth: 'На місяць',
     free: 'Є й безкоштовний тариф.',
     sees: 'Що бачить Chill Move',
     seesText: 'Лише які застосунки відкриті й скільки часу.',
@@ -312,6 +331,7 @@ const ICON = {
   ring: '<svg class="ring" viewBox="0 0 104 104"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA6FF"/><stop offset="1" stop-color="#5FD98B"/></linearGradient></defs><circle class="bg" cx="52" cy="52" r="45"/><circle class="fg" cx="52" cy="52" r="45"/></svg>',
 };
 const svg = (name, tag = 'i', cls = '') => { const n = el(tag, { cls, 'aria-hidden': 'true' }); n.innerHTML = ICON[name]; return n; };
+const coin = () => el('img', { cls: 'c', src: 'test/img/coin.webp', alt: '', width: 64, height: 64 });
 const rv = (node, d = 0) => { node.classList.add('rv'); if (d) node.style.setProperty('--d', d + 's'); return node; };
 
 const cta = (via, cls = 'btn') => el('a', { cls, href: test, onclick: () => track('home_cta_click', { via }) }, O.cta + ' · ' + T.land.time);
@@ -335,20 +355,22 @@ function stage() {
   };
   put();
   if (!still) setInterval(put, 3800);
+  // A tap on the hero: it hops and the next line comes.
+  const hop = (e) => { const sp = e.currentTarget; sp.classList.remove('hop'); void sp.offsetWidth; sp.classList.add('hop'); put(); track('home_hero_tap', {}, { once: true }); };
   return el('div', { cls: 'stage', 'aria-hidden': 'true' }, box,
-    el('div', { cls: 'spot' },
+    el('div', { cls: 'spot', onclick: hop },
       el('div', { cls: 'mascot idle' }),
-      ['a', 'b', 'c'].map((c) => el('span', { cls: 'coin ' + c }, '+' + CHILLIKI.perAction))));
+      ['a', 'b', 'c'].map((c) => el('span', { cls: 'coin ' + c }, coin(), '+' + CHILLIKI.perAction))));
 }
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const [h1a, ...h1b] = T.land.h.split('. ');
 const pics = [
   () => [svg('ring', 'span'), svg('clock', 'span', 'mid')],
-  () => [el('span', { cls: 'track' }), el('div', { cls: 'mascot run' }), el('span', { cls: 'coin' }, '+' + CHILLIKI.perAction)],
+  () => [el('span', { cls: 'track' }), el('div', { cls: 'mascot run' }), el('span', { cls: 'coin' }, coin(), '+' + CHILLIKI.perAction)],
   () => el('div', { cls: 'picks' },
-    el('div', { cls: 'pick' }, '+' + fmt(T.res.min, { m: CHILLIKI.block }), el('span', {}, String(CHILLIKI.block))),
-    el('div', { cls: 'pick' }, T.res.rewards.ice, el('span', {}, String(CHILLIKI.rewards.ice))),
+    el('div', { cls: 'pick' }, '+' + fmt(T.res.min, { m: CHILLIKI.block }), el('span', {}, String(CHILLIKI.block), coin())),
+    el('div', { cls: 'pick' }, T.res.rewards.ice, el('span', {}, String(CHILLIKI.rewards.ice), coin())),
     el('div', { cls: 'pick' }, O.goal, el('span', {}, '★'))),
 ];
 const legal = [
@@ -389,14 +411,14 @@ document.getElementById('app').replaceChildren(
       el('span', { cls: 'no' }, '0' + (i + 1)),
       el('b', {}, t),
       el('p', {}, fmt(d, vars))), i * .08))),
-    el('div', { cls: 'nums' },
+    rv(el('div', { cls: 'nums glass' },
       [[CHILLIKI.allowance, ''], [CHILLIKI.perAction, '+'], [1, '', ' = 1']].map(([n, pre, post = ''], i) =>
-        rv(el('div', { cls: 'num glass' }, el('b', { 'data-n': n, 'data-pre': pre, 'data-post': post }, pre + n + post), el('span', {}, O.nums[i])), i * .08)))),
+        el('div', { cls: 'num' }, coin(), el('b', { 'data-n': n, 'data-pre': pre, 'data-post': post }, pre + n + post), el('span', {}, O.nums[i])))))),
 
   el('section', { cls: 'sec' },
     rv(el('h2', {}, O.featH)),
     el('div', { cls: 'grid' }, O.feats.map((t, i) => rv(el('div', { cls: 'feat glass' },
-      svg(['clock', 'coin', 'bolt', 'check', 'gift', 'target'][i]), el('b', {}, t)), (i % 2) * .08)))),
+      i === 1 ? coin() : svg(['clock', 'coin', 'bolt', 'check', 'gift', 'target'][i]), el('b', {}, t)), (i % 2) * .08)))),
 
   el('section', { cls: 'sec' },
     rv(el('h2', {}, T.res.insideH)),
@@ -411,7 +433,9 @@ document.getElementById('app').replaceChildren(
     rv(el('h2', {}, O.priceH)),
     rv(el('div', { cls: 'price' },
       el('h3', {}, T.fin.family, el('span', { cls: 'chip' }, fmt(T.fin.chip, vars))),
-      el('p', { cls: 'big' }, fmt(T.fin.terms, vars)),
+      el('div', { cls: 'plans' },
+        el('div', { cls: 'plan main' }, el('span', {}, O.perYear), el('b', {}, price.year)),
+        el('div', { cls: 'plan' }, el('span', {}, O.perMonth), el('b', {}, price.month))),
       el('p', { cls: 'free' }, O.free),
       CONFIG.webPay.live && el('div', { cls: 'web' },
         el('p', { cls: 'big' }, fmt(T.fin.web.title, vars)),
