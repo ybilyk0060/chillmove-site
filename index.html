@@ -15,6 +15,7 @@
 <link rel="alternate" hreflang="uk" href="https://chill-move.com/?lang=uk">
 <link rel="alternate" hreflang="x-default" href="https://chill-move.com/">
 <link rel="icon" href="test/img/icon.png">
+<link rel="preload" href="test/fonts/FixelText-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="test/css/app.css">
 <style>
 /* The home page: a short landing. Dark, the app's own blue, the app's own hero (img/hero-*.webp are
@@ -59,14 +60,14 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .acts{margin-top:6px}
 /* the stage: what the child says, the calm answer, and the hero from the app */
 .stage{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:6px}
-.stage .bubs{width:100%;min-height:92px;gap:6px;justify-content:flex-end;align-self:stretch;flex:none}
+.stage .bubs{width:100%;min-height:84px;gap:6px;justify-content:flex-end;align-self:stretch;flex:none}
 .stage .bub{max-width:82%;font-size:14px;padding:8px 12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
 .stage .bub.kid{background:#fff;color:#1A1B1C;border:0}
 .stage .bub.app{background:linear-gradient(135deg,#6C8BFF,#4A63F0)}
-.spot{position:relative;width:200px;height:158px;margin-top:-22px}
+.spot{position:relative;width:290px;max-width:100%;height:158px;margin-top:2px}
 .spot:before{content:"";position:absolute;left:50%;top:52%;width:230px;height:230px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(108,139,255,.55) 0,rgba(123,91,255,.18) 45%,transparent 70%);animation:pulse 4s ease-in-out infinite}
 @keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.8}}
-.mascot{position:absolute;left:50%;bottom:0;width:176px;height:176px;margin-left:-88px;background:0 0/auto 100% no-repeat}
+.mascot{position:absolute;left:50%;bottom:0;width:168px;height:168px;margin-left:-84px;background:0 0/auto 100% no-repeat}
 .mascot.idle{background-image:url(test/img/hero-idle-2.webp);animation:f20 2.4s steps(20) infinite}
 .mascot.run{background-image:url(test/img/hero-run-2.webp);animation:f12 .8s steps(12) infinite}
 .mascot.cheer{-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 71%);mask-image:radial-gradient(circle,#000 58%,transparent 71%);background-image:url(test/img/hero-cheer-2.webp);animation:f16 1.5s steps(16) infinite}
@@ -78,7 +79,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .pick span{display:inline-flex;align-items:center;gap:6px}.pick .c{width:18px;height:18px}
 .num .c{width:30px;height:30px}
 
-.coin.a{left:2%;bottom:40%}.coin.b{right:0;bottom:55%;animation-delay:1.2s}.coin.c{right:14%;bottom:18%;animation-delay:2.4s}
+.coin.p1{left:0;bottom:50%}.coin.p2{right:0;bottom:62%;animation-delay:1.2s}.coin.p3{right:2%;bottom:6%;animation-delay:2.4s}
 @keyframes rise{0%{opacity:0;transform:translateY(14px) scale(.8)}18%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}
 
 .sec{margin-top:72px}
@@ -155,8 +156,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .end .acts{max-width:380px;margin:14px auto 0}
 .lp footer.links{margin-top:32px;font-size:12px;line-height:2}
 /* the main button follows on the phone */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(11,13,18,.92) 38%);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.dock.on{transform:none}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(11,13,18,.92) 38%);transform:translateY(110%);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s .35s}
+.dock.on{transform:none;opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
 .dock .btn{max-width:448px;margin:0 auto}
 /* things come in as you scroll */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
@@ -172,7 +173,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
   .under{text-align:left}
   .stage{grid-column:2;grid-row:1 / span 6;margin:0}
   .stage .bub{font-size:17px;padding:12px 16px}
-  .spot{width:340px;height:330px}.spot:before{width:440px;height:440px}
+  .spot{width:440px;height:330px;margin-top:-10px}.spot:before{width:440px;height:440px}
   .hero2 .mascot{width:330px;height:330px;margin-left:-165px}
   .sec{margin-top:120px}
   .sec>h2{font-size:46px}
@@ -365,7 +366,7 @@ function stage() {
   return el('div', { cls: 'stage', 'aria-hidden': 'true' }, box,
     el('div', { cls: 'spot', onclick: hop },
       el('div', { cls: 'mascot idle' }),
-      ['a', 'b', 'c'].map((c) => el('span', { cls: 'coin ' + c }, coin(), '+' + CHILLIKI.perAction))));
+      ['p1', 'p2', 'p3'].map((c) => el('span', { cls: 'coin ' + c }, coin(), '+' + CHILLIKI.perAction))));
 }
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

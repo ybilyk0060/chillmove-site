@@ -1,3 +1,7 @@
+/* Fixel Text (MacPaw, SIL Open Font License: fonts/OFL.txt), the app's own font, served from this site. */
+@font-face{font-family:"Fixel";src:url(../fonts/FixelText-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Fixel";src:url(../fonts/FixelText-SemiBold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Fixel";src:url(../fonts/FixelText-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 /* Colours, sizes and shapes are the app's own: lib/core/theme/app_colors.dart, app_text_styles.dart */
 :root{--cm-blue:#5A7AF7;--cm-blue-strong:#3D5BD9;--cm-green:#42CD75;--cm-green-text:#17763A;--cm-yellow:#FBCD43;--cm-red:#F95F74;--cm-blue-tint:rgba(90,122,247,.14);--cm-green-tint:rgba(66,205,117,.14);--cm-bg:#F6F7F9;--cm-surface:#FFFFFF;--cm-text:#1A1B1C;--cm-gray:#797F85;--cm-body:#6B7076;--cm-stroke:#DFE6EC}
 /* Dark everywhere, whatever the phone is set to (owner 02.12.2026). */
