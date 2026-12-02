@@ -1,10 +1,13 @@
-// Funnel events. Only whitelisted fields leave the page: step numbers, device, store, language, UTM.
-// Never answers about the child. With no keys in CONFIG nothing is loaded and nothing is sent.
+// Funnel events. In our own events only whitelisted fields leave the page: step numbers, device, store,
+// language, UTM. With the visitor's consent (asked in Europe, given by default elsewhere) PostHog also
+// records the session (what was on the screen and where it was tapped), heatmaps and clicks: the owner's
+// decision of 02.12.2026, to see where visitors drop off. With no keys in CONFIG nothing is loaded.
 import { CONFIG } from './config.js';
 
 export const SAFE = ['site', 'q', 'n', 'store', 'via', 'lang', 'device', 'in_app', 'live',
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
-const META = { open: 'PageView', quiz_start: 'ViewContent', quiz_complete: 'Lead' };
+// store_click is the event the ads are optimised for: the last thing the site sees before the store.
+const META = { open: 'PageView', quiz_start: 'ViewContent', quiz_complete: 'Lead', store_click: 'InitiateCheckout' };
 const CAPI = ['quiz_complete', 'store_click'];
 
 export function clean(props = {}) {
@@ -32,27 +35,41 @@ function store(k, v) {
   return null;
 }
 
+const BARE = { persistence: 'memory', person_profiles: 'never', autocapture: false, capture_dead_clicks: false,
+  capture_exceptions: false, enable_heatmaps: false, disable_session_recording: true };
+// With consent: the session recording (typed text is masked), heatmaps, clicks, dead clicks and page errors.
+// The id is kept in the browser so that the home page and the test are one session.
+const FULL = { persistence: 'localStorage+cookie', person_profiles: 'identified_only', autocapture: true, capture_dead_clicks: true,
+  capture_exceptions: true, enable_heatmaps: true, disable_session_recording: false,
+  session_recording: { maskAllInputs: true } };
+
+function fullPosthog() {
+  const ph = window.posthog;
+  if (!ph || !ph.set_config) return; // not loaded yet: init() will read `consent`
+  ph.set_config(FULL);
+  if (ph.startSessionRecording) ph.startSessionRecording();
+}
+
+function cookie(name) {
+  try { const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)')); return m ? m[1] : undefined; } catch { return undefined; }
+}
+
 function loadPosthog() {
   if (!A.posthogKey || window.posthog) return;
   const s = document.createElement('script');
   s.async = true;
   s.src = A.posthogHost.replace('.i.posthog.com', '-assets.i.posthog.com') + '/static/array.js';
   s.onload = () => {
-    // Nothing is kept in the browser: the visitor id lives in page memory and is gone with the tab,
-    // so PostHog needs no consent banner. (PostHog's own cookieless mode lost about half of the events
-    // sent close together in the check of 01.12.2026, so it is not used.)
+    // Without consent nothing is kept in the browser: the visitor id lives in page memory and is gone
+    // with the tab, and only our own funnel events are sent. (PostHog's own cookieless mode lost about
+    // half of the events sent close together in the check of 01.12.2026, so it is not used.)
     window.posthog.init(A.posthogKey, {
       api_host: A.posthogHost,
-      persistence: 'memory',
-      person_profiles: 'never',
-      autocapture: false,
       capture_pageview: false,
       capture_pageleave: false,
-      capture_dead_clicks: false,
-      capture_exceptions: false,
       capture_performance: false,
-      disable_session_recording: true,
       disable_surveys: true,
+      ...(consent ? FULL : BARE),
     });
     queue.forEach(([n, p]) => window.posthog.capture(n, p));
     queue = [];
@@ -79,7 +96,7 @@ export function initAnalytics(props, lang, askConsent) {
   if (!needsConsent(undefined, lang)) consent = true;
   else if (store('cm_consent') === '1') consent = true;
   else if (store('cm_consent') !== '0' && askConsent) {
-    askConsent((yes) => { store('cm_consent', yes ? '1' : '0'); if (yes) { consent = true; loadPixel(); } });
+    askConsent((yes) => { store('cm_consent', yes ? '1' : '0'); if (yes) { consent = true; fullPosthog(); loadPixel(); } });
   }
   loadPosthog();
   loadPixel();
@@ -93,12 +110,12 @@ export function track(name, props = {}, { once = false } = {}) {
   const eventID = (name === 'quiz_complete' ? 'lead-' : name + '-') + sid;
   if (window.fbq) {
     if (META[name]) window.fbq('track', META[name], {}, { eventID });
-    else if (name === 'store_click') window.fbq('trackCustom', 'cm_store_click', { store: p.store }, { eventID });
+    if (name === 'store_click') window.fbq('trackCustom', 'cm_store_click', { store: p.store }, { eventID: 'c' + eventID });
   }
   if (A.capiUrl && consent && CAPI.includes(name)) {
     try {
       fetch(A.capiUrl, { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ event: name === 'quiz_complete' ? 'Lead' : 'cm_store_click', event_id: eventID, url: location.origin + location.pathname, ...p }) });
+        body: JSON.stringify({ event: META[name], event_id: eventID, url: location.origin + location.pathname, fbp: cookie('_fbp'), fbc: cookie('_fbc'), ...p }) });
     } catch { /* never block the page */ }
   }
 }
