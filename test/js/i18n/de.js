@@ -53,7 +53,7 @@ export default {
   res: {
     label: 'Das Profil Ihrer Familie',
     profiles: {
-      calm: { name: 'Ruhiges Wasser', d: 'Zum Streit kommt es selten. Regeln helfen, dass es so bleibt.' },
+      calm: { name: 'Fast ohne Streit', d: 'Zum Streit kommt es selten. Regeln helfen, dass es so bleibt.' },
       five: { name: 'Noch fünf Minuten', d: 'Ein Limit gibt es, aber das Ende der Bildschirmzeit wird immer wieder neu verhandelt.' },
       tug: { name: 'Tägliches Tauziehen', d: 'Das Handy und das Betteln sorgen fast jeden Tag für Streit.' },
       norules: { name: 'Noch ohne Regeln', d: 'Feste Regeln für die Bildschirmzeit gibt es zu Hause noch nicht.' },
