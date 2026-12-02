@@ -60,9 +60,9 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .spot:before{content:"";position:absolute;left:50%;top:52%;width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(108,139,255,.55) 0,rgba(123,91,255,.18) 45%,transparent 70%);animation:pulse 4s ease-in-out infinite}
 @keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.8}}
 .mascot{position:absolute;left:50%;bottom:0;width:220px;height:220px;margin-left:-110px;background:0 0/auto 100% no-repeat}
-.mascot.idle{background-image:url(test/img/hero-idle.webp);animation:f20 2.4s steps(20) infinite}
-.mascot.run{background-image:url(test/img/hero-run.webp);animation:f12 .8s steps(12) infinite}
-.mascot.cheer{-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 71%);mask-image:radial-gradient(circle,#000 58%,transparent 71%);background-image:url(test/img/hero-cheer.webp);animation:f16 1.5s steps(16) infinite}
+.mascot.idle{background-image:url(test/img/hero-idle-2.webp);animation:f20 2.4s steps(20) infinite}
+.mascot.run{background-image:url(test/img/hero-run-2.webp);animation:f12 .8s steps(12) infinite}
+.mascot.cheer{-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 71%);mask-image:radial-gradient(circle,#000 58%,transparent 71%);background-image:url(test/img/hero-cheer-2.webp);animation:f16 1.5s steps(16) infinite}
 @keyframes f20{to{background-position:calc(100% * 20 / 19) 0}}
 @keyframes f12{to{background-position:calc(100% * 12 / 11) 0}}
 @keyframes f16{to{background-position:calc(100% * 16 / 15) 0}}
@@ -331,7 +331,7 @@ const ICON = {
   ring: '<svg class="ring" viewBox="0 0 104 104"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA6FF"/><stop offset="1" stop-color="#5FD98B"/></linearGradient></defs><circle class="bg" cx="52" cy="52" r="45"/><circle class="fg" cx="52" cy="52" r="45"/></svg>',
 };
 const svg = (name, tag = 'i', cls = '') => { const n = el(tag, { cls, 'aria-hidden': 'true' }); n.innerHTML = ICON[name]; return n; };
-const coin = () => el('img', { cls: 'c', src: 'test/img/coin.webp', alt: '', width: 64, height: 64 });
+const coin = () => el('img', { cls: 'c', src: 'test/img/coin-2.webp', alt: '', width: 64, height: 64 });
 const rv = (node, d = 0) => { node.classList.add('rv'); if (d) node.style.setProperty('--d', d + 's'); return node; };
 
 const cta = (via, cls = 'btn') => el('a', { cls, href: test, onclick: () => track('home_cta_click', { via }) }, O.cta + ' · ' + T.land.time);
