@@ -149,7 +149,7 @@ export default {
     web: { title: 'Günstiger auf der Website: {webYear} pro Jahr', cta: 'Auf der Website starten', note: '{days} Tage kostenlos, danach {webYear} pro Jahr. Nach der Zahlung bekommen Sie einen Link: Öffnen Sie ihn auf dem Handy, auf dem Chill Move installiert ist.' },
     faqH: 'Fragen',
     faq: [
-      { q: 'Sind Chilliki Geld?', a: 'Nein. Man kann sie nicht kaufen, und sie werden nie von selbst zu Geld. Die Wünsche versprechen und erfüllen Sie selbst.' },
+      { q: 'Sind Chilliki Geld?', a: 'Nein. Man kann sie nicht kaufen, und sie werden nie von selbst zu Geld. Die Wünsche versprechen und erfüllen Sie selbst. Wenn Sie möchten, legen Sie einen eigenen Kurs für Taschengeld fest (zum Beispiel 50 Chilliki = 1 Euro): Die App notiert nur den Tausch, das Geld geben Sie selbst. Taschengeld gehört zu Family.' },
       { q: 'Und wenn mein Kind sich nicht bewegt und keine Aufgaben erledigt?', a: 'Grundzeit und Wochenvorrat gibt es trotzdem. Mit Bewegung und Aufgaben kommt nur etwas obendrauf.' },
       { q: 'Wie kündige ich?', a: 'Jederzeit in den Einstellungen von App Store oder Google Play. Wenn Sie vor Ende der Testphase kündigen, wird nichts abgebucht.' },
       { q: 'Braucht die App die Kamera? Wohin geht das Video?', a: 'Die Kamera zählt mit. Das Video bleibt auf dem Handy und wird nicht gespeichert.' },
