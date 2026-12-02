@@ -100,7 +100,7 @@ function hero() {
   put();
   clearInterval(heroTimer);
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) heroTimer = setInterval(put, 3400);
-  return el('div', { class: 'hero' }, box, el('img', { src: 'img/hero.png', alt: '', width: 400, height: 271 }));
+  return el('div', { class: 'hero' }, box, el('div', { class: 'mascot', 'aria-hidden': 'true' }));
 }
 
 function landing() {
