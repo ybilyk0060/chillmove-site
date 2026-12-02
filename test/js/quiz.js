@@ -101,7 +101,7 @@ export function decode(s) {
 }
 
 // Store link with campaign marks, so installs show per campaign in the consoles.
-export function storeUrl(store, cfg, campaign) {
+export function storeUrl(store, cfg, campaign, medium = 'web-test', source = 'meta') {
   const s = cfg.stores[store];
   if (!s || !s.live || !s.url) return null;
   const ct = (campaign || 'web-test').replace(/[^\w.-]/g, '').slice(0, 40) || 'web-test';
@@ -111,7 +111,7 @@ export function storeUrl(store, cfg, campaign) {
     u.searchParams.set('ct', ct);
     u.searchParams.set('mt', '8');
   } else {
-    u.searchParams.set('referrer', `utm_source=meta&utm_medium=web-test&utm_campaign=${ct}`);
+    u.searchParams.set('referrer', `utm_source=${source}&utm_medium=${medium}&utm_campaign=${ct}`);
   }
   return u.toString();
 }
