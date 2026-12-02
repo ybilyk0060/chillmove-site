@@ -12,58 +12,170 @@
 <link rel="icon" href="test/img/icon.png">
 <link rel="stylesheet" href="test/css/app.css">
 <style>
-/* The home page: the app's own colours and shapes (test/css/app.css), laid out as a landing. */
-.lp{max-width:1040px;margin:0 auto;padding:0 20px calc(40px + env(safe-area-inset-bottom))}
+/* The home page: a short landing. Dark, the app's own blue, the app's own hero (img/hero-*.webp are
+   frames drawn by the app's HeroPainter: app/tool/render_hero_web_test.dart). */
+body{background:#0B0D12;overflow-x:hidden}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform}
+.sky i:nth-child(1){width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;background:radial-gradient(circle,#3D5BD9 0,transparent 65%);animation:drift 22s ease-in-out infinite alternate}
+.sky i:nth-child(2){width:60vmax;height:60vmax;right:-28vmax;top:10vh;background:radial-gradient(circle,#7B4DFF 0,transparent 65%);opacity:.32;animation:drift 28s ease-in-out infinite alternate-reverse}
+.sky i:nth-child(3){width:50vmax;height:50vmax;left:10vw;bottom:-30vmax;background:radial-gradient(circle,#1FA35A 0,transparent 65%);opacity:.22;animation:drift 34s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(6vmax,4vmax,0) scale(1.15)}}
+.lp{max-width:1080px;margin:0 auto;padding:0 20px calc(110px + env(safe-area-inset-bottom))}
 .lp a.btn{text-decoration:none}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
-.top .brand{font-size:17px}
-.top nav{display:flex;align-items:center;gap:14px;font-weight:600;font-size:14px}
-.top .btn{width:auto;min-height:40px;padding:11px 16px;font-size:14px;margin:0;border-radius:12px}
-.hero2{display:grid;gap:20px;align-items:center;padding:8px 0 8px}
-.hero2 h1{font-size:34px;margin-top:0}
-.hero2 .body{font-size:16px}
-.hero2 .btn{max-width:360px}
-.hero2 .small{text-align:left}
-.hero2 .hero{min-height:230px;max-height:none;margin-top:0}
-.link{display:inline-block;margin-top:12px;font-weight:600}
-.sec{margin-top:44px}
-.sec>h2{margin-top:0}
-.pains{display:grid;gap:10px;margin-top:14px}
-.pain{background:var(--cm-surface);border-radius:16px;padding:14px 16px;font-weight:600;display:flex;gap:10px;align-items:center}
-.pain span{font-size:20px}
-.grid{display:grid;gap:12px;margin-top:14px}
-.feat{background:var(--cm-surface);border-radius:16px;padding:16px}
-.feat span{font-size:24px;line-height:1}
-.feat b{display:block;font-size:17px;line-height:1.25;margin-top:8px}
-.feat p{color:var(--cm-body);margin-top:4px}
-.lp .steps li{padding:16px}
-.lp .shots{margin-left:-20px;margin-right:-20px;padding:0 20px}
-.lp .shots img{width:62%;max-width:260px}
-.price{background:var(--cm-surface);border-radius:20px;padding:20px;margin-top:14px}
-.price h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.price .big{font-size:22px;font-weight:700;line-height:1.2;margin-top:12px}
-.price .small{text-align:left}
-.price .btn{max-width:360px;margin-top:16px}
-.end{background:var(--cm-blue-tint);border-radius:20px;padding:24px 20px;text-align:center}
-.end .btn{max-width:360px;margin:16px auto 0}
-.lp footer.links{margin-top:28px;font-size:13px}
-.talks{display:grid;gap:12px;margin-top:14px}
-.talks .talk{margin:0;border:0;padding:16px;background:var(--cm-surface);border-radius:16px}
+.top{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -20px;padding:calc(10px + env(safe-area-inset-top)) 20px 10px;background:rgba(11,13,18,.62);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
+.top .brand{font-size:17px;letter-spacing:-.01em}
+.top nav{display:flex;align-items:center;gap:14px;font-weight:600;font-size:13px}
+.top nav a:not(.btn){color:var(--cm-gray);padding:8px 2px}
+.top .btn{width:auto;min-height:38px;padding:10px 16px;font-size:14px;margin:0;border-radius:999px}
+.btn{background:linear-gradient(135deg,#6C8BFF,#4A63F0 55%,#7B5BFF);box-shadow:0 10px 30px -8px rgba(90,122,247,.7),inset 0 1px 0 rgba(255,255,255,.25);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;border-radius:18px}
+.btn:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(90,122,247,.85),inset 0 1px 0 rgba(255,255,255,.25)}}
+.ghost{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:10px;border-radius:18px;font-weight:600;font-size:15px;color:var(--cm-text);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ghost svg{width:20px;height:20px;flex:none}
+.under{font-size:13px;color:var(--cm-gray);text-align:center;margin-top:10px}
+
+.hero2{display:grid;gap:8px;padding:22px 0 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#C9D3FF;background:rgba(90,122,247,.16);border:1px solid rgba(143,166,255,.28);padding:6px 12px;border-radius:999px}
+.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cm-green);box-shadow:0 0 0 4px rgba(66,205,117,.2)}
+.hero2 h1{font-size:clamp(34px,9.6vw,44px);line-height:1.04;letter-spacing:-.03em;font-weight:700;margin-top:14px;text-wrap:balance}
+.hero2 h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#8FA6FF,#B79BFF 55%,#5FD98B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;line-height:1.4;color:var(--cm-body);margin-top:12px;max-width:30em;text-wrap:pretty}
+.acts{margin-top:6px}
+/* the stage: what the child says, the calm answer, and the hero from the app */
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:10px}
+.stage .bubs{width:100%;min-height:104px;justify-content:flex-end;align-self:stretch;flex:none}
+.stage .bub{max-width:82%;font-size:15px;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+.stage .bub.kid{background:#fff;color:#1A1B1C;border:0}
+.stage .bub.app{background:linear-gradient(135deg,#6C8BFF,#4A63F0)}
+.spot{position:relative;width:230px;height:206px;margin-top:-30px}
+.spot:before{content:"";position:absolute;left:50%;top:52%;width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(108,139,255,.55) 0,rgba(123,91,255,.18) 45%,transparent 70%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.8}}
+.mascot{position:absolute;left:50%;bottom:0;width:220px;height:220px;margin-left:-110px;background:0 0/auto 100% no-repeat}
+.mascot.idle{background-image:url(test/img/hero-idle.webp);animation:f20 2.4s steps(20) infinite}
+.mascot.run{background-image:url(test/img/hero-run.webp);animation:f12 .8s steps(12) infinite}
+.mascot.cheer{background-image:url(test/img/hero-cheer.webp);animation:f16 1.5s steps(16) infinite}
+@keyframes f20{to{background-position:calc(100% * 20 / 19) 0}}
+@keyframes f12{to{background-position:calc(100% * 12 / 11) 0}}
+@keyframes f16{to{background-position:calc(100% * 16 / 15) 0}}
+.coin{position:absolute;display:flex;align-items:center;justify-content:center;min-width:44px;height:28px;padding:0 9px;border-radius:999px;font-weight:700;font-size:13px;color:#3A2A00;background:linear-gradient(180deg,#FFE27A,#FBCD43);box-shadow:0 6px 18px -4px rgba(251,205,67,.7);opacity:0;animation:rise 3.6s ease-out infinite}
+.coin.a{left:2%;bottom:40%}.coin.b{right:0;bottom:55%;animation-delay:1.2s}.coin.c{right:14%;bottom:18%;animation-delay:2.4s}
+@keyframes rise{0%{opacity:0;transform:translateY(14px) scale(.8)}18%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}
+
+.sec{margin-top:72px}
+.sec>h2{font-size:clamp(26px,7.4vw,36px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0;text-wrap:balance}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.09);border-radius:24px}
+/* three steps, each with a moving picture */
+.steps3{display:grid;gap:14px;margin-top:20px}
+.step{padding:0 0 20px;overflow:hidden}
+.step .pic{position:relative;height:150px;border-radius:23px 23px 0 0;background:radial-gradient(120% 100% at 50% 0,rgba(90,122,247,.28),transparent 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.step .no{display:inline-flex;margin:16px 20px 0;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--cm-blue-strong)}
+.step b{display:block;margin:6px 20px 0;font-size:21px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.step p{margin:8px 20px 0;color:var(--cm-body);font-size:15px;line-height:1.4}
+.ring{width:104px;height:104px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .bg{stroke:rgba(255,255,255,.1)}
+.ring .fg{stroke:url(#rg);stroke-dasharray:283;animation:drain 6s linear infinite}
+@keyframes drain{0%{stroke-dashoffset:0}85%,100%{stroke-dashoffset:283}}
+.pic .mid{position:absolute;display:flex;align-items:center;justify-content:center;width:52px;height:52px;color:#fff}
+.pic .mid svg{width:34px;height:34px}
+.track{position:absolute;left:0;right:0;bottom:22px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 10px,transparent 10px 20px)}
+.pic .mascot.run{width:120px;height:120px;margin:0;left:0;bottom:6px;animation:f12 .8s steps(12) infinite,dash 7s linear infinite}
+@keyframes dash{from{transform:translateX(-130px)}to{transform:translateX(calc(100vw + 20px))}}
+.pic .coin{right:14%;bottom:auto;top:62px;left:auto}
+.picks{display:flex;flex-direction:column;gap:8px;width:78%}
+.pick{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-radius:14px;font-weight:600;font-size:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);animation:pick 6s ease-in-out infinite}
+.pick:nth-child(2){animation-delay:2s}.pick:nth-child(3){animation-delay:4s}
+.pick span{color:#FBCD43;font-weight:700;white-space:nowrap}
+@keyframes pick{0%,28%{background:rgba(90,122,247,.38);border-color:rgba(143,166,255,.6);transform:scale(1.03)}36%,100%{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08);transform:none}}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.num{padding:16px 8px 14px;text-align:center}
+.num b{display:block;font-size:clamp(26px,8vw,40px);line-height:1;letter-spacing:-.03em;font-weight:700;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFE27A,#FBCD43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num span{display:block;margin-top:8px;font-size:12px;line-height:1.3;color:var(--cm-body)}
+/* what is inside: six tiles, a name each */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.feat{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:112px;justify-content:space-between;transition:transform .25s,border-color .25s}
+.feat i{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#6C8BFF,#7B5BFF);box-shadow:0 8px 20px -8px rgba(108,139,255,.9)}
+.feat:nth-child(2) i,.feat:nth-child(5) i{background:linear-gradient(135deg,#FFD65C,#F2A93B);color:#3A2A00;box-shadow:0 8px 20px -8px rgba(251,205,67,.8)}
+.feat:nth-child(3) i,.feat:nth-child(4) i{background:linear-gradient(135deg,#5FD98B,#1FA35A);box-shadow:0 8px 20px -8px rgba(66,205,117,.8)}
+.feat svg{width:22px;height:22px}
+.feat b{font-size:16px;line-height:1.2;letter-spacing:-.01em;font-weight:600}
+@media (hover:hover){.feat:hover{transform:translateY(-4px);border-color:rgba(143,166,255,.4)}}
+/* screenshots: swipe on the phone */
+.lp .shots{gap:14px;margin:20px -20px 0;padding:6px 20px 18px;scroll-padding:0 20px}
+.lp .shots img{width:64%;max-width:270px;border-radius:26px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 6px rgba(255,255,255,.03)}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.2);transition:width .25s,background .25s}
+.dots i.on{width:18px;background:var(--cm-blue)}
+/* privacy */
+.nos{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.no1{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;font-weight:600;font-size:14px;background:rgba(66,205,117,.1);border:1px solid rgba(95,217,139,.25);color:#CFF5DD}
+.no1 svg{width:16px;height:16px;color:var(--cm-green)}
+/* price */
+.price{position:relative;padding:22px 20px;margin-top:20px;border-radius:26px;background:linear-gradient(180deg,rgba(90,122,247,.2),rgba(255,255,255,.03));border:1px solid rgba(143,166,255,.35);box-shadow:0 30px 80px -40px rgba(90,122,247,.9)}
+.price h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:16px;color:var(--cm-body);font-weight:600}
+.price .chip{font-size:12px;padding:4px 10px;border-radius:999px}
+.price .big{font-size:26px;font-weight:700;line-height:1.12;letter-spacing:-.02em;margin-top:12px;text-wrap:balance}
+.price .small{text-align:left;font-size:12px;color:var(--cm-gray)}
+.price .free{font-size:14px;color:var(--cm-body);margin-top:10px}
+.price .btn{margin-top:16px}
+.faqs .faq{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:0;margin-top:10px}
+.faqs summary{list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 18px;font-size:16px}
+.faqs summary::-webkit-details-marker{display:none}
+.faqs summary:after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--cm-gray);border-bottom:2px solid var(--cm-gray);transform:rotate(45deg);transition:transform .2s;margin-top:-4px}
+.faqs details[open] summary:after{transform:rotate(-135deg);margin-top:4px}
+.faqs .body{margin:0;padding:0 18px 16px}
+/* the end: the hero cheers */
+.end{position:relative;text-align:center;padding:8px 20px 26px;border-radius:28px;background:radial-gradient(120% 90% at 50% 0,rgba(123,91,255,.35),rgba(90,122,247,.12) 60%,rgba(255,255,255,.03));border:1px solid rgba(143,166,255,.3);overflow:hidden}
+.end .spot{margin:0 auto}
+.end h2{font-size:clamp(28px,8vw,40px);letter-spacing:-.03em;font-weight:700;margin-top:4px}
+.end .lead{margin:10px auto 0}
+.end .acts{max-width:380px;margin:14px auto 0}
+.lp footer.links{margin-top:32px;font-size:12px;line-height:2}
+/* the main button follows on the phone */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(11,13,18,.92) 38%);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.dock.on{transform:none}
+.dock .btn{max-width:448px;margin:0 auto}
+/* things come in as you scroll */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
 @media (min-width:760px){
-  .hero2{grid-template-columns:1.05fr .95fr;gap:40px;padding:28px 0 12px}
-  .hero2 h1{font-size:46px}
-  .hero2 .hero{min-height:320px}
-  .hero2 .bub{font-size:17px;padding:12px 16px}
-  .pains{grid-template-columns:repeat(3,1fr)}
-  .grid{grid-template-columns:repeat(3,1fr)}
-  .lp .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .lp .steps li{margin-top:10px}
-  .talks{grid-template-columns:repeat(3,1fr)}
-  .lp .shots{justify-content:center;overflow:visible;margin:14px 0 0;padding:0}
-  .lp .shots img{width:30%}
-  .sec{margin-top:64px}
-  .sec>h2{font-size:30px}
+  .lp{padding-bottom:60px}
+  .hero2{grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 20px}
+  .hero2 h1{font-size:64px}
+  .lead{font-size:20px}
+  .acts{display:flex;gap:12px;max-width:520px;margin-top:22px}
+  .acts .btn,.acts .ghost{margin-top:0}
+  .under{text-align:left}
+  .stage{grid-column:2;grid-row:1 / span 6;margin:0}
+  .stage .bub{font-size:17px;padding:12px 16px}
+  .spot{width:340px;height:330px}.spot:before{width:440px;height:440px}
+  .hero2 .mascot{width:330px;height:330px;margin-left:-165px}
+  .sec{margin-top:120px}
+  .sec>h2{font-size:46px}
+  .steps3{grid-template-columns:repeat(3,1fr);gap:18px}
+  .step .pic{height:180px}
+  @keyframes dash{from{transform:translateX(-130px)}to{transform:translateX(380px)}}
+  .nums{gap:18px}.num{padding:26px 12px}.num b{font-size:52px}.num span{font-size:14px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .feat{padding:22px;min-height:140px}.feat b{font-size:19px}
+  .lp .shots{justify-content:center;overflow:visible;margin:28px 0 0;padding:0;gap:26px}
+  .lp .shots img{width:28%}
+  .lp .shots img:nth-child(1){transform:rotate(-4deg) translateY(14px)}
+  .lp .shots img:nth-child(3){transform:rotate(4deg) translateY(14px)}
+  .dots,.dock{display:none}
+  .price{max-width:560px;padding:32px}
+  .price .big{font-size:34px}
   .faqs{max-width:720px}
+  .end{padding:20px 20px 44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sky i,.btn:after,.spot:before,.coin,.pick,.ring .fg,.mascot,.pic .mascot.run{animation:none!important}
+  .coin{display:none}.pic .mascot.run{left:calc(50% - 60px)}
+  .rv{opacity:1;transform:none;transition:none}
+  .dock{transition:none}
 }
 </style>
 </head>
@@ -78,83 +190,81 @@ import { CONFIG } from './test/js/config.js';
 import { CHILLIKI, QUESTIONS, storeUrl } from './test/js/quiz.js';
 import { initAnalytics, track } from './test/js/analytics.js';
 
+// The home page says little: a line per block. The longer wording lives in the test and in the FAQ.
 const OWN = {
   en: {
-    navCta: 'Take the quiz',
-    sub: 'Chill Move is a family screen-time app. You set the limit and a weekly allowance of Chilliki. Your child earns more by moving and doing tasks, and decides what to spend them on.',
-    cta: 'Take the quiz for parents',
-    how: 'How it works',
+    navCta: 'Take the quiz', tag: 'Family screen-time app',
+    sub: 'You set the limit. Extra time your child earns by moving.',
+    cta: 'Take the quiz',
     soon: 'Coming soon to the App Store and Google Play',
     play: 'Get it on Google Play', soonIos: 'App Store coming soon', pricing: 'Pricing', refund: 'Refunds',
-    painH: 'Sound familiar?',
-    pains: ['“Five more minutes!” every evening', 'You’re always the one saying no', 'Chores and homework only after the tenth reminder'],
-    featH: 'What’s inside',
-    feats: [
-      ['⏱️', 'A limit the app announces', 'You set the main time for each day. When it is up, the app says so, not you.'],
-      ['🪙', 'Chilliki of their own', 'A weekly allowance with no conditions, plus what your child earns. Theirs to spend or to save.'],
-      ['🏃', 'Missions with the camera', 'A short exercise mission each day. The camera counts reps on the phone. Video never leaves the phone and is not saved.'],
-      ['✅', 'Tasks from you', 'Tidy the room, pack the school bag. Your child marks it as done, you confirm, and the Chilliki arrive.'],
-      ['🎁', 'Rewards with set prices', 'Ice cream, picking the movie, a trip to the cinema. You make the list and give the rewards yourself.'],
-      ['🎯', 'A family goal', 'The whole family saves Chilliki for one thing to do together.'],
+    howH: 'How it works',
+    steps: [
+      ['You set the limit', 'When time is up, the app says so. Not you.'],
+      ['Your child earns Chilliki', 'A mission with the camera or a task from you: +{perAction}.'],
+      ['And chooses what to spend on', 'Extra minutes, something from your list, or a family goal.'],
     ],
+    goal: 'Family goal',
+    nums: ['Chilliki a week, no conditions', 'for a mission or a task', '1 Chilliki = 1 minute'],
+    featH: 'What’s inside',
+    feats: ['Daily limit', 'Chilliki of their own', 'Camera missions', 'Tasks from you', 'Rewards you choose', 'Family goal'],
     priceH: 'Price',
-    free: 'There is a free plan. Chill Move Family is the full version.',
+    free: 'There is a free plan too.',
     sees: 'What Chill Move sees',
-    seesText: 'Only which apps are used and for how long. No location, no messages, no browser history. Camera video is not saved.',
+    seesText: 'Only which apps are open and for how long.',
+    nos: ['No location', 'No messages', 'No browser history', 'Camera video is not saved'],
     endH: 'Start with the quiz',
-    endSub: '{n} questions about your family. You get a plan for the first week: rules and Chilliki.',
+    endSub: '{n} questions. You get a plan for the first week.',
     contact: 'Questions',
   },
   de: {
-    navCta: 'Zum Test',
-    sub: 'Chill Move ist eine Familien-App für die Bildschirmzeit. Sie legen das Limit und einen Wochenvorrat an Chilliki fest. Ihr Kind verdient mit Bewegung und Aufgaben dazu und entscheidet selbst, wofür es sie nutzt.',
-    cta: 'Zum Test für Eltern',
-    how: 'So funktioniert es',
+    navCta: 'Zum Test', tag: 'Familien-App für die Bildschirmzeit',
+    sub: 'Das Limit legen Sie fest. Zusätzliche Zeit verdient sich Ihr Kind mit Bewegung.',
+    cta: 'Zum Test',
     soon: 'Bald im App Store und bei Google Play',
     play: 'Jetzt bei Google Play', soonIos: 'App Store folgt bald', pricing: 'Preise', refund: 'Rückerstattung',
-    painH: 'Kommt Ihnen das bekannt vor?',
-    pains: ['Jeden Abend „Noch fünf Minuten!“', 'Immer müssen Sie Nein sagen', 'Aufgaben und Hausaufgaben erst nach der zehnten Erinnerung'],
-    featH: 'Was in der App steckt',
-    feats: [
-      ['⏱️', 'Ein Limit, das die App ansagt', 'Sie legen die Grundzeit für jeden Tag fest. Ist sie um, sagt das die App, nicht Sie.'],
-      ['🪙', 'Eigene Chilliki', 'Ein Wochenvorrat ohne Bedingungen, dazu das, was Ihr Kind verdient. Ausgeben oder sparen, das entscheidet Ihr Kind.'],
-      ['🏃', 'Missionen mit der Kamera', 'Jeden Tag eine kurze Bewegungsmission. Die Kamera zählt mit. Das Video bleibt auf dem Handy und wird nicht gespeichert.'],
-      ['✅', 'Aufgaben von Ihnen', 'Zimmer aufräumen, Schulranzen packen. Ihr Kind meldet die Aufgabe als erledigt, Sie bestätigen, die Chilliki kommen.'],
-      ['🎁', 'Wünsche mit Preis', 'Eis, den Film aussuchen, Kino. Sie legen die Liste an und erfüllen die Wünsche selbst.'],
-      ['🎯', 'Ein Familienziel', 'Die ganze Familie spart Chilliki für etwas Gemeinsames.'],
+    howH: 'So funktioniert es',
+    steps: [
+      ['Sie legen das Limit fest', 'Ist die Zeit um, sagt das die App. Nicht Sie.'],
+      ['Ihr Kind verdient Chilliki', 'Eine Mission mit der Kamera oder eine Aufgabe von Ihnen: +{perAction}.'],
+      ['Und entscheidet selbst, wofür', 'Zusätzliche Minuten, ein Wunsch von Ihrer Liste oder ein Familienziel.'],
     ],
+    goal: 'Familienziel',
+    nums: ['Chilliki pro Woche, ohne Bedingungen', 'für eine Mission oder Aufgabe', '1 Chilliki = 1 Minute'],
+    featH: 'Was in der App steckt',
+    feats: ['Tageslimit', 'Eigene Chilliki', 'Missionen mit Kamera', 'Aufgaben von Ihnen', 'Wünsche mit Preis', 'Familienziel'],
     priceH: 'Preis',
-    free: 'Es gibt einen kostenlosen Tarif. Chill Move Family ist die Vollversion.',
+    free: 'Es gibt auch einen kostenlosen Tarif.',
     sees: 'Was Chill Move sieht',
-    seesText: 'Nur, welche Apps geöffnet sind und wie lange. Kein Standort, keine Nachrichten, kein Browserverlauf. Kamera-Videos werden nicht gespeichert.',
+    seesText: 'Nur, welche Apps geöffnet sind und wie lange.',
+    nos: ['Kein Standort', 'Keine Nachrichten', 'Kein Browserverlauf', 'Kamera-Videos werden nicht gespeichert'],
     endH: 'Beginnen Sie mit dem Test',
-    endSub: '{n} Fragen zu Ihrer Familie. Sie bekommen einen Plan für die erste Woche: Regeln und Chilliki.',
+    endSub: '{n} Fragen. Sie bekommen einen Plan für die erste Woche.',
     contact: 'Fragen',
   },
   uk: {
-    navCta: 'Пройти тест',
-    sub: 'Chill Move — сімейний застосунок для екранного часу. Ви задаєте ліміт і запас чіліків на тиждень. Дитина заробляє більше рухом і завданнями та сама вирішує, на що їх витратити.',
-    cta: 'Пройти тест для батьків',
-    how: 'Як це працює',
+    navCta: 'Пройти тест', tag: 'Сімейний застосунок для екранного часу',
+    sub: 'Ліміт задаєте ви. Додатковий час дитина заробляє рухом.',
+    cta: 'Пройти тест',
     soon: 'Скоро в App Store і Google Play',
     play: 'Завантажити з Google Play', soonIos: 'App Store — скоро', pricing: 'Ціни', refund: 'Повернення коштів',
-    painH: 'Знайомо?',
-    pains: ['«Ну ще п’ять хвилин!» щовечора', 'Саме вам завжди доводиться казати «ні»', 'Хатні справи й уроки лише після десятого нагадування'],
-    featH: 'Що всередині',
-    feats: [
-      ['⏱️', 'Ліміт, про який каже застосунок', 'Ви задаєте основний час на кожен день. Коли він виходить, про це каже застосунок, а не ви.'],
-      ['🪙', 'Власні чіліки', 'Запас на тиждень без умов і те, що дитина заробила. Витратити чи зібрати, вирішує вона.'],
-      ['🏃', 'Місії з камерою', 'Щодня коротка місія з вправ. Камера рахує повтори на телефоні. Відео не залишає телефон і не зберігається.'],
-      ['✅', 'Завдання від вас', 'Прибрати в кімнаті, зібрати рюкзак. Дитина позначає, що зробила, ви підтверджуєте, чіліки надходять.'],
-      ['🎁', 'Нагороди з ціною', 'Морозиво, обрати фільм, похід у кіно. Ви складаєте список і вручаєте нагороди самі.'],
-      ['🎯', 'Ціль родини', 'Уся родина збирає чіліки на одну спільну справу.'],
+    howH: 'Як це працює',
+    steps: [
+      ['Ви задаєте ліміт', 'Коли час вийшов, про це каже застосунок. Не ви.'],
+      ['Дитина заробляє чіліки', 'Місія з камерою або завдання від вас: +{perAction}.'],
+      ['І сама вирішує, на що їх витратити', 'Додаткові хвилини, нагорода з вашого списку або ціль родини.'],
     ],
+    goal: 'Ціль родини',
+    nums: ['чіліків на тиждень без умов', 'за місію або завдання', '1 чілік = 1 хвилина'],
+    featH: 'Що всередині',
+    feats: ['Ліміт на день', 'Власні чіліки', 'Місії з камерою', 'Завдання від вас', 'Нагороди з ціною', 'Ціль родини'],
     priceH: 'Ціна',
-    free: 'Є безкоштовний тариф. Chill Move Family — повна версія.',
+    free: 'Є й безкоштовний тариф.',
     sees: 'Що бачить Chill Move',
-    seesText: 'Лише які застосунки відкриті й скільки часу. Жодної геолокації, листування чи історії браузера. Відео з камери не зберігається.',
+    seesText: 'Лише які застосунки відкриті й скільки часу.',
+    nos: ['Без геолокації', 'Без листування', 'Без історії браузера', 'Відео з камери не зберігається'],
     endH: 'Почніть із тесту',
-    endSub: '{n} запитань про вашу родину. Ви отримаєте план на перший тиждень: правила й чіліки.',
+    endSub: '{n} запитань. Ви отримаєте план на перший тиждень.',
     contact: 'Запитання',
   },
 };
@@ -191,15 +301,30 @@ for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm
 const test = 'test/?' + pass.toString();
 // Store links under the main button: Google Play is live, the App Store follows when Apple approves.
 const play = storeUrl('android', CONFIG, params.get('utm_campaign') || 'home', 'home', (params.get('utm_source') || 'site').replace(/[^\w.-]/g, '').slice(0, 40) || 'site');
-const stores = () => play
-  ? el('p', { cls: 'small' },
-      el('a', { cls: 'link', href: play, rel: 'noopener', onclick: () => track('store_click', { store: 'android', via: 'home' }) }, O.play),
-      CONFIG.stores.ios.live ? '' : ' · ' + O.soonIos)
-  : el('p', { cls: 'small' }, O.soon);
-const cta = (via, cls = 'btn') => el('a', { cls, href: test, onclick: () => track('home_cta_click', { via }) }, O.cta + ' · ' + T.land.time);
+const ICON = {
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.6v16.8c0 .8.9 1.3 1.6.9l13.6-8.4c.6-.4.6-1.4 0-1.8L6.6 2.7C5.9 2.3 5 2.8 5 3.6z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  coin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.3a3.6 3.6 0 1 0 0 5.4"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7H8.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zm0 0h3.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>',
+  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',
+  ring: '<svg class="ring" viewBox="0 0 104 104"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA6FF"/><stop offset="1" stop-color="#5FD98B"/></linearGradient></defs><circle class="bg" cx="52" cy="52" r="45"/><circle class="fg" cx="52" cy="52" r="45"/></svg>',
+};
+const svg = (name, tag = 'i', cls = '') => { const n = el(tag, { cls, 'aria-hidden': 'true' }); n.innerHTML = ICON[name]; return n; };
+const rv = (node, d = 0) => { node.classList.add('rv'); if (d) node.style.setProperty('--d', d + 's'); return node; };
 
-// The same picture as the first screen of the test: what the child says and the calm answer.
-function hero() {
+const cta = (via, cls = 'btn') => el('a', { cls, href: test, onclick: () => track('home_cta_click', { via }) }, O.cta + ' · ' + T.land.time);
+// Under the main button: Google Play is live, the App Store follows when Apple approves.
+const acts = (via) => [
+  el('div', { cls: 'acts' },
+    cta(via),
+    play && el('a', { cls: 'ghost', href: play, rel: 'noopener', onclick: () => track('store_click', { store: 'android', via: 'home_' + via }) }, svg('play', 'span'), O.play)),
+  el('p', { cls: 'under' }, play ? (CONFIG.stores.ios.live ? '' : O.soonIos) : O.soon),
+];
+
+// What the child says and the calm answer, above the hero from the app.
+function stage() {
   const kid = el('p', { cls: 'bub kid' }), app = el('p', { cls: 'bub app' });
   const box = el('div', { cls: 'bubs' }, kid, app);
   let i = 0;
@@ -209,22 +334,41 @@ function hero() {
     box.classList.remove('go'); void box.offsetWidth; box.classList.add('go');
   };
   put();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(put, 3400);
-  return el('div', { cls: 'hero' }, box, el('img', { src: 'test/img/hero.png', alt: '', width: 400, height: 271 }));
+  if (!still) setInterval(put, 3800);
+  return el('div', { cls: 'stage', 'aria-hidden': 'true' }, box,
+    el('div', { cls: 'spot' },
+      el('div', { cls: 'mascot idle' }),
+      ['a', 'b', 'c'].map((c) => el('span', { cls: 'coin ' + c }, '+' + CHILLIKI.perAction))));
 }
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const reward = T.res.rewards.ice, task = T.res.tasks[2];
-const say = (x, n) => el('div', { cls: 'talk' },
-  el('p', { cls: 'was' }, el('span', {}, T.res.talkBefore), x.b),
-  el('p', { cls: 'now' }, el('span', {}, T.res.talkAfter), fmt(x.a, { n, name: reward, p: CHILLIKI.rewards.ice, task })));
-
+const [h1a, ...h1b] = T.land.h.split('. ');
+const pics = [
+  () => [svg('ring', 'span'), svg('clock', 'span', 'mid')],
+  () => [el('span', { cls: 'track' }), el('div', { cls: 'mascot run' }), el('span', { cls: 'coin' }, '+' + CHILLIKI.perAction)],
+  () => el('div', { cls: 'picks' },
+    el('div', { cls: 'pick' }, '+' + fmt(T.res.min, { m: CHILLIKI.block }), el('span', {}, String(CHILLIKI.block))),
+    el('div', { cls: 'pick' }, T.res.rewards.ice, el('span', {}, String(CHILLIKI.rewards.ice))),
+    el('div', { cls: 'pick' }, O.goal, el('span', {}, '★'))),
+];
 const legal = [
   el('a', { href: CONFIG.legal.privacy }, T.foot.privacy), ' · ', el('a', { href: CONFIG.legal.terms }, T.foot.terms),
   ...(CONFIG.legal.impressum ? [' · ', el('a', { href: CONFIG.legal.impressum }, T.foot.impressum)] : []),
   ' · ', el('a', { href: CONFIG.legal.pricing }, O.pricing), ' · ', el('a', { href: CONFIG.legal.refund }, O.refund),
 ];
+const shots = el('div', { cls: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `test/img/store-${lang}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 })));
+const dots = el('div', { cls: 'dots', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => el('i', i ? {} : { cls: 'on' })));
+const dock = el('div', { cls: 'dock' }, cta('dock'));
+const heroActs = acts('hero');
+const end = el('section', { cls: 'sec end' },
+  el('div', { cls: 'spot', 'aria-hidden': 'true' }, el('div', { cls: 'mascot', id: 'cheer' })),
+  el('h2', {}, O.endH),
+  el('p', { cls: 'lead' }, fmt(O.endSub, vars)),
+  acts('end'));
 
-document.getElementById('app').replaceChildren(el('main', { cls: 'lp' },
+document.getElementById('app').replaceChildren(
+  el('div', { cls: 'sky', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')),
+  el('main', { cls: 'lp' },
   el('header', { cls: 'top' },
     el('div', { cls: 'brand' }, el('img', { src: 'test/img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name),
     el('nav', {},
@@ -232,64 +376,98 @@ document.getElementById('app').replaceChildren(el('main', { cls: 'lp' },
       el('a', { cls: 'btn', href: test, onclick: () => track('home_cta_click', { via: 'top' }) }, O.navCta))),
 
   el('section', { cls: 'hero2' },
-    el('div', {},
-      el('h1', {}, T.land.h),
-      el('p', { cls: 'body' }, O.sub),
-      cta('hero'),
-      stores(),
-      el('a', { cls: 'link', href: '#how' }, O.how + ' ↓')),
-    hero()),
-
-  el('section', { cls: 'sec' },
-    el('h2', {}, O.painH),
-    el('div', { cls: 'pains' }, O.pains.map((t, i) => el('div', { cls: 'pain' }, el('span', { 'aria-hidden': 'true' }, ['🙏', '🙅', '🔁'][i]), t)))),
+    el('div', {}, el('span', { cls: 'eyebrow' }, O.tag)),
+    el('h1', {}, h1b.length ? [h1a + '. ', el('em', {}, h1b.join('. '))] : T.land.h),
+    el('p', { cls: 'lead' }, O.sub),
+    stage(),
+    heroActs),
 
   el('section', { cls: 'sec', id: 'how' },
-    el('h2', {}, T.how.h),
-    el('p', { cls: 'body' }, T.how.sub),
-    el('ol', { cls: 'steps' }, T.how.steps.map((x, i) => el('li', {}, el('i', { 'aria-hidden': 'true' }, String(i + 1)), el('div', {}, el('b', {}, x.t), el('p', {}, fmt(x.d, vars))))))),
+    rv(el('h2', {}, O.howH)),
+    el('div', { cls: 'steps3' }, O.steps.map(([t, d], i) => rv(el('div', { cls: 'step glass' },
+      el('div', { cls: 'pic', 'aria-hidden': 'true' }, pics[i]()),
+      el('span', { cls: 'no' }, '0' + (i + 1)),
+      el('b', {}, t),
+      el('p', {}, fmt(d, vars))), i * .08))),
+    el('div', { cls: 'nums' },
+      [[CHILLIKI.allowance, ''], [CHILLIKI.perAction, '+'], [1, '', ' = 1']].map(([n, pre, post = ''], i) =>
+        rv(el('div', { cls: 'num glass' }, el('b', { 'data-n': n, 'data-pre': pre, 'data-post': post }, pre + n + post), el('span', {}, O.nums[i])), i * .08)))),
 
   el('section', { cls: 'sec' },
-    el('h2', {}, T.res.talkH),
-    el('div', { cls: 'talks' }, say(T.res.talk.time, CHILLIKI.block), say(T.res.talk.want, 0), say(T.res.talk.chore, CHILLIKI.perAction))),
+    rv(el('h2', {}, O.featH)),
+    el('div', { cls: 'grid' }, O.feats.map((t, i) => rv(el('div', { cls: 'feat glass' },
+      svg(['clock', 'coin', 'bolt', 'check', 'gift', 'target'][i]), el('b', {}, t)), (i % 2) * .08)))),
 
   el('section', { cls: 'sec' },
-    el('h2', {}, O.featH),
-    el('div', { cls: 'grid' }, O.feats.map(([i, t, d]) => el('div', { cls: 'feat' }, el('span', { 'aria-hidden': 'true' }, i), el('b', {}, t), el('p', {}, d))))),
+    rv(el('h2', {}, T.res.insideH)),
+    rv(shots), dots),
 
   el('section', { cls: 'sec' },
-    el('h2', {}, T.res.insideH),
-    el('div', { cls: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `test/img/store-${lang}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 })))),
+    rv(el('h2', {}, O.sees)),
+    rv(el('p', { cls: 'lead' }, O.seesText)),
+    rv(el('div', { cls: 'nos' }, O.nos.map((t) => el('span', { cls: 'no1' }, svg('check', 'span'), t))))),
 
   el('section', { cls: 'sec' },
-    el('h2', {}, O.priceH),
-    el('div', { cls: 'price' },
+    rv(el('h2', {}, O.priceH)),
+    rv(el('div', { cls: 'price' },
       el('h3', {}, T.fin.family, el('span', { cls: 'chip' }, fmt(T.fin.chip, vars))),
       el('p', { cls: 'big' }, fmt(T.fin.terms, vars)),
-      el('p', { cls: 'small' }, fmt(T.fin.small, vars)),
-      el('p', { cls: 'small' }, O.free),
+      el('p', { cls: 'free' }, O.free),
       CONFIG.webPay.live && el('div', { cls: 'web' },
         el('p', { cls: 'big' }, fmt(T.fin.web.title, vars)),
         el('a', { cls: 'btn', href: CONFIG.webPay.url, rel: 'noopener', onclick: () => track('web_pay_click', { via: 'home' }) }, T.fin.web.cta),
         el('p', { cls: 'small' }, fmt(T.fin.web.note, vars))),
-      cta('price'))),
-
-  el('section', { cls: 'sec' },
-    el('h2', {}, O.sees),
-    el('p', { cls: 'body' }, O.seesText)),
+      cta('price'),
+      el('p', { cls: 'small' }, fmt(T.fin.small, vars))))),
 
   el('section', { cls: 'sec faqs' },
-    el('h2', {}, T.fin.faqH),
-    T.fin.faq.map((f) => el('details', { cls: 'card faq' }, el('summary', {}, f.q), el('p', { cls: 'body' }, fmt(f.a, vars))))),
+    rv(el('h2', {}, T.fin.faqH)),
+    T.fin.faq.map((f) => rv(el('details', { cls: 'faq' }, el('summary', {}, f.q), el('p', { cls: 'body' }, fmt(f.a, vars)))))),
 
-  el('section', { cls: 'sec end' },
-    el('h2', {}, O.endH),
-    el('p', { cls: 'body' }, fmt(O.endSub, vars)),
-    cta('end'), stores()),
+  rv(end),
 
   el('footer', { cls: 'links' },
     legal, ' · ', el('a', { href: 'mailto:' + CONFIG.supportEmail }, O.contact + ': ' + CONFIG.supportEmail)),
-));
+  ),
+  dock,
+);
+
+// Motion: blocks come in on scroll, numbers count up, the hero at the end starts cheering when seen.
+const countUp = (b) => {
+  const n = +b.dataset.n, t0 = performance.now();
+  if (still || n < 2) return;
+  const tick = (t) => {
+    const k = Math.min(1, (t - t0) / 900), v = Math.round(n * (1 - Math.pow(1 - k, 3)));
+    b.textContent = b.dataset.pre + v + b.dataset.post;
+    if (k < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+};
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-n]').forEach(countUp);
+    if (e.target === end) document.getElementById('cheer').classList.add('cheer');
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach((n) => io.observe(n));
+  // The main button follows on the phone once the first one is out of sight, and steps aside at the end.
+  const seen = new Set();
+  const dk = new IntersectionObserver((es) => {
+    es.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    dock.classList.toggle('on', seen.size === 0 && scrollY > 200);
+  });
+  dk.observe(heroActs[0]); dk.observe(end); dk.observe(document.querySelector('.price .btn'));
+} else {
+  document.querySelectorAll('.rv').forEach((n) => n.classList.add('in'));
+  document.getElementById('cheer').classList.add('cheer');
+}
+shots.addEventListener('scroll', () => {
+  const imgs = [...shots.children], mid = shots.scrollLeft + shots.clientWidth / 2;
+  const at = imgs.reduce((b, im, i) => Math.abs(im.offsetLeft + im.offsetWidth / 2 - mid) < Math.abs(imgs[b].offsetLeft + imgs[b].offsetWidth / 2 - mid) ? i : b, 0);
+  [...dots.children].forEach((d, i) => d.classList.toggle('on', i === at));
+}, { passive: true });
 
 function askConsent(done) {
   const bar = el('div', { cls: 'cookie' }, el('p', {}, T.cookie.text),
