@@ -195,18 +195,24 @@ function mainTime(min) {
   return h === 0 ? fmt(T.res.min, { m }) : m === 0 ? fmt(T.res.hours, { h }) : fmt(T.res.hoursMin, { h, m });
 }
 
+const STORE_ICON = {
+  ios: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>',
+  android: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.6v16.8c0 .8.9 1.3 1.6.9l13.6-8.4c.6-.4.6-1.4 0-1.8L6.6 2.7C5.9 2.3 5 2.8 5 3.6z"/></svg>',
+};
+const storeIcon = (s) => { const i = el('span', { class: 'ico', 'aria-hidden': 'true' }); i.innerHTML = STORE_ICON[s]; return i; };
+
 function storeButtons() {
   const which = E.ios ? ['ios'] : E.android ? ['android'] : ['ios', 'android'];
   return which.map((s) => {
     const url = CONFIG.trial.trialConfirmed ? storeUrl(s, CONFIG, utm.utm_campaign) : null;
     if (!url) {
-      return el('button', { class: 'btn soon', onclick: () => track('store_soon_click', { store: s }) }, s === 'ios' ? T.fin.soonIos : T.fin.soonAndroid);
+      return el('button', { class: 'btn soon store', onclick: () => track('store_soon_click', { store: s }) }, storeIcon(s), s === 'ios' ? T.fin.soonIos : T.fin.soonAndroid);
     }
-    const a = el('a', { class: 'btn', href: url, rel: 'noopener', onclick: () => {
+    const a = el('a', { class: 'btn store', href: url, rel: 'noopener', onclick: () => {
       a.classList.add('busy');
       track('store_click', { store: s, via: params.get('from') === 'qr' ? 'qr' : 'button' });
       setTimeout(() => a.classList.remove('busy'), 4000);
-    } }, s === 'ios' ? T.fin.ios : T.fin.android);
+    } }, storeIcon(s), s === 'ios' ? T.fin.ios : T.fin.android);
     return a;
   });
 }

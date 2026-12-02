@@ -156,5 +156,5 @@ export default {
     ],
   },
   foot: { privacy: 'Privacy', terms: 'Terms', impressum: 'Legal notice', other: 'Deutsch' },
-  cookie: { text: 'We use cookies to see which ads bring visitors. None of your answers about your child are sent.', yes: 'OK', no: 'No, thanks' },
+  cookie: { text: 'We use cookies and record how this page is used (taps and scrolling) to improve the site and to see which ads bring visitors. No names or contacts are collected.', yes: 'OK', no: 'No, thanks' },
 };

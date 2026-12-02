@@ -156,5 +156,5 @@ export default {
     ],
   },
   foot: { privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', impressum: 'Impressum', other: 'English' },
-  cookie: { text: 'Wir verwenden Cookies, um zu sehen, welche Anzeigen Besucher bringen. Ihre Antworten zu Ihrem Kind werden nicht gesendet.', yes: 'OK', no: 'Nein, danke' },
+  cookie: { text: 'Wir verwenden Cookies und zeichnen auf, wie diese Seite genutzt wird (Tippen und Scrollen), um die Website zu verbessern und zu sehen, welche Anzeigen Besucher bringen. Namen oder Kontaktdaten werden nicht erfasst.', yes: 'OK', no: 'Nein, danke' },
 };

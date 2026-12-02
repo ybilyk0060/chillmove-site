@@ -238,3 +238,6 @@ details.card>.body{margin-top:0}
 @media (prefers-reduced-motion:reduce){.screen{animation:none}.load .spinner{animation:none}}
 .ratebox{padding:14px 16px;margin-top:16px}.ratebox h3{font-size:16px}.ratebox .rate{margin-top:10px}.ratebox .rate button{width:44px;height:44px}
 .btn,.opt,.alt,.back,.rate button,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* Store buttons: the store's mark before the words */
+.btn.store{display:flex;align-items:center;justify-content:center;gap:10px}.btn.store .ico{display:flex;flex:none}.btn.store svg{width:20px;height:20px}
