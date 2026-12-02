@@ -221,7 +221,7 @@ function result() {
   const n = CHILLIKI.perAction;
 
   // The plan as four tiles: a number and a few words each.
-  const tile = (icon, big, text) => el('div', { class: 'tile' }, icon === '🪙' ? el('img', { class: 'coin', src: 'img/coin.webp', alt: '', width: 24, height: 24 }) : el('span', { 'aria-hidden': 'true' }, icon), el('b', big.length > 8 ? { class: 'long' } : {}, big), el('p', {}, text));
+  const tile = (icon, big, text) => el('div', { class: 'tile' }, icon === '🪙' ? el('img', { class: 'coin', src: 'img/coin-2.webp', alt: '', width: 24, height: 24 }) : el('span', { 'aria-hidden': 'true' }, icon), el('b', big.length > 8 ? { class: 'long' } : {}, big), el('p', {}, text));
   const plan = el('div', { class: 'tiles' },
     tile('⏱️', mainTime(p.mainMin), T.res.tMain),
     tile('🪙', String(p.allowance), T.res.tAllow),
