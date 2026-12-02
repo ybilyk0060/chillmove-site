@@ -75,7 +75,7 @@ import en from './test/js/i18n/en.js';
 import de from './test/js/i18n/de.js';
 import uk from './test/js/i18n/uk.js';
 import { CONFIG } from './test/js/config.js';
-import { CHILLIKI, QUESTIONS } from './test/js/quiz.js';
+import { CHILLIKI, QUESTIONS, storeUrl } from './test/js/quiz.js';
 import { initAnalytics, track } from './test/js/analytics.js';
 
 const OWN = {
@@ -85,6 +85,7 @@ const OWN = {
     cta: 'Take the quiz for parents',
     how: 'How it works',
     soon: 'Coming soon to the App Store and Google Play',
+    play: 'Get it on Google Play', soonIos: 'App Store coming soon',
     painH: 'Sound familiar?',
     pains: ['“Five more minutes!” every evening', 'You’re always the one saying no', 'Chores and homework only after the tenth reminder'],
     featH: 'What’s inside',
@@ -110,6 +111,7 @@ const OWN = {
     cta: 'Zum Test für Eltern',
     how: 'So funktioniert es',
     soon: 'Bald im App Store und bei Google Play',
+    play: 'Jetzt bei Google Play', soonIos: 'App Store folgt bald',
     painH: 'Kommt Ihnen das bekannt vor?',
     pains: ['Jeden Abend „Noch fünf Minuten!“', 'Immer müssen Sie Nein sagen', 'Aufgaben und Hausaufgaben erst nach der zehnten Erinnerung'],
     featH: 'Was in der App steckt',
@@ -135,6 +137,7 @@ const OWN = {
     cta: 'Пройти тест для батьків',
     how: 'Як це працює',
     soon: 'Скоро в App Store і Google Play',
+    play: 'Завантажити з Google Play', soonIos: 'App Store — скоро',
     painH: 'Знайомо?',
     pains: ['«Ну ще п’ять хвилин!» щовечора', 'Саме вам завжди доводиться казати «ні»', 'Хатні справи й уроки лише після десятого нагадування'],
     featH: 'Що всередині',
@@ -186,6 +189,13 @@ const vars = {
 const pass = new URLSearchParams({ lang });
 for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (params.get(k)) pass.set(k, params.get(k).slice(0, 80));
 const test = 'test/?' + pass.toString();
+// Store links under the main button: Google Play is live, the App Store follows when Apple approves.
+const play = storeUrl('android', CONFIG, params.get('utm_campaign') || 'home', 'home', (params.get('utm_source') || 'site').replace(/[^\w.-]/g, '').slice(0, 40) || 'site');
+const stores = () => play
+  ? el('p', { cls: 'small' },
+      el('a', { cls: 'link', href: play, rel: 'noopener', onclick: () => track('store_click', { store: 'android', via: 'home' }) }, O.play),
+      CONFIG.stores.ios.live ? '' : ' · ' + O.soonIos)
+  : el('p', { cls: 'small' }, O.soon);
 const cta = (via, cls = 'btn') => el('a', { cls, href: test, onclick: () => track('home_cta_click', { via }) }, O.cta + ' · ' + T.land.time);
 
 // The same picture as the first screen of the test: what the child says and the calm answer.
@@ -226,7 +236,7 @@ document.getElementById('app').replaceChildren(el('main', { cls: 'lp' },
       el('h1', {}, T.land.h),
       el('p', { cls: 'body' }, O.sub),
       cta('hero'),
-      el('p', { cls: 'small' }, O.soon),
+      stores(),
       el('a', { cls: 'link', href: '#how' }, O.how + ' ↓')),
     hero()),
 

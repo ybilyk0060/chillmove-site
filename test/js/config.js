@@ -5,7 +5,7 @@ export const CONFIG = {
   minIos: 16,
   stores: {
     ios: { url: '', live: false, providerToken: '' }, // fill after Apple approves
-    android: { url: '', live: false }, // fill after Google approves
+    android: { url: 'https://play.google.com/store/apps/details?id=com.chillmove.app', live: true }, // live in Google Play since 02.12.2026
   },
   // 3 days: the stores' trial on 01.12.2026 (owner's decision). Change only together with the stores.
   trial: { days: 3, trialConfirmed: true },
