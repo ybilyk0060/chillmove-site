@@ -138,3 +138,33 @@ h3{font-size:18px;line-height:1.14;font-weight:600}
 @media (prefers-reduced-motion:reduce){.bub{opacity:1}.bubs.go .bub{animation:none}}
 
 .card.web{background:var(--cm-green-tint)}.web .btn{background:var(--cm-green);color:#0B3D1E}.price .web{margin-top:16px;padding-top:12px;border-top:1px solid var(--cm-stroke)}
+
+/* The same look as the home page (02.12.2026): deep background with a soft glow, glass cards, gradient button. */
+body{background:#0B0D12 radial-gradient(90vmax 70vmax at 0 -10%,rgba(61,91,217,.38),transparent 60%) no-repeat;background-attachment:fixed}
+h1,h2{letter-spacing:-.02em;font-weight:700}
+.btn{background:linear-gradient(135deg,#6C8BFF,#4A63F0 55%,#7B5BFF);box-shadow:0 10px 30px -8px rgba(90,122,247,.7),inset 0 1px 0 rgba(255,255,255,.25);border-radius:18px;transition:transform .15s}
+.btn:active{opacity:1;transform:scale(.97)}
+.btn.soon{background:var(--cm-stroke);box-shadow:none}
+.web .btn{background:var(--cm-green);box-shadow:0 10px 30px -10px rgba(66,205,117,.7)}
+.card,.opt,.tile,.steps li,.gets span{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.09)}
+.card,.tile,.steps li{border-radius:20px}
+.opt{border-width:1px;border-radius:18px;transition:transform .12s,background .12s}
+.opt:active{transform:scale(.98)}
+.opt.on,.opt:active{border-color:#8FA6FF;background:rgba(90,122,247,.25)}
+.card.tint{background:rgba(90,122,247,.16);border-color:rgba(143,166,255,.28)}
+.card.web{background:rgba(66,205,117,.12);border-color:rgba(95,217,139,.3)}
+.faq .steps li{border:0;background:none}
+.bar{background:rgba(255,255,255,.1)}
+.bar i{background:linear-gradient(90deg,#6C8BFF,#5FD98B)}
+.sticky{background:linear-gradient(180deg,transparent,rgba(11,13,18,.92) 38%)}
+.talk .was{background:rgba(255,255,255,.04)}
+.cookie{background:rgba(29,32,37,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tile b{background:linear-gradient(180deg,#fff,#C9D3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* first screen of the test: the app's hero, alive, on the dark stage */
+.hero{background:radial-gradient(120% 120% at 70% 100%,rgba(108,139,255,.4),rgba(123,91,255,.12) 55%,rgba(255,255,255,.03));border-color:rgba(255,255,255,.09);color:var(--cm-text);border-radius:22px}
+.hero .mascot{flex:none;width:42%;max-width:170px;aspect-ratio:1;background:url(../img/hero-idle-2.webp) 0 0/auto 100% no-repeat;animation:cmidle 2.4s steps(20) infinite}
+@keyframes cmidle{to{background-position:calc(100% * 20 / 19) 0}}
+.hero .bub.kid{color:#1A1B1C;border:0}
+.hero .bub.app{background:linear-gradient(135deg,#6C8BFF,#4A63F0)}
+@media (max-height:700px){.hero .mascot{width:30%}}
+@media (prefers-reduced-motion:reduce){.hero .mascot{animation:none}}

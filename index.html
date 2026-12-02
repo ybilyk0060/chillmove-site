@@ -9,6 +9,11 @@
 <meta property="og:description" content="A family app for screen time. You set the limit, your child earns more by moving and doing tasks.">
 <meta property="og:image" content="https://chill-move.com/test/img/store-en-01-limit.jpg">
 <meta name="theme-color" content="#111316">
+<link rel="canonical" href="https://chill-move.com/">
+<link rel="alternate" hreflang="en" href="https://chill-move.com/?lang=en">
+<link rel="alternate" hreflang="de" href="https://chill-move.com/?lang=de">
+<link rel="alternate" hreflang="uk" href="https://chill-move.com/?lang=uk">
+<link rel="alternate" hreflang="x-default" href="https://chill-move.com/">
 <link rel="icon" href="test/img/icon.png">
 <link rel="stylesheet" href="test/css/app.css">
 <style>
@@ -22,7 +27,8 @@ body{background:#0B0D12;overflow-x:hidden}
 .sky i:nth-child(3){width:50vmax;height:50vmax;left:10vw;bottom:-30vmax;background:radial-gradient(circle,#1FA35A 0,transparent 65%);opacity:.22;animation:drift 34s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(6vmax,4vmax,0) scale(1.15)}}
 .lp{max-width:1080px;margin:0 auto;padding:0 20px calc(110px + env(safe-area-inset-bottom))}
-.lp a.btn{text-decoration:none}
+.lp a.btn{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn svg{width:20px;height:20px;flex:none}.btn span,.alt span{display:flex}
 .top{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -20px;padding:calc(10px + env(safe-area-inset-top)) 20px 10px;background:rgba(11,13,18,.62);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
 .top .brand{font-size:17px;letter-spacing:-.01em;white-space:nowrap}
 .top nav{display:flex;align-items:center;gap:4px;white-space:nowrap;font-weight:600;font-size:13px}
@@ -32,10 +38,10 @@ body{background:#0B0D12;overflow-x:hidden}
 .btn:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
 @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
 @media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(90,122,247,.85),inset 0 1px 0 rgba(255,255,255,.25)}}
-.ghost{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:10px;border-radius:18px;font-weight:600;font-size:15px;color:var(--cm-text);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.ghost svg{width:20px;height:20px;flex:none}
-.btn:active,.ghost:active{transform:scale(.97);opacity:1}
-.feat:active,.faqs summary:active{background:rgba(255,255,255,.1)}
+.alt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:10px;border-radius:18px;font-weight:600;font-size:15px;color:var(--cm-text);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.alt svg{width:20px;height:20px;flex:none}
+.btn:active,.alt:active{transform:scale(.97);opacity:1}
+.faqs summary:active{background:rgba(255,255,255,.1)}
 a,summary,.spot{-webkit-tap-highlight-color:transparent}
 a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3px;border-radius:12px}
 #how{scroll-margin-top:80px}
@@ -43,23 +49,24 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 @keyframes hop{0%{transform:none}35%{transform:translateY(-34px) scale(1.04,.97)}70%{transform:translateY(0) scale(.97,1.03)}100%{transform:none}}
 .under{font-size:13px;color:var(--cm-gray);text-align:center;margin-top:10px}
 
-.hero2{display:grid;gap:8px;padding:22px 0 0}
+.lp a.navcta{display:none}
+.hero2{display:grid;gap:8px;padding:16px 0 0}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#C9D3FF;background:rgba(90,122,247,.16);border:1px solid rgba(143,166,255,.28);padding:6px 12px;border-radius:999px}
 .eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cm-green);box-shadow:0 0 0 4px rgba(66,205,117,.2)}
-.hero2 h1{font-size:clamp(34px,9.6vw,44px);line-height:1.04;letter-spacing:-.03em;font-weight:700;margin-top:14px;text-wrap:balance}
+.hero2 h1{font-size:clamp(32px,9vw,44px);line-height:1.04;letter-spacing:-.03em;font-weight:700;margin-top:10px;text-wrap:balance}
 .hero2 h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#8FA6FF,#B79BFF 55%,#5FD98B);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:17px;line-height:1.4;color:var(--cm-body);margin-top:12px;max-width:30em;text-wrap:pretty}
+.lead{font-size:17px;line-height:1.4;color:var(--cm-body);margin-top:10px;max-width:30em;text-wrap:pretty}
 .acts{margin-top:6px}
 /* the stage: what the child says, the calm answer, and the hero from the app */
-.stage{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:10px}
-.stage .bubs{width:100%;min-height:104px;justify-content:flex-end;align-self:stretch;flex:none}
-.stage .bub{max-width:82%;font-size:15px;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.stage .bubs{width:100%;min-height:92px;gap:6px;justify-content:flex-end;align-self:stretch;flex:none}
+.stage .bub{max-width:82%;font-size:14px;padding:8px 12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
 .stage .bub.kid{background:#fff;color:#1A1B1C;border:0}
 .stage .bub.app{background:linear-gradient(135deg,#6C8BFF,#4A63F0)}
-.spot{position:relative;width:230px;height:206px;margin-top:-30px}
-.spot:before{content:"";position:absolute;left:50%;top:52%;width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(108,139,255,.55) 0,rgba(123,91,255,.18) 45%,transparent 70%);animation:pulse 4s ease-in-out infinite}
+.spot{position:relative;width:200px;height:158px;margin-top:-22px}
+.spot:before{content:"";position:absolute;left:50%;top:52%;width:230px;height:230px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(108,139,255,.55) 0,rgba(123,91,255,.18) 45%,transparent 70%);animation:pulse 4s ease-in-out infinite}
 @keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.8}}
-.mascot{position:absolute;left:50%;bottom:0;width:220px;height:220px;margin-left:-110px;background:0 0/auto 100% no-repeat}
+.mascot{position:absolute;left:50%;bottom:0;width:176px;height:176px;margin-left:-88px;background:0 0/auto 100% no-repeat}
 .mascot.idle{background-image:url(test/img/hero-idle-2.webp);animation:f20 2.4s steps(20) infinite}
 .mascot.run{background-image:url(test/img/hero-run-2.webp);animation:f12 .8s steps(12) infinite}
 .mascot.cheer{-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 71%);mask-image:radial-gradient(circle,#000 58%,transparent 71%);background-image:url(test/img/hero-cheer-2.webp);animation:f16 1.5s steps(16) infinite}
@@ -70,7 +77,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .c{width:22px;height:22px;flex:none;display:block}
 .pick span{display:inline-flex;align-items:center;gap:6px}.pick .c{width:18px;height:18px}
 .num .c{width:30px;height:30px}
-.feat .c{width:42px;height:42px;filter:drop-shadow(0 8px 12px rgba(251,205,67,.35))}
+
 .coin.a{left:2%;bottom:40%}.coin.b{right:0;bottom:55%;animation-delay:1.2s}.coin.c{right:14%;bottom:18%;animation-delay:2.4s}
 @keyframes rise{0%{opacity:0;transform:translateY(14px) scale(.8)}18%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}
 
@@ -78,9 +85,10 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .sec>h2{font-size:clamp(26px,7.4vw,36px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0;text-wrap:balance}
 .glass{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.09);border-radius:24px}
 /* three steps, each with a moving picture */
-.steps3{display:grid;gap:14px;margin-top:20px}
-.step{padding:0 0 20px;overflow:hidden}
-.step .pic{position:relative;height:150px;border-radius:23px 23px 0 0;background:radial-gradient(120% 100% at 50% 0,rgba(90,122,247,.28),transparent 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.steps3{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -20px 0;padding:0 20px 14px;scroll-padding:0 20px;scrollbar-width:none}
+.steps3::-webkit-scrollbar{display:none}
+.step{flex:none;width:84%;max-width:340px;scroll-snap-align:center;padding:0 0 20px;overflow:hidden}
+.step .pic{position:relative;height:132px;border-radius:23px 23px 0 0;background:radial-gradient(120% 100% at 50% 0,rgba(90,122,247,.28),transparent 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .step .no{display:inline-flex;margin:16px 20px 0;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--cm-blue-strong)}
 .step b{display:block;margin:6px 20px 0;font-size:21px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
 .step p{margin:8px 20px 0;color:var(--cm-body);font-size:15px;line-height:1.4}
@@ -92,9 +100,9 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .pic .mid{position:absolute;display:flex;align-items:center;justify-content:center;width:52px;height:52px;color:#fff}
 .pic .mid svg{width:34px;height:34px}
 .track{position:absolute;left:0;right:0;bottom:22px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 10px,transparent 10px 20px)}
-.pic .mascot.run{width:120px;height:120px;margin:0;left:0;bottom:6px;animation:f12 .8s steps(12) infinite,dash 7s linear infinite}
-@keyframes dash{from{transform:translateX(-130px)}to{transform:translateX(calc(100vw + 20px))}}
-.pic .coin{right:14%;bottom:auto;top:62px;left:auto}
+.pic .mascot.run{width:112px;height:112px;margin:0;left:0;bottom:4px;animation:f12 .8s steps(12) infinite,dash 3.6s linear infinite}
+@keyframes dash{from{left:-120px}to{left:100%}}
+.pic .coin{right:10%;bottom:auto;top:52px;left:auto}
 .picks{display:flex;flex-direction:column;gap:8px;width:78%}
 .pick{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-radius:14px;font-weight:600;font-size:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);animation:pick 6s ease-in-out infinite}
 .pick:nth-child(2){animation-delay:2s}.pick:nth-child(3){animation-delay:4s}
@@ -106,15 +114,6 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .num+.num{border-top:1px solid rgba(255,255,255,.08)}
 .num b{flex:none;min-width:2.6em;font-size:30px;line-height:1;letter-spacing:-.03em;font-weight:700;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFE27A,#FBCD43);-webkit-background-clip:text;background-clip:text;color:transparent}
 .num span{font-size:15px;line-height:1.3;color:var(--cm-body)}
-/* what is inside: six tiles, a name each */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-.feat{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:112px;justify-content:space-between;transition:transform .25s,border-color .25s}
-.feat i{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#6C8BFF,#7B5BFF);box-shadow:0 8px 20px -8px rgba(108,139,255,.9)}
-.feat:nth-child(2) i,.feat:nth-child(5) i{background:linear-gradient(135deg,#FFD65C,#F2A93B);color:#3A2A00;box-shadow:0 8px 20px -8px rgba(251,205,67,.8)}
-.feat:nth-child(3) i,.feat:nth-child(4) i{background:linear-gradient(135deg,#5FD98B,#1FA35A);box-shadow:0 8px 20px -8px rgba(66,205,117,.8)}
-.feat svg{width:22px;height:22px}
-.feat b{font-size:16px;line-height:1.2;letter-spacing:-.01em;font-weight:600}
-@media (hover:hover){.feat:hover{transform:translateY(-4px);border-color:rgba(143,166,255,.4)}}
 /* screenshots: swipe on the phone */
 .lp .shots{gap:14px;margin:20px -20px 0;padding:6px 20px 18px;scroll-padding:0 20px}
 .lp .shots img{width:64%;max-width:270px;border-radius:26px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 6px rgba(255,255,255,.03)}
@@ -136,8 +135,12 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .plan span{display:block;font-size:13px;font-weight:600;color:var(--cm-body)}
 .plan b{display:block;margin-top:6px;font-size:26px;line-height:1.1;letter-spacing:-.02em;font-weight:700;font-variant-numeric:tabular-nums}
 .price .small{text-align:left;font-size:12px;color:var(--cm-gray)}
-.price .free{font-size:14px;color:var(--cm-body);margin-top:12px}
-.price .btn{margin-top:16px}
+.price .acts{margin-top:16px}
+.freep{margin-top:12px;padding:18px 20px}
+.freep h3{font-size:16px;font-weight:600}
+.freep ul{list-style:none;padding:0;margin-top:6px}
+.freep li{display:flex;gap:10px;align-items:flex-start;margin-top:8px;color:var(--cm-body);font-size:15px;line-height:1.35}
+.freep li span{flex:none;width:18px;height:18px;color:var(--cm-green);margin-top:1px}.freep svg{width:18px;height:18px}
 .faqs .faq{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:0;margin-top:10px}
 .faqs summary{list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 18px;font-size:16px}
 .faqs summary::-webkit-details-marker{display:none}
@@ -146,7 +149,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .faqs .body{margin:0;padding:0 18px 16px}
 /* the end: the hero cheers */
 .end{position:relative;text-align:center;padding:8px 20px 26px;border-radius:28px;background:radial-gradient(120% 90% at 50% 0,rgba(123,91,255,.35),rgba(90,122,247,.12) 60%,rgba(255,255,255,.03));border:1px solid rgba(143,166,255,.3);overflow:hidden}
-.end .spot{margin:0 auto}
+.end .spot{margin:0 auto;width:230px;height:206px}.end .mascot{width:220px;height:220px;margin-left:-110px}
 .end h2{font-size:clamp(28px,8vw,40px);letter-spacing:-.03em;font-weight:700;margin-top:4px}
 .end .lead{margin:10px auto 0}
 .end .acts{max-width:380px;margin:14px auto 0}
@@ -160,11 +163,12 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .rv.in{opacity:1;transform:none}
 @media (min-width:760px){
   .lp{padding-bottom:60px}
+  .lp a.navcta{display:flex}
   .hero2{grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 20px}
   .hero2 h1{font-size:64px}
   .lead{font-size:20px}
   .acts{display:flex;gap:12px;max-width:520px;margin-top:22px}
-  .acts .btn,.acts .ghost{margin-top:0;white-space:nowrap}
+  .acts .btn,.acts .alt{margin-top:0;white-space:nowrap}
   .under{text-align:left}
   .stage{grid-column:2;grid-row:1 / span 6;margin:0}
   .stage .bub{font-size:17px;padding:12px 16px}
@@ -172,18 +176,15 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
   .hero2 .mascot{width:330px;height:330px;margin-left:-165px}
   .sec{margin-top:120px}
   .sec>h2{font-size:46px}
-  .steps3{grid-template-columns:repeat(3,1fr);gap:18px}
+  .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;overflow:visible;margin:28px 0 0;padding:0}.step{width:auto;max-width:none}
   .step .pic{height:180px}
-  @keyframes dash{from{transform:translateX(-130px)}to{transform:translateX(380px)}}
   .nums{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 0;margin-top:18px}.num{flex-direction:column;text-align:center;padding:22px 16px;gap:10px}.num+.num{border-top:0;border-left:1px solid rgba(255,255,255,.08)}.num b{font-size:52px;min-width:0}
-  .grid{grid-template-columns:repeat(3,1fr);gap:18px}
-  .feat{padding:22px;min-height:140px}.feat b{font-size:19px}
   .lp .shots{justify-content:center;overflow:visible;margin:28px 0 0;padding:0;gap:26px}
   .lp .shots img{width:28%}
   .lp .shots img:nth-child(1){transform:rotate(-4deg) translateY(14px)}
   .lp .shots img:nth-child(3){transform:rotate(4deg) translateY(14px)}
   .dots,.dock{display:none}
-  .price{max-width:560px;padding:32px}
+  .pay{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}.pay>h2{grid-column:1 / -1}.pay .freep{margin-top:20px;padding:28px}.price{padding:32px}.price .acts{max-width:none}.price .acts>*{flex:1}
   .plan{padding:20px}.plan b{font-size:34px}
   .faqs{max-width:720px}
   .end{padding:20px 20px 44px}
@@ -217,7 +218,9 @@ const OWN = {
     cta: 'Take the quiz',
     soon: 'Coming soon to the App Store and Google Play',
     play: 'Get it on Google Play', soonIos: 'App Store coming soon', pricing: 'Pricing', refund: 'Refunds',
-    howH: 'How it works',
+    howH: 'Three steps instead of arguing', install: 'Try it free', lang: 'EN',
+    freeH: 'Free forever', freeList: ['App blocking and main time for each day of the week', 'One child', '1 real reward'],
+    devQ: 'Which phones does it work on?', devA: 'Android: on Google Play now. iPhone: coming soon to the App Store, iOS {v} or later.',
     steps: [
       ['You set the limit', 'When time is up, the app says so. Not you.'],
       ['Your child earns Chilliki', 'A mission with the camera or a task from you: +{perAction}.'],
@@ -225,14 +228,11 @@ const OWN = {
     ],
     goal: 'Family goal',
     nums: ['Chilliki a week, no conditions', 'for a mission or a task', '1 Chilliki = 1 minute'],
-    featH: 'What’s inside',
-    feats: ['Daily limit', 'Chilliki of their own', 'Camera missions', 'Tasks from you', 'Rewards you choose', 'Family goal'],
-    priceH: 'Price', perYear: 'Yearly', perMonth: 'Monthly',
-    free: 'There is a free plan too.',
+    priceH: 'Start free', perYear: 'Yearly', perMonth: 'Monthly',
     sees: 'What Chill Move sees',
     seesText: 'Only which apps are open and for how long.',
     nos: ['No location', 'No messages', 'No browser history', 'Camera video is not saved'],
-    endH: 'Start with the quiz',
+    endH: 'Start with the quiz', endH2: 'Ready to try?', endSub2: 'Install the app, or start with the quiz: {n} questions and a plan for the first week.',
     endSub: '{n} questions. You get a plan for the first week.',
     contact: 'Questions',
   },
@@ -242,7 +242,9 @@ const OWN = {
     cta: 'Zum Test',
     soon: 'Bald im App Store und bei Google Play',
     play: 'Jetzt bei Google Play', soonIos: 'App Store folgt bald', pricing: 'Preise', refund: 'Rückerstattung',
-    howH: 'So funktioniert es',
+    howH: 'Drei Schritte statt Streit', install: 'Kostenlos testen', lang: 'DE',
+    freeH: 'Für immer kostenlos', freeList: ['App-Sperre und Grundzeit für jeden Wochentag', 'Ein Kind', '1 echter Wunsch'],
+    devQ: 'Auf welchen Handys läuft die App?', devA: 'Android: jetzt bei Google Play. iPhone: bald im App Store, ab iOS {v}.',
     steps: [
       ['Sie legen das Limit fest', 'Ist die Zeit um, sagt das die App. Nicht Sie.'],
       ['Ihr Kind verdient Chilliki', 'Eine Mission mit der Kamera oder eine Aufgabe von Ihnen: +{perAction}.'],
@@ -250,14 +252,11 @@ const OWN = {
     ],
     goal: 'Familienziel',
     nums: ['Chilliki pro Woche, ohne Bedingungen', 'für eine Mission oder Aufgabe', '1 Chilliki = 1 Minute'],
-    featH: 'Was in der App steckt',
-    feats: ['Tageslimit', 'Eigene Chilliki', 'Missionen mit Kamera', 'Aufgaben von Ihnen', 'Wünsche mit Preis', 'Familienziel'],
-    priceH: 'Preis', perYear: 'Jährlich', perMonth: 'Monatlich',
-    free: 'Es gibt auch einen kostenlosen Tarif.',
+    priceH: 'Kostenlos starten', perYear: 'Jährlich', perMonth: 'Monatlich',
     sees: 'Was Chill Move sieht',
     seesText: 'Nur, welche Apps geöffnet sind und wie lange.',
     nos: ['Kein Standort', 'Keine Nachrichten', 'Kein Browserverlauf', 'Kamera-Videos werden nicht gespeichert'],
-    endH: 'Beginnen Sie mit dem Test',
+    endH: 'Beginnen Sie mit dem Test', endH2: 'Bereit zum Ausprobieren?', endSub2: 'Installieren Sie die App oder beginnen Sie mit dem Test: {n} Fragen und ein Plan für die erste Woche.',
     endSub: '{n} Fragen. Sie bekommen einen Plan für die erste Woche.',
     contact: 'Fragen',
   },
@@ -267,7 +266,9 @@ const OWN = {
     cta: 'Пройти тест',
     soon: 'Скоро в App Store і Google Play',
     play: 'Завантажити з Google Play', soonIos: 'App Store — скоро', pricing: 'Ціни', refund: 'Повернення коштів',
-    howH: 'Як це працює',
+    howH: 'Три кроки замість суперечок', install: 'Спробувати безкоштовно', lang: 'UA',
+    freeH: 'Безкоштовно назавжди', freeList: ['Блокування застосунків і основний час на кожен день тижня', 'Одна дитина', '1 справжня нагорода'],
+    devQ: 'На яких телефонах працює?', devA: 'Android: уже в Google Play. iPhone: скоро в App Store, потрібна iOS {v} або новіша.',
     steps: [
       ['Ви задаєте ліміт', 'Коли час вийшов, про це каже застосунок. Не ви.'],
       ['Дитина заробляє чіліки', 'Місія з камерою або завдання від вас: +{perAction}.'],
@@ -275,14 +276,11 @@ const OWN = {
     ],
     goal: 'Ціль родини',
     nums: ['чіліків на тиждень без умов', 'за місію або завдання', '1 чілік = 1 хвилина'],
-    featH: 'Що всередині',
-    feats: ['Ліміт на день', 'Власні чіліки', 'Місії з камерою', 'Завдання від вас', 'Нагороди з ціною', 'Ціль родини'],
-    priceH: 'Ціна', perYear: 'На рік', perMonth: 'На місяць',
-    free: 'Є й безкоштовний тариф.',
+    priceH: 'Почніть безкоштовно', perYear: 'На рік', perMonth: 'На місяць',
     sees: 'Що бачить Chill Move',
     seesText: 'Лише які застосунки відкриті й скільки часу.',
     nos: ['Без геолокації', 'Без листування', 'Без історії браузера', 'Відео з камери не зберігається'],
-    endH: 'Почніть із тесту',
+    endH: 'Почніть із тесту', endH2: 'Готові спробувати?', endSub2: 'Встановіть застосунок або почніть із тесту: {n} запитань і план на перший тиждень.',
     endSub: '{n} запитань. Ви отримаєте план на перший тиждень.',
     contact: 'Запитання',
   },
@@ -336,12 +334,19 @@ const rv = (node, d = 0) => { node.classList.add('rv'); if (d) node.style.setPro
 
 const cta = (via, cls = 'btn') => el('a', { cls, href: test, onclick: () => track('home_cta_click', { via }) }, O.cta + ' · ' + T.land.time);
 // Under the main button: Google Play is live, the App Store follows when Apple approves.
+// On an iPhone the Google Play button leads nowhere useful: until the App Store is live the test stays the main way there.
+const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const canInstall = play && !iphone;
+const store = (via, cls, label) => el('a', { cls, href: play, rel: 'noopener', onclick: () => track('store_click', { store: 'android', via: 'home_' + via }) }, svg('play', 'span'), label);
+const under = () => el('p', { cls: 'under' }, play ? (CONFIG.stores.ios.live ? '' : O.soonIos) : O.soon);
 const acts = (via) => [
-  el('div', { cls: 'acts' },
-    cta(via),
-    play && el('a', { cls: 'ghost', href: play, rel: 'noopener', onclick: () => track('store_click', { store: 'android', via: 'home_' + via }) }, svg('play', 'span'), O.play)),
-  el('p', { cls: 'under' }, play ? (CONFIG.stores.ios.live ? '' : O.soonIos) : O.soon),
+  el('div', { cls: 'acts' }, cta(via), canInstall && store(via, 'alt', O.play)),
+  under(),
 ];
+// Where the price is: installing first, the test second.
+const buy = (via) => canInstall
+  ? [el('div', { cls: 'acts' }, store(via, 'btn', O.install), cta(via, 'alt')), under()]
+  : acts(via);
 
 // What the child says and the calm answer, above the hero from the app.
 function stage() {
@@ -381,12 +386,18 @@ const legal = [
 const shots = el('div', { cls: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `test/img/store-${lang}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 })));
 const dots = el('div', { cls: 'dots', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => el('i', i ? {} : { cls: 'on' })));
 const dock = el('div', { cls: 'dock' }, cta('dock'));
+const steps = el('div', { cls: 'steps3' }, O.steps.map(([t, d], i) => el('div', { cls: 'step glass' },
+  el('div', { cls: 'pic', 'aria-hidden': 'true' }, pics[i]()),
+  el('span', { cls: 'no' }, '0' + (i + 1)),
+  el('b', {}, t),
+  el('p', {}, fmt(d, vars)))));
+const stepDots = el('div', { cls: 'dots', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => el('i', i ? {} : { cls: 'on' })));
 const heroActs = acts('hero');
 const end = el('section', { cls: 'sec end' },
   el('div', { cls: 'spot', 'aria-hidden': 'true' }, el('div', { cls: 'mascot', id: 'cheer' })),
-  el('h2', {}, O.endH),
-  el('p', { cls: 'lead' }, fmt(O.endSub, vars)),
-  acts('end'));
+  el('h2', {}, canInstall ? O.endH2 : O.endH),
+  el('p', { cls: 'lead' }, fmt(canInstall ? O.endSub2 : O.endSub, vars)),
+  buy('end'));
 
 document.getElementById('app').replaceChildren(
   el('div', { cls: 'sky', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')),
@@ -394,8 +405,8 @@ document.getElementById('app').replaceChildren(
   el('header', { cls: 'top' },
     el('div', { cls: 'brand' }, el('img', { src: 'test/img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name),
     el('nav', {},
-      CONFIG.langs.filter((x) => x !== lang).map((x) => el('a', { href: '?lang=' + x, lang: x }, x.toUpperCase())),
-      el('a', { cls: 'btn', href: test, onclick: () => track('home_cta_click', { via: 'top' }) }, O.navCta))),
+      CONFIG.langs.filter((x) => x !== lang).map((x) => el('a', { href: '?lang=' + x, lang: x }, OWN[x].lang)),
+      el('a', { cls: 'btn navcta', href: test, onclick: () => track('home_cta_click', { via: 'top' }) }, O.navCta))),
 
   el('section', { cls: 'hero2' },
     el('div', {}, el('span', { cls: 'eyebrow' }, O.tag)),
@@ -404,49 +415,42 @@ document.getElementById('app').replaceChildren(
     stage(),
     heroActs),
 
-  el('section', { cls: 'sec', id: 'how' },
-    rv(el('h2', {}, O.howH)),
-    el('div', { cls: 'steps3' }, O.steps.map(([t, d], i) => rv(el('div', { cls: 'step glass' },
-      el('div', { cls: 'pic', 'aria-hidden': 'true' }, pics[i]()),
-      el('span', { cls: 'no' }, '0' + (i + 1)),
-      el('b', {}, t),
-      el('p', {}, fmt(d, vars))), i * .08))),
-    rv(el('div', { cls: 'nums glass' },
-      [[CHILLIKI.allowance, ''], [CHILLIKI.perAction, '+'], [1, '', ' = 1']].map(([n, pre, post = ''], i) =>
-        el('div', { cls: 'num' }, coin(), el('b', { 'data-n': n, 'data-pre': pre, 'data-post': post }, pre + n + post), el('span', {}, O.nums[i])))))),
-
-  el('section', { cls: 'sec' },
-    rv(el('h2', {}, O.featH)),
-    el('div', { cls: 'grid' }, O.feats.map((t, i) => rv(el('div', { cls: 'feat glass' },
-      i === 1 ? coin() : svg(['clock', 'coin', 'bolt', 'check', 'gift', 'target'][i]), el('b', {}, t)), (i % 2) * .08)))),
-
   el('section', { cls: 'sec' },
     rv(el('h2', {}, T.res.insideH)),
     rv(shots), dots),
+
+  el('section', { cls: 'sec', id: 'how' },
+    rv(el('h2', {}, O.howH)),
+    rv(steps), stepDots,
+    rv(el('div', { cls: 'nums glass' },
+      [[CHILLIKI.allowance, ''], [CHILLIKI.perAction, '+'], [1, '', ' = 1']].map(([n, pre, post = ''], i) =>
+        el('div', { cls: 'num' }, coin(), el('b', { 'data-n': n, 'data-pre': pre, 'data-post': post }, pre + n + post), el('span', {}, O.nums[i])))))),
 
   el('section', { cls: 'sec' },
     rv(el('h2', {}, O.sees)),
     rv(el('p', { cls: 'lead' }, O.seesText)),
     rv(el('div', { cls: 'nos' }, O.nos.map((t) => el('span', { cls: 'no1' }, svg('check', 'span'), t))))),
 
-  el('section', { cls: 'sec' },
+  el('section', { cls: 'sec pay' },
     rv(el('h2', {}, O.priceH)),
     rv(el('div', { cls: 'price' },
       el('h3', {}, T.fin.family, el('span', { cls: 'chip' }, fmt(T.fin.chip, vars))),
       el('div', { cls: 'plans' },
         el('div', { cls: 'plan main' }, el('span', {}, O.perYear), el('b', {}, price.year)),
         el('div', { cls: 'plan' }, el('span', {}, O.perMonth), el('b', {}, price.month))),
-      el('p', { cls: 'free' }, O.free),
       CONFIG.webPay.live && el('div', { cls: 'web' },
         el('p', { cls: 'big' }, fmt(T.fin.web.title, vars)),
         el('a', { cls: 'btn', href: CONFIG.webPay.url, rel: 'noopener', onclick: () => track('web_pay_click', { via: 'home' }) }, T.fin.web.cta),
         el('p', { cls: 'small' }, fmt(T.fin.web.note, vars))),
-      cta('price'),
-      el('p', { cls: 'small' }, fmt(T.fin.small, vars))))),
+      buy('price'),
+      el('p', { cls: 'small' }, fmt(T.fin.small, vars)))),
+    rv(el('div', { cls: 'freep glass' },
+      el('h3', {}, O.freeH),
+      el('ul', {}, O.freeList.map((t) => el('li', {}, svg('check', 'span'), t)))))),
 
   el('section', { cls: 'sec faqs' },
     rv(el('h2', {}, T.fin.faqH)),
-    T.fin.faq.map((f) => rv(el('details', { cls: 'faq' }, el('summary', {}, f.q), el('p', { cls: 'body' }, fmt(f.a, vars)))))),
+    [...T.fin.faq, ...(CONFIG.stores.ios.live ? [] : [{ q: O.devQ, a: O.devA }])].map((f) => rv(el('details', { cls: 'faq' }, el('summary', {}, f.q), el('p', { cls: 'body' }, fmt(f.a, vars)))))),
 
   rv(end),
 
@@ -463,9 +467,10 @@ const countUp = (b) => {
   const tick = (t) => {
     const k = Math.min(1, (t - t0) / 900), v = Math.round(n * (1 - Math.pow(1 - k, 3)));
     b.textContent = b.dataset.pre + v + b.dataset.post;
-    if (k < 1) requestAnimationFrame(tick);
+    if (k < 1 && t - t0 < 1250) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+  setTimeout(() => { b.textContent = b.dataset.pre + n + b.dataset.post; }, 1300);
 };
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -482,16 +487,17 @@ if ('IntersectionObserver' in window) {
     es.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
     dock.classList.toggle('on', seen.size === 0 && scrollY > 200);
   });
-  dk.observe(heroActs[0]); dk.observe(end); dk.observe(document.querySelector('.price .btn'));
+  dk.observe(heroActs[0]); dk.observe(end); dk.observe(document.querySelector('.price .acts'));
 } else {
   document.querySelectorAll('.rv').forEach((n) => n.classList.add('in'));
   document.getElementById('cheer').classList.add('cheer');
 }
-shots.addEventListener('scroll', () => {
-  const imgs = [...shots.children], mid = shots.scrollLeft + shots.clientWidth / 2;
-  const at = imgs.reduce((b, im, i) => Math.abs(im.offsetLeft + im.offsetWidth / 2 - mid) < Math.abs(imgs[b].offsetLeft + imgs[b].offsetWidth / 2 - mid) ? i : b, 0);
+const follow = (row, dots) => row.addEventListener('scroll', () => {
+  const kids = [...row.children], mid = row.scrollLeft + row.clientWidth / 2;
+  const at = kids.reduce((b, k, i) => Math.abs(k.offsetLeft + k.offsetWidth / 2 - mid) < Math.abs(kids[b].offsetLeft + kids[b].offsetWidth / 2 - mid) ? i : b, 0);
   [...dots.children].forEach((d, i) => d.classList.toggle('on', i === at));
 }, { passive: true });
+follow(shots, dots); follow(steps, stepDots);
 
 function askConsent(done) {
   const bar = el('div', { cls: 'cookie' }, el('p', {}, T.cookie.text),
