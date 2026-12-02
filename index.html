@@ -162,6 +162,18 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 /* things come in as you scroll */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
+/* short phones (Android with the browser bars: ~620px tall): the first button must stay on the first screen */
+@media (max-width:759px) and (max-height:700px){
+  .hero2{padding-top:10px;gap:6px}
+  .hero2 h1{font-size:clamp(29px,8vw,34px);margin-top:6px}
+  .lead{font-size:16px;margin-top:4px}
+  .stage .bubs{min-height:72px;gap:5px}
+  .stage .bub{font-size:13px;padding:7px 11px}
+  .spot{height:118px}.spot:before{width:180px;height:180px}
+  .hero2 .mascot{width:128px;height:128px;margin-left:-64px}
+  .coin{height:28px;font-size:13px}.coin .c{width:18px;height:18px}
+  .coin.p1{bottom:38%}.coin.p2{bottom:46%}.coin.p3{display:none}
+}
 @media (min-width:760px){
   .lp{padding-bottom:60px}
   .lp a.navcta{display:flex}
