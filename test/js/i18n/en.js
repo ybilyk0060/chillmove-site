@@ -53,7 +53,7 @@ export default {
   res: {
     label: 'Your family’s profile',
     profiles: {
-      calm: { name: 'Calm Waters', d: 'It rarely comes to an argument. Rules help keep it that way.' },
+      calm: { name: 'Almost No Arguments', d: 'It rarely comes to an argument. Rules help keep it that way.' },
       five: { name: 'Five More Minutes', d: 'There is a limit, but the end of screen time gets renegotiated every day.' },
       tug: { name: 'Daily Tug-of-War', d: 'Phone time and requests for more turn into an argument almost every day.' },
       norules: { name: 'No Rules Yet', d: 'There are no fixed screen rules at home yet.' },

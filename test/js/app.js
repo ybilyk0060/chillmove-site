@@ -280,13 +280,14 @@ function result() {
     el('p', { class: 'label' }, T.res.label),
     el('h1', {}, P.name),
     el('p', { class: 'body' }, P.d),
+    // The rating sits right under the profile: at the bottom nobody reached it (owner 02.12.2026).
+    el('div', { class: 'card center ratebox' }, el('h3', {}, T.res.rateH), rate, rateNote),
     el('h3', { class: 'faqh' }, T.res.planH),
     plan,
     el('p', { class: 'tiny left' }, T.res.planNote),
     week, talk, about, start,
     el('div', { class: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((v) => el('img', { src: `img/store-${pubLang}-${v}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 }))),
     final,
-    el('div', { class: 'card center' }, el('h3', {}, T.res.rateH), rate, rateNote),
     el('p', { class: 'tiny' }, T.res.disclaimer),
     footer(),
   ), sticky));

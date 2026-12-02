@@ -236,3 +236,4 @@ details.card>.body{margin-top:0}
 .load .body{font-size:18px;font-weight:600;color:var(--cm-text);margin-top:14px}
 @media (max-height:700px){h1{font-size:28px}.opt{min-height:56px;padding:12px 16px}}
 @media (prefers-reduced-motion:reduce){.screen{animation:none}.load .spinner{animation:none}}
+.ratebox{padding:14px 16px;margin-top:16px}.ratebox h3{font-size:16px}.ratebox .rate{margin-top:10px}.ratebox .rate button{width:44px;height:44px}
