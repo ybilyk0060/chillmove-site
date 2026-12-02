@@ -149,7 +149,7 @@ export default {
     web: { title: 'Cheaper on the website: {webYear} a year', cta: 'Start on the website', note: '{days} days free, then {webYear} a year. After paying you get a link: open it on the phone where Chill Move is installed.' },
     faqH: 'Questions',
     faq: [
-      { q: 'Are Chilliki money?', a: 'No. They cannot be bought, and the app never turns them into money. You promise the rewards and give them yourself.' },
+      { q: 'Are Chilliki money?', a: 'No. They cannot be bought, and the app never turns them into money. You promise the rewards and give them yourself. If you like, set your own rate for pocket money (for example 50 Chilliki = 1 euro): the app only records the exchange, the money you hand over yourself. Pocket money is part of Family.' },
       { q: 'What if my child doesn’t do the missions or tasks?', a: 'Your child still gets main time and the weekly allowance. Missions and tasks only add to them.' },
       { q: 'How do I cancel?', a: 'In your App Store or Google Play settings, at any time. If you cancel before the trial ends, nothing is charged.' },
       { q: 'Does it need the camera? Where does the video go?', a: 'The camera counts reps on the phone. Video never leaves the phone and is not saved.' },

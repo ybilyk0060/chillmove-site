@@ -8,7 +8,7 @@
 <meta property="og:title" content="Chill Move: less arguing about the phone, more moving">
 <meta property="og:description" content="A family app for screen time. You set the limit, your child earns more by moving and doing tasks.">
 <meta property="og:image" content="https://chill-move.com/test/img/store-en-01-limit.jpg">
-<meta name="theme-color" content="#F6F7F9">
+<meta name="theme-color" content="#111316">
 <link rel="icon" href="test/img/icon.png">
 <link rel="stylesheet" href="test/css/app.css">
 <style>
@@ -85,7 +85,7 @@ const OWN = {
     cta: 'Take the quiz for parents',
     how: 'How it works',
     soon: 'Coming soon to the App Store and Google Play',
-    play: 'Get it on Google Play', soonIos: 'App Store coming soon',
+    play: 'Get it on Google Play', soonIos: 'App Store coming soon', pricing: 'Pricing', refund: 'Refunds',
     painH: 'Sound familiar?',
     pains: ['“Five more minutes!” every evening', 'You’re always the one saying no', 'Chores and homework only after the tenth reminder'],
     featH: 'What’s inside',
@@ -111,7 +111,7 @@ const OWN = {
     cta: 'Zum Test für Eltern',
     how: 'So funktioniert es',
     soon: 'Bald im App Store und bei Google Play',
-    play: 'Jetzt bei Google Play', soonIos: 'App Store folgt bald',
+    play: 'Jetzt bei Google Play', soonIos: 'App Store folgt bald', pricing: 'Preise', refund: 'Rückerstattung',
     painH: 'Kommt Ihnen das bekannt vor?',
     pains: ['Jeden Abend „Noch fünf Minuten!“', 'Immer müssen Sie Nein sagen', 'Aufgaben und Hausaufgaben erst nach der zehnten Erinnerung'],
     featH: 'Was in der App steckt',
@@ -137,7 +137,7 @@ const OWN = {
     cta: 'Пройти тест для батьків',
     how: 'Як це працює',
     soon: 'Скоро в App Store і Google Play',
-    play: 'Завантажити з Google Play', soonIos: 'App Store — скоро',
+    play: 'Завантажити з Google Play', soonIos: 'App Store — скоро', pricing: 'Ціни', refund: 'Повернення коштів',
     painH: 'Знайомо?',
     pains: ['«Ну ще п’ять хвилин!» щовечора', 'Саме вам завжди доводиться казати «ні»', 'Хатні справи й уроки лише після десятого нагадування'],
     featH: 'Що всередині',
@@ -220,8 +220,8 @@ const say = (x, n) => el('div', { cls: 'talk' },
 
 const legal = [
   el('a', { href: CONFIG.legal.privacy }, T.foot.privacy), ' · ', el('a', { href: CONFIG.legal.terms }, T.foot.terms),
-  CONFIG.legal.impressum && [' · ', el('a', { href: CONFIG.legal.impressum }, T.foot.impressum)],
-  ' · ', el('a', { href: CONFIG.legal.pricing }, 'Pricing'), ' · ', el('a', { href: CONFIG.legal.refund }, 'Refunds'),
+  ...(CONFIG.legal.impressum ? [' · ', el('a', { href: CONFIG.legal.impressum }, T.foot.impressum)] : []),
+  ' · ', el('a', { href: CONFIG.legal.pricing }, O.pricing), ' · ', el('a', { href: CONFIG.legal.refund }, O.refund),
 ];
 
 document.getElementById('app').replaceChildren(el('main', { cls: 'lp' },
@@ -285,7 +285,7 @@ document.getElementById('app').replaceChildren(el('main', { cls: 'lp' },
   el('section', { cls: 'sec end' },
     el('h2', {}, O.endH),
     el('p', { cls: 'body' }, fmt(O.endSub, vars)),
-    cta('end')),
+    cta('end'), stores()),
 
   el('footer', { cls: 'links' },
     legal, ' · ', el('a', { href: 'mailto:' + CONFIG.supportEmail }, O.contact + ': ' + CONFIG.supportEmail)),
