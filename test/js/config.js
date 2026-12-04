@@ -9,6 +9,11 @@ export const CONFIG = {
   },
   // 3 days: the stores' trial on 01.12.2026 (owner's decision). Change only together with the stores.
   trial: { days: 3, trialConfirmed: true },
+  // Owner 04.12.2026: whoever finished the test gets 7 free days instead of 3, by a store code on the yearly plan.
+  // App Store: offer code "Quiz 7 days free" (custom code QUIZ7, till 31.12.2027). Google Play: promotion
+  // "QUIZ7 7 days free (yearly)", live 04.12.2026 12:00 Kyiv till 03.12.2027. Outside these dates the block is hidden.
+  quizCode: { code: 'QUIZ7', days: 7, live: true, from: { ios: '2026-12-04T00:00:00Z', android: '2026-12-04T10:00:00Z' }, until: '2027-12-02T22:00:00Z',
+    ios: 'https://apps.apple.com/redeem?ctx=offercodes&id=6835860395&code=', android: 'https://play.google.com/redeem?code=' },
   prices: {
     usd: { year: '$89.00', month: '$9.99' },
     eur: { year: '€99.00', month: '€9.99' },
