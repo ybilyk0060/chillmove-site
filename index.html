@@ -221,6 +221,7 @@ import en from './test/js/i18n/en.js';
 import de from './test/js/i18n/de.js';
 import uk from './test/js/i18n/uk.js';
 import { CONFIG } from './test/js/config.js';
+import { pickLang } from './test/js/lang.js';
 import { CHILLIKI, QUESTIONS, storeUrl } from './test/js/quiz.js';
 import { initAnalytics, track } from './test/js/analytics.js';
 
@@ -301,9 +302,10 @@ const OWN = {
 };
 
 const params = new URLSearchParams(location.search);
-const q = params.get('lang');
-const nav = (navigator.language || 'en').toLowerCase().slice(0, 2);
-const lang = CONFIG.langs.includes(q) ? q : CONFIG.langs.includes(nav) ? nav : 'en';
+let savedLang = null; try { savedLang = localStorage.getItem('cm_lang'); } catch { /* private mode */ }
+const picked = pickLang(CONFIG.langs, params, savedLang);
+if (picked.save) try { localStorage.setItem('cm_lang', picked.lang); } catch { /* private mode */ }
+const lang = picked.lang;
 const T = { en, de, uk }[lang], O = OWN[lang];
 document.documentElement.lang = lang;
 document.title = T.title;

@@ -1,0 +1,39 @@
+// Which language to show (owner 04.12.2026): the device's languages first,
+// then the country the person is in (by the time zone), English last.
+// Russian is never picked this way: a Russian-language phone in Ukraine gets
+// Ukrainian, elsewhere English.
+
+const ZONES = {
+  uk: ['Europe/Kyiv', 'Europe/Kiev', 'Europe/Uzhgorod', 'Europe/Zaporozhye', 'Europe/Simferopol'],
+  de: ['Europe/Berlin', 'Europe/Vienna', 'Europe/Zurich', 'Europe/Busingen', 'Europe/Vaduz', 'Europe/Luxembourg'],
+};
+
+function zone() {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; }
+}
+
+export function deviceLang(langs, { languages = navigator.languages || [navigator.language], timeZone = zone() } = {}) {
+  for (const l of languages || []) {
+    const code = String(l || '').toLowerCase().slice(0, 2);
+    if (langs.includes(code)) return code;
+  }
+  for (const [code, zones] of Object.entries(ZONES)) if (langs.includes(code) && zones.includes(timeZone)) return code;
+  return langs.includes('en') ? 'en' : langs[0];
+}
+
+// A lang= that came with an ad (utm_ tags) is only a hint: the device and the
+// country win when they give one of our languages. A lang= from the language
+// switcher (no utm_) is the person's own choice.
+export function pickLang(langs, params, saved, env) {
+  const q = params.get('lang');
+  const fromAd = [...params.keys()].some((k) => k.startsWith('utm_'));
+  if (langs.includes(q) && !fromAd) return { lang: q, save: true };
+  if (langs.includes(saved)) return { lang: saved, save: false };
+  const dev = deviceLang(langs, env);
+  if (langs.includes(q) && fromAd && dev === 'en' && !matchesDevice('en', env)) return { lang: q, save: false };
+  return { lang: dev, save: false };
+}
+
+function matchesDevice(code, { languages = navigator.languages || [navigator.language] } = {}) {
+  return (languages || []).some((l) => String(l || '').toLowerCase().startsWith(code));
+}
