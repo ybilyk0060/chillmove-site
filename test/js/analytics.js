@@ -4,11 +4,19 @@
 // decision of 02.12.2026, to see where visitors drop off. With no keys in CONFIG nothing is loaded.
 import { CONFIG } from './config.js';
 
-export const SAFE = ['site', 'q', 'n', 'store', 'via', 'lang', 'device', 'in_app', 'live',
+export const SAFE = ['site', 'q', 'n', 'qid', 'a', 'answers', 'profile', 'store', 'via', 'lang', 'device', 'in_app', 'live',
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 // store_click is the event the ads are optimised for: the last thing the site sees before the store.
 const META = { open: 'PageView', quiz_start: 'ViewContent', quiz_complete: 'Lead', store_click: 'InitiateCheckout' };
 const CAPI = ['quiz_complete', 'store_click'];
+
+// Quiz answers go to PostHog only, never to Meta.
+const PRIVATE = ['qid', 'a', 'answers', 'profile'];
+export function forMeta(p) {
+  const out = { ...p };
+  for (const k of PRIVATE) delete out[k];
+  return out;
+}
 
 export function clean(props = {}) {
   const out = {};
@@ -115,7 +123,7 @@ export function track(name, props = {}, { once = false } = {}) {
   if (A.capiUrl && consent && CAPI.includes(name)) {
     try {
       fetch(A.capiUrl, { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ event: META[name], event_id: eventID, url: location.origin + location.pathname, fbp: cookie('_fbp'), fbc: cookie('_fbc'), ...p }) });
+        body: JSON.stringify({ event: META[name], event_id: eventID, url: location.origin + location.pathname, fbp: cookie('_fbp'), fbc: cookie('_fbc'), ...forMeta(p) }) });
     } catch { /* never block the page */ }
   }
 }

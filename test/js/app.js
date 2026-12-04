@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js';
+import { pickLang as detectLang } from './lang.js';
 import { QUESTIONS, MID_AFTER, HOW_AFTER, CHILLIKI, score, isComplete, encode, decode, storeUrl } from './quiz.js';
 import { detect } from './env.js';
 import { initAnalytics, track } from './analytics.js';
@@ -21,11 +22,9 @@ const ls = {
 function pickLang() {
   const q = params.get('lang');
   if (REVIEW.includes(q)) return q;
-  if (CONFIG.langs.includes(q)) { ls.set('cm_lang', q); return q; }
-  const saved = ls.get('cm_lang');
-  if (CONFIG.langs.includes(saved)) return saved;
-  const nav = (navigator.language || 'en').toLowerCase().slice(0, 2);
-  return CONFIG.langs.includes(nav) ? nav : 'en';
+  const r = detectLang(CONFIG.langs, params, ls.get('cm_lang'));
+  if (r.save) ls.set('cm_lang', r.lang);
+  return r.lang;
 }
 const lang = pickLang();
 const T = DICT[lang];
@@ -144,7 +143,7 @@ function question(i) {
         if (locked) return; locked = true;
         b.classList.add('on');
         answers = answers.slice(0, i); answers.push(n); save();
-        track('quiz_answer', { q: i + 1 });
+        track('quiz_answer', { q: i + 1, qid: q.id, a: n + 1 });
         setTimeout(show, 180);
       } }, el('span', { 'aria-hidden': 'true' }, q.icons[n]), text);
       return b;
@@ -152,8 +151,8 @@ function question(i) {
   ], el('button', { class: 'back', onclick: back }, T.back));
 }
 
-function between(k, body) {
-  screen('quiz', [brand(), progress(k), ...body], [
+function between(k, body, cls = '') {
+  screen('quiz ' + cls, [brand(), progress(k), ...body], [
     el('button', { class: 'btn', onclick: () => { seen[k] = true; show(); } }, T.next),
     el('button', { class: 'back', onclick: back }, T.back),
   ]);
@@ -181,7 +180,7 @@ function how() {
     el('p', { class: 'body' }, T.how.sub),
     steps(items),
     el('p', { class: 'note' }, T.how.note),
-  ]);
+  ], 'how');
   track('how_shown', {}, { once: true });
 }
 
@@ -315,7 +314,7 @@ function show() {
     if (answers.length === HOW_AFTER && !seen[HOW_AFTER]) return how();
     return question(answers.length);
   }
-  if (!loaded) { track('quiz_complete', {}, { once: true }); return loading(); }
+  if (!loaded) { track('quiz_complete', { answers: encode(answers), profile: score(answers).profile }, { once: true }); return loading(); }
   result();
 }
 
