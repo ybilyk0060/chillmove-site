@@ -115,3 +115,12 @@ export function storeUrl(store, cfg, campaign, medium = 'web-test', source = 'me
   }
   return u.toString();
 }
+
+// The link that opens the store's own "redeem a code" sheet with the test's code filled in (owner 04.12.2026).
+// Null when the code is off or outside its dates, so the page falls back to the plain store buttons.
+export function promoUrl(store, cfg, now = Date.now()) {
+  const c = cfg.quizCode;
+  if (!c || !c.live || !c[store] || !cfg.stores[store]?.live) return null;
+  if (now < Date.parse(c.from[store]) || now >= Date.parse(c.until)) return null;
+  return c[store] + encodeURIComponent(c.code);
+}

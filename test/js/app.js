@@ -1,6 +1,6 @@
 import { CONFIG } from './config.js';
 import { pickLang as detectLang } from './lang.js';
-import { QUESTIONS, MID_AFTER, HOW_AFTER, CHILLIKI, score, isComplete, encode, decode, storeUrl } from './quiz.js';
+import { QUESTIONS, MID_AFTER, HOW_AFTER, CHILLIKI, score, isComplete, encode, decode, storeUrl, promoUrl } from './quiz.js';
 import { detect } from './env.js';
 import { initAnalytics, track } from './analytics.js';
 import en from './i18n/en.js';
@@ -62,7 +62,8 @@ const utm = {};
 for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (params.get(k)) utm[k] = params.get(k).slice(0, 80);
 const device = E.ios ? 'ios' : E.android ? 'android' : 'desktop';
 const price = CONFIG.prices[lang === 'uk' ? 'ua' : /^Europe\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'eur' : 'usd'];
-const trialVars = { days: CONFIG.trial.days, year: price.year, month: price.month, v: CONFIG.minIos, webYear: CONFIG.webPay.year };
+const trialVars = { days: CONFIG.trial.days, year: price.year, month: price.month, v: CONFIG.minIos, webYear: CONFIG.webPay.year,
+  code: CONFIG.quizCode.code, codeDays: CONFIG.quizCode.days };
 
 // ---- shared pieces ----
 const brand = () => el('div', { class: 'brand' }, el('img', { src: 'img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name);
@@ -216,6 +217,25 @@ function storeButtons() {
   });
 }
 
+// The test's gift (owner 04.12.2026): a store code for 7 free days instead of 3. The button opens the
+// store's own redeem sheet with the code filled in; the code is also shown to copy by hand.
+function codeBlock() {
+  const which = (E.ios ? ['ios'] : E.android ? ['android'] : ['ios', 'android']).filter((s) => promoUrl(s, CONFIG));
+  if (!which.length) return null;
+  const C = T.fin.code;
+  const copy = el('button', { class: 'copy', onclick: async () => {
+    try { await navigator.clipboard.writeText(CONFIG.quizCode.code); copy.textContent = C.copied; } catch { /* the code stays visible */ }
+    track('promo_copy', { via: 'result' });
+  } }, C.copy);
+  return el('div', { class: 'card promo' },
+    el('h3', {}, fmt(C.h, trialVars)),
+    el('div', { class: 'code' }, el('b', {}, CONFIG.quizCode.code), copy),
+    el('p', { class: 'body' }, fmt(C.body, trialVars)),
+    which.map((s) => el('a', { class: 'btn store', href: promoUrl(s, CONFIG), rel: 'noopener',
+      onclick: () => track('promo_click', { store: s, via: 'result' }) }, storeIcon(s), s === 'ios' ? C.ios : C.android)),
+    el('p', { class: 'small' }, fmt(C.plain, trialVars)));
+}
+
 function result() {
   clearInterval(heroTimer);
   const r = score(answers);
@@ -261,12 +281,14 @@ function result() {
   const rateNote = el('p', { class: 'tiny' }, `1 — ${T.res.rateLow} · 5 — ${T.res.rateHigh}`);
 
   // The download block: one headline, three points, the price line, the button. The rest is folded.
+  const promo = codeBlock();
   const final = el('section', { class: 'final', id: 'final' },
     el('h2', {}, T.fin.h),
-    el('p', { class: 'trial' }, el('span', { class: 'chip' }, fmt(T.fin.chip, trialVars)), ' ', T.fin.family),
+    el('p', { class: 'trial' }, el('span', { class: 'chip' }, fmt(promo ? T.fin.code.chip : T.fin.chip, trialVars)), ' ', T.fin.family),
     el('ul', { class: 'checks plain' }, T.fin.points.map((t) => el('li', {}, t))),
+    promo,
     storeButtons(),
-    el('p', { class: 'terms' }, fmt(T.fin.terms, trialVars)),
+    el('p', { class: 'terms' }, fmt(promo ? T.fin.code.terms : T.fin.terms, trialVars)),
     el('p', { class: 'small' }, fmt(T.fin.small, trialVars)),
     // The same plan paid on the website, cheaper than in the stores.
     CONFIG.webPay.live && el('div', { class: 'card web' },

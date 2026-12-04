@@ -147,6 +147,17 @@ export default {
     soonAndroid: 'Bald bei Google Play',
     desktop: 'Öffnen Sie diese Seite auf Ihrem Handy, um die App zu installieren.',
     web: { title: 'Günstiger auf der Website: {webYear} pro Jahr', cta: 'Auf der Website starten', note: '{days} Tage kostenlos, danach {webYear} pro Jahr. Nach der Zahlung bekommen Sie einen Link: Öffnen Sie ihn auf dem Handy, auf dem Chill Move installiert ist.' },
+    code: {
+      chip: '{codeDays} Tage kostenlos',
+      h: 'Ein Geschenk für den Test',
+      body: '{codeDays} Tage Chill Move Family statt {days}. Lösen Sie den Code ein, bevor Sie in der App einen Probezeitraum starten.',
+      ios: 'Code im App Store einlösen',
+      android: 'Code bei Google Play einlösen',
+      copy: 'Code kopieren',
+      copied: 'Code kopiert',
+      terms: '{codeDays} Tage kostenlos mit dem Code, danach {year} pro Jahr',
+      plain: 'Ohne Code: {days} Tage kostenlos',
+    },
     faqH: 'Fragen',
     faq: [
       { q: 'Sind Chilliki Geld?', a: 'Nein. Man kann sie nicht kaufen, und sie werden nie von selbst zu Geld. Die Wünsche versprechen und erfüllen Sie selbst. Wenn Sie möchten, legen Sie einen eigenen Kurs für Taschengeld fest (zum Beispiel 50 Chilliki = 1 Euro): Die App notiert nur den Tausch, das Geld geben Sie selbst. Taschengeld gehört zu Family.' },

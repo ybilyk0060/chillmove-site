@@ -147,6 +147,17 @@ export default {
     soonAndroid: 'Coming soon to Google Play',
     desktop: 'Open this page on your phone to install the app.',
     web: { title: 'Cheaper on the website: {webYear} a year', cta: 'Start on the website', note: '{days} days free, then {webYear} a year. After paying you get a link: open it on the phone where Chill Move is installed.' },
+    code: {
+      chip: '{codeDays} days free',
+      h: 'A gift for taking the test',
+      body: '{codeDays} days of Chill Move Family instead of {days}. Redeem the code before you start a free trial in the app.',
+      ios: 'Redeem the code in the App Store',
+      android: 'Redeem the code on Google Play',
+      copy: 'Copy code',
+      copied: 'Code copied',
+      terms: '{codeDays} days free with the code, then {year} a year',
+      plain: 'Without the code: {days} days free',
+    },
     faqH: 'Questions',
     faq: [
       { q: 'Are Chilliki money?', a: 'No. They cannot be bought, and the app never turns them into money. You promise the rewards and give them yourself. If you like, set your own rate for pocket money (for example 50 Chilliki = 1 euro): the app only records the exchange, the money you hand over yourself. Pocket money is part of Family.' },

@@ -256,3 +256,12 @@ details.card>.body{margin-top:0}
 @media (max-height:700px){.how .pad>p.body{display:none}}
 @media (max-height:640px){.how .steps li{padding:9px 12px;margin-top:6px}.how .steps p{font-size:13px}.how .bar{margin-top:8px}}
 @media (max-height:620px){.how .note{display:none}}
+
+/* The test's code (04.12.2026) */
+.card.promo{margin-top:16px;text-align:center;border:1.5px dashed var(--cm-green);background:rgba(66,205,117,.10)}
+.promo .code{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.promo .code b{font-size:26px;letter-spacing:3px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.promo .copy{border:1px solid var(--cm-stroke);background:transparent;color:inherit;border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.promo .body{margin-top:8px}
+.promo .btn{margin-top:12px}
+.promo .small{margin-top:10px}
