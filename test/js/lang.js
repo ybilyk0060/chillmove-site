@@ -12,12 +12,17 @@ function zone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; }
 }
 
+// Owner 08.12.2026: an English phone in Ukraine must get Ukrainian. Many people
+// keep the phone in English, so English from the device does not beat the
+// country; German or Ukrainian from the device still does.
 export function deviceLang(langs, { languages = navigator.languages || [navigator.language], timeZone = zone() } = {}) {
+  let country = null;
+  for (const [code, zones] of Object.entries(ZONES)) if (langs.includes(code) && zones.includes(timeZone)) country = code;
   for (const l of languages || []) {
     const code = String(l || '').toLowerCase().slice(0, 2);
-    if (langs.includes(code)) return code;
+    if (langs.includes(code)) return code === 'en' && country ? country : code;
   }
-  for (const [code, zones] of Object.entries(ZONES)) if (langs.includes(code) && zones.includes(timeZone)) return code;
+  if (country) return country;
   return langs.includes('en') ? 'en' : langs[0];
 }
 
