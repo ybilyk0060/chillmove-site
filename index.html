@@ -221,7 +221,9 @@ import en from './test/js/i18n/en.js';
 import de from './test/js/i18n/de.js';
 import uk from './test/js/i18n/uk.js';
 import { CONFIG } from './test/js/config.js';
-import { pickLang, SAVED_KEY } from './test/js/lang.js';
+import { pickLang } from './test/js/lang.js';
+// Not imported: a browser may still hold an older lang.js for a few minutes.
+const SAVED_KEY = 'cm_lang2';
 import { CHILLIKI, QUESTIONS, storeUrl } from './test/js/quiz.js';
 import { initAnalytics, track } from './test/js/analytics.js';
 

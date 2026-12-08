@@ -1,5 +1,7 @@
 import { CONFIG } from './config.js';
-import { pickLang as detectLang, SAVED_KEY } from './lang.js';
+import { pickLang as detectLang } from './lang.js';
+// Not imported: a browser may still hold an older lang.js for a few minutes.
+const SAVED_KEY = 'cm_lang2';
 import { QUESTIONS, MID_AFTER, HOW_AFTER, CHILLIKI, score, isComplete, encode, decode, storeUrl, promoUrl } from './quiz.js';
 import { detect } from './env.js';
 import { initAnalytics, track } from './analytics.js';
