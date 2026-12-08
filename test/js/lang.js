@@ -26,13 +26,19 @@ export function deviceLang(langs, { languages = navigator.languages || [navigato
   return langs.includes('en') ? 'en' : langs[0];
 }
 
+// Key under which the person's own choice is kept. Renamed 08.12.2026: the old
+// key also caught the language of the home page's quiz link, so a wrongly
+// detected English stuck for good; everybody starts fresh once.
+export const SAVED_KEY = 'cm_lang2';
+
 // A lang= that came with an ad (utm_ tags) is only a hint: the device and the
-// country win when they give one of our languages. A lang= from the language
-// switcher (no utm_) is the person's own choice.
+// country win when they give one of our languages. A lang= without utm_ is
+// shown as asked; it is remembered only when it comes from the language
+// switcher (pick=1), not from our own links such as the home page's quiz link.
 export function pickLang(langs, params, saved, env) {
   const q = params.get('lang');
   const fromAd = [...params.keys()].some((k) => k.startsWith('utm_'));
-  if (langs.includes(q) && !fromAd) return { lang: q, save: true };
+  if (langs.includes(q) && !fromAd) return { lang: q, save: params.get('pick') === '1' };
   if (langs.includes(saved)) return { lang: saved, save: false };
   const dev = deviceLang(langs, env);
   if (langs.includes(q) && fromAd && dev === 'en' && !matchesDevice('en', env)) return { lang: q, save: false };

@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { pickLang as detectLang } from './lang.js';
+import { pickLang as detectLang, SAVED_KEY } from './lang.js';
 import { QUESTIONS, MID_AFTER, HOW_AFTER, CHILLIKI, score, isComplete, encode, decode, storeUrl, promoUrl } from './quiz.js';
 import { detect } from './env.js';
 import { initAnalytics, track } from './analytics.js';
@@ -22,8 +22,8 @@ const ls = {
 function pickLang() {
   const q = params.get('lang');
   if (REVIEW.includes(q)) return q;
-  const r = detectLang(CONFIG.langs, params, ls.get('cm_lang'));
-  if (r.save) ls.set('cm_lang', r.lang);
+  const r = detectLang(CONFIG.langs, params, ls.get(SAVED_KEY));
+  if (r.save) ls.set(SAVED_KEY, r.lang);
   return r.lang;
 }
 const lang = pickLang();
@@ -71,7 +71,7 @@ function footer() {
   const l = (href, text) => el('a', { href, rel: 'noopener' }, text);
   // The other public languages; the page keeps its place in the test.
   const others = CONFIG.langs.filter((x) => x !== lang).map((x) => {
-    const p = new URLSearchParams(location.search); p.set('lang', x);
+    const p = new URLSearchParams(location.search); p.set('lang', x); p.set('pick', '1');
     return [' · ', el('a', { href: '?' + p.toString(), lang: x }, CONFIG.langNames[x])];
   });
   return el('footer', { class: 'links' },

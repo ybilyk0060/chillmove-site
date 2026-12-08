@@ -221,7 +221,7 @@ import en from './test/js/i18n/en.js';
 import de from './test/js/i18n/de.js';
 import uk from './test/js/i18n/uk.js';
 import { CONFIG } from './test/js/config.js';
-import { pickLang } from './test/js/lang.js';
+import { pickLang, SAVED_KEY } from './test/js/lang.js';
 import { CHILLIKI, QUESTIONS, storeUrl } from './test/js/quiz.js';
 import { initAnalytics, track } from './test/js/analytics.js';
 
@@ -302,9 +302,9 @@ const OWN = {
 };
 
 const params = new URLSearchParams(location.search);
-let savedLang = null; try { savedLang = localStorage.getItem('cm_lang'); } catch { /* private mode */ }
+let savedLang = null; try { savedLang = localStorage.getItem(SAVED_KEY); } catch { /* private mode */ }
 const picked = pickLang(CONFIG.langs, params, savedLang);
-if (picked.save) try { localStorage.setItem('cm_lang', picked.lang); } catch { /* private mode */ }
+if (picked.save) try { localStorage.setItem(SAVED_KEY, picked.lang); } catch { /* private mode */ }
 const lang = picked.lang;
 const T = { en, de, uk }[lang], O = OWN[lang];
 document.documentElement.lang = lang;
@@ -428,7 +428,7 @@ document.getElementById('app').replaceChildren(
   el('header', { cls: 'top' },
     el('div', { cls: 'brand' }, el('img', { src: 'test/img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name),
     el('nav', {},
-      CONFIG.langs.filter((x) => x !== lang).map((x) => el('a', { href: '?lang=' + x, lang: x }, OWN[x].lang)),
+      CONFIG.langs.filter((x) => x !== lang).map((x) => el('a', { href: '?lang=' + x + '&pick=1', lang: x }, OWN[x].lang)),
       el('a', { cls: 'btn navcta', href: test, onclick: () => track('home_cta_click', { via: 'top' }) }, O.navCta))),
 
   el('section', { cls: 'hero2' },
