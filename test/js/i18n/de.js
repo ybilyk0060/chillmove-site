@@ -1,12 +1,12 @@
 export default {
   lang: 'de',
-  title: 'Chill Move: weniger Streit ums Handy',
+  title: 'Chill Move: Schluss mit dem Streit ums Handy',
   land: {
-    h: 'Weniger Streit ums Handy. Mehr Bewegung.',
+    h: 'Schluss mit dem Streit ums Handy.',
     sub: 'Beantworten Sie {n} Fragen zu Ihrer Familie. Sie bekommen:',
     gets: ['Das Profil Ihrer Familie', 'Einen Plan für die erste Woche', 'Sätze statt „Nein“'],
     says: [
-      { kid: 'Noch fünf Minuten!', app: '15 Minuten = 15 Chilliki. Du entscheidest.' },
+      { kid: 'Noch fünf Minuten!', app: 'Für heute ist die Zeit um. Du hast 60 Chilliki: Du entscheidest, wofür.' },
       { kid: 'Kauf mir das! Bitte!', app: 'Ein Eis kostet 40 Chilliki. Du hast 60.' },
       { kid: 'Ich räume später auf!', app: 'Zimmer aufräumen: +10 Chilliki.' },
     ],
@@ -44,7 +44,7 @@ export default {
     steps: [
       { t: 'Einmal pro Woche kommt der Vorrat', d: '{allowance} Chilliki, einfach so und ohne Bedingungen. Sie gehören Ihrem Kind; es entscheidet selbst, wofür.' },
       { t: 'Den Rest verdient Ihr Kind', d: 'Eine Mission des Tages mit der Kamera oder eine Aufgabe von Ihnen bringt +{perAction} Chilliki. Höchstens {perDay}-mal am Tag.' },
-      { t: 'Tauschen oder sparen', d: '1 Chilliki = 1 Minute zusätzlich zur Grundzeit, immer {block} Min. auf einmal. Oder ein Wunsch von Ihrer Liste. Oder ein Ziel für die ganze Familie.' },
+      { t: 'Tauschen oder sparen', d: 'Ein Wunsch von Ihrer Liste, ein Ziel für die ganze Familie oder Extrazeit zur Grundzeit, immer {block} Min. auf einmal. Den Tausch gegen Minuten können Sie ausschalten.' },
     ],
     spendSmall: 'Ein Wunsch von Ihrer Liste oder ein Ziel für die ganze Familie. Für Kinder von 4 bis 6 Jahren werden Chilliki nicht gegen Minuten getauscht.',
     note: 'Der Preis steht vorher fest, die Wahl hat Ihr Kind. Sie müssen nicht jedes Mal entscheiden und erklären.',
@@ -136,17 +136,17 @@ export default {
     chip: '{days} Tage kostenlos',
     points: [
       'Sie legen das Limit fest. „Die Zeit ist um“ sagt die App, nicht Sie',
-      'Chilliki statt Streit: Die Preise legen Sie fest',
-      'Die Kamera zählt mit. Das Video bleibt auf dem Handy und wird nicht gespeichert',
+      'Ihr Kind hat einen eigenen Chilliki-Vorrat und entscheidet selbst, wofür',
+      'Bewegung ist der ehrliche Weg, ihn aufzufüllen. Die Kamera zählt mit, das Video bleibt auf dem Handy',
     ],
     terms: '{days} Tage kostenlos, danach {year} pro Jahr',
-    small: 'oder {month} pro Monat. Jederzeit kündbar in den Einstellungen von App Store oder Google Play. Wir erinnern Sie einen Tag vor der ersten Abbuchung. Den genauen Preis für Ihr Land zeigt der Store.',
+    small: 'Oder monatlich: {month}, {monthDays} Tage kostenlos. Auf dem iPhone gibt es außerdem „12 Monate mit monatlicher Zahlung“: {month} pro Monat, {commitDays} Tage kostenlos; die Kündigung wirkt nach der 12. Zahlung. Kündbar in den Einstellungen von App Store oder Google Play: Wer vor Ende der Probezeit kündigt, zahlt nichts. Wir erinnern Sie 2 Tage vor der ersten Abbuchung. Den genauen Preis und die Pläne für Ihr Land zeigt der Store.',
     ios: 'Laden im App Store',
     android: 'Jetzt bei Google Play',
     soonIos: 'Bald im App Store',
     soonAndroid: 'Bald bei Google Play',
     desktop: 'Öffnen Sie diese Seite auf Ihrem Handy, um die App zu installieren.',
-    web: { title: 'Günstiger auf der Website: {webYear} pro Jahr', cta: 'Auf der Website starten', note: '{days} Tage kostenlos, danach {webYear} pro Jahr. Nach der Zahlung bekommen Sie einen Link: Öffnen Sie ihn auf dem Handy, auf dem Chill Move installiert ist.' },
+    web: { title: 'Günstiger auf der Website: {webYear} pro Jahr', cta: 'Auf der Website starten', note: 'Probezeit: {webDays} Tage, danach {webYear} pro Jahr. Nach der Zahlung bekommen Sie einen Link: Öffnen Sie ihn auf dem Handy, auf dem Chill Move installiert ist.' },
     code: {
       chip: '{codeDays} Tage kostenlos',
       h: 'Ein Geschenk für den Test',
@@ -162,8 +162,9 @@ export default {
     faq: [
       { q: 'Sind Chilliki Geld?', a: 'Nein. Man kann sie nicht kaufen, und sie werden nie von selbst zu Geld. Die Wünsche versprechen und erfüllen Sie selbst. Wenn Sie möchten, legen Sie einen eigenen Kurs für Taschengeld fest (zum Beispiel 50 Chilliki = 1 Euro): Die App notiert nur den Tausch, das Geld geben Sie selbst. Taschengeld gehört zu Family.' },
       { q: 'Und wenn mein Kind sich nicht bewegt und keine Aufgaben erledigt?', a: 'Grundzeit und Wochenvorrat gibt es trotzdem. Mit Bewegung und Aufgaben kommt nur etwas obendrauf.' },
-      { q: 'Wie kündige ich?', a: 'Jederzeit in den Einstellungen von App Store oder Google Play. Wenn Sie vor Ende der Testphase kündigen, wird nichts abgebucht.' },
+      { q: 'Wie kündige ich?', a: 'In den Einstellungen von App Store oder Google Play. Wenn Sie vor Ende der Probezeit kündigen, wird nichts abgebucht. Im Plan „12 Monate mit monatlicher Zahlung“ wirkt die Kündigung nach der 12. Zahlung.' },
       { q: 'Braucht die App die Kamera? Wohin geht das Video?', a: 'Die Kamera zählt mit. Das Video bleibt auf dem Handy und wird nicht gespeichert.' },
+      { q: 'Was bleibt kostenlos?', a: 'Die Sperre der gewählten Apps, die Grundzeit für jeden Wochentag, ein Kind und ein echter Wunsch. In der ersten Woche hat Ihr Kind alles. Danach bleibt Bewegung mit der Kamera unbegrenzt, und eine Mission am Tag bringt Chilliki. Mit Family gibt es diese Grenze nicht.' },
     ],
   },
   foot: { privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', impressum: 'Impressum', other: 'English' },

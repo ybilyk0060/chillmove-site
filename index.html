@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chill Move: less arguing about the phone</title>
-<meta name="description" content="Chill Move is a family app for screen time: you set the limit and a weekly allowance of Chilliki, your child earns more by moving and doing tasks.">
-<meta property="og:title" content="Chill Move: less arguing about the phone, more moving">
-<meta property="og:description" content="A family app for screen time. You set the limit, your child earns more by moving and doing tasks.">
+<title>Chill Move: an end to the screen-time argument</title>
+<meta name="description" content="Chill Move is a family app for screen time: you set the limit and the app says “time’s up”. Your child has a weekly allowance of Chilliki and decides what to spend it on; moving tops it up.">
+<meta property="og:title" content="Chill Move: an end to the screen-time argument">
+<meta property="og:description" content="You set the limit, the app says “time’s up”. Your child has an allowance and decides what to spend it on.">
 <meta property="og:image" content="https://chill-move.com/test/img/store-en-01-limit.jpg">
 <meta name="theme-color" content="#111316">
 <link rel="canonical" href="https://chill-move.com/">
@@ -131,11 +131,13 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .price h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:16px;color:var(--cm-body);font-weight:600}
 .price .chip{font-size:12px;padding:4px 10px;border-radius:999px}
 .price .big{font-size:26px;font-weight:700;line-height:1.12;letter-spacing:-.02em;margin-top:12px;text-wrap:balance}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.plans{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
 .plan{padding:14px 14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 .plan.main{background:rgba(90,122,247,.22);border-color:rgba(143,166,255,.65)}
 .plan span{display:block;font-size:13px;font-weight:600;color:var(--cm-body)}
-.plan b{display:block;margin-top:6px;font-size:26px;line-height:1.1;letter-spacing:-.02em;font-weight:700;font-variant-numeric:tabular-nums}
+.plan b{display:block;margin-top:6px;font-size:24px;line-height:1.1;letter-spacing:-.02em;font-weight:700;font-variant-numeric:tabular-nums}
+.plan em{display:block;margin-top:4px;font-style:normal;font-size:13px;font-weight:600;color:var(--cm-green-text)}
+.lead2{font-size:15.5px;line-height:1.4;color:var(--cm-body);margin-top:6px;max-width:32em;text-wrap:pretty}
 .price .small{text-align:left;font-size:12px;color:var(--cm-gray)}
 .price .acts{margin-top:16px}
 .freep{margin-top:12px;padding:18px 20px}
@@ -199,7 +201,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
   .lp .shots img:nth-child(3){transform:rotate(4deg) translateY(14px)}
   .dots,.dock{display:none}
   .pay{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}.pay>h2{grid-column:1 / -1}.pay .freep{margin-top:20px;padding:28px}.price{padding:32px}.price .acts{max-width:none}.price .acts>*{flex:1}
-  .plan{padding:20px}.plan b{font-size:34px}
+  .plans{grid-template-columns:1fr 1fr 1fr}.plan{padding:18px}.plan b{font-size:26px}
+  .lead2{font-size:17px}
   .faqs{max-width:720px}
   .end{padding:20px 20px 44px}
   .end .acts{max-width:560px;justify-content:center}.end .acts>*{flex:1;white-space:nowrap}.end .under{text-align:center}
@@ -224,81 +227,96 @@ import { CONFIG } from './test/js/config.js';
 import { pickLang } from './test/js/lang.js';
 // Not imported: a browser may still hold an older lang.js for a few minutes.
 const SAVED_KEY = 'cm_lang2';
-import { CHILLIKI, QUESTIONS, storeUrl } from './test/js/quiz.js';
-import { initAnalytics, track } from './test/js/analytics.js';
+import { CHILLIKI } from './test/js/quiz.js';
+import { initAnalytics, track, needsConsent } from './test/js/analytics.js';
+// New files (10.12.2026): the offer (prices, trial days), switches of pages, the store link with campaign marks.
+import { PAGES, offerVars } from './test/js/offer.js';
+import { storeLink, readMarks, passOn, consentGiven } from './test/js/storelink.js';
 
 // The home page says little: a line per block. The longer wording lives in the test and in the FAQ.
 const OWN = {
   en: {
-    navCta: 'Take the quiz', tag: 'Family screen-time app',
-    sub: 'You set the limit. Extra time your child earns by moving.',
-    cta: 'Take the quiz',
+    navCta: '3 questions', tag: 'Family screen-time app',
+    sub: 'You set the limit. The app says “time’s up”, not you.',
+    sub2: 'Your child has a weekly allowance of Chilliki and decides what to spend it on. Moving is the honest way to top it up.',
+    cta: 'Answer 3 questions', time: '1 min',
     soon: 'Coming soon to the App Store and Google Play',
     play: 'Get it on Google Play', soonIos: 'App Store coming soon', pricing: 'Pricing', refund: 'Refunds',
-    howH: 'Three steps instead of arguing', install: 'Try it free', lang: 'EN',
-    freeH: 'Free forever', freeList: ['App blocking and main time for each day of the week', 'One child', '1 real reward'],
+    howH: 'Three steps instead of arguing', install: 'Install free', lang: 'EN',
+    freeH: 'Free, with no end date', freeList: ['Blocking the apps you choose and main time for each day of the week', 'One child, the weekly allowance and 1 real reward', 'First week: everything. After it moving is still not limited, and {perDayFree} mission a day earns Chilliki'],
     devQ: 'Which phones does it work on?', devA: 'Android: on Google Play now. iPhone: coming soon to the App Store, iOS {v} or later.',
     steps: [
       ['You set the limit', 'When time is up, the app says so. Not you.'],
-      ['Your child earns Chilliki', 'A mission with the camera or a task from you: +{perAction}.'],
-      ['And chooses what to spend on', 'Extra minutes, something from your list, or a family goal.'],
+      ['Your child has an allowance', '{allowance} Chilliki a week, no conditions. What for is your child’s choice: a reward from your list, a family goal or extra time.'],
+      ['Moving tops it up', 'A mission with the camera or a task from you: +{perAction}. Main time does not depend on it.'],
     ],
     goal: 'Family goal',
-    nums: ['Chilliki a week, no conditions', 'for a mission or a task', '1 Chilliki = 1 minute'],
-    priceH: 'Start free', perYear: 'Yearly', perMonth: 'Monthly',
+    nums: ['Chilliki a week, no conditions', 'for a mission or a task', 'ways to spend: a reward, a family goal, extra time'],
+    priceH: 'Start free', perYear: 'Yearly', perMonth: 'Monthly', perCommit: '12 months, paid monthly (iPhone)',
+    aYear: '{year} a year', aMonth: '{month} a month', trial: '{d} days free',
     sees: 'What Chill Move sees',
     seesText: 'Only which apps are open and for how long.',
     nos: ['No location', 'No messages', 'No browser history', 'Camera video is not saved'],
-    endH: 'Start with the quiz', endH2: 'Ready to try?', endSub2: 'Install the app, or start with the quiz: {n} questions and a plan for the first week.',
-    endSub: '{n} questions. You get a plan for the first week.',
+    principles: 'Our principles and your family’s privacy',
+    endH: 'Start with 3 questions', endH2: 'Ready to try?', endSub2: 'Install the app, or answer 3 questions first and get a start plan for the first week.',
+    endSub: '3 questions. You get a start plan for the first week.',
+    longQuiz: 'The longer quiz (11 questions)',
     contact: 'Questions',
   },
   de: {
-    navCta: 'Zum Test', tag: 'Familien-App für die Bildschirmzeit',
-    sub: 'Das Limit legen Sie fest. Zusätzliche Zeit verdient sich Ihr Kind mit Bewegung.',
-    cta: 'Zum Test',
+    navCta: '3 Fragen', tag: 'Familien-App für die Bildschirmzeit',
+    sub: 'Das Limit legen Sie fest. „Die Zeit ist um“ sagt die App, nicht Sie.',
+    sub2: 'Ihr Kind hat einen eigenen Wochenvorrat an Chilliki und entscheidet selbst, wofür. Bewegung ist der ehrliche Weg, ihn aufzufüllen.',
+    cta: '3 Fragen beantworten', time: '1 Min.',
     soon: 'Bald im App Store und bei Google Play',
     play: 'Jetzt bei Google Play', soonIos: 'App Store folgt bald', pricing: 'Preise', refund: 'Rückerstattung',
-    howH: 'Drei Schritte statt Streit', install: 'Kostenlos testen', lang: 'DE',
-    freeH: 'Für immer kostenlos', freeList: ['App-Sperre und Grundzeit für jeden Wochentag', 'Ein Kind', '1 echter Wunsch'],
+    howH: 'Drei Schritte statt Streit', install: 'Kostenlos installieren', lang: 'DE',
+    freeH: 'Kostenlos, ohne Ablaufdatum', freeList: ['Sperre der gewählten Apps und Grundzeit für jeden Wochentag', 'Ein Kind, der Wochenvorrat und 1 echter Wunsch', 'Erste Woche: alles. Danach bleibt Bewegung unbegrenzt, und {perDayFree} Mission am Tag bringt Chilliki'],
     devQ: 'Auf welchen Handys läuft die App?', devA: 'Android: jetzt bei Google Play. iPhone: bald im App Store, ab iOS {v}.',
     steps: [
       ['Sie legen das Limit fest', 'Ist die Zeit um, sagt das die App. Nicht Sie.'],
-      ['Ihr Kind verdient Chilliki', 'Eine Mission mit der Kamera oder eine Aufgabe von Ihnen: +{perAction}.'],
-      ['Und entscheidet selbst, wofür', 'Zusätzliche Minuten, ein Wunsch von Ihrer Liste oder ein Familienziel.'],
+      ['Ihr Kind hat einen eigenen Vorrat', '{allowance} Chilliki pro Woche, ohne Bedingungen. Wofür, entscheidet Ihr Kind selbst: ein Wunsch von Ihrer Liste, ein Familienziel oder Extrazeit.'],
+      ['Bewegung füllt den Vorrat auf', 'Eine Mission mit der Kamera oder eine Aufgabe von Ihnen: +{perAction}. Die Grundzeit hängt davon nicht ab.'],
     ],
     goal: 'Familienziel',
-    nums: ['Chilliki pro Woche, ohne Bedingungen', 'für eine Mission oder Aufgabe', '1 Chilliki = 1 Minute'],
-    priceH: 'Kostenlos starten', perYear: 'Jährlich', perMonth: 'Monatlich',
+    nums: ['Chilliki pro Woche, ohne Bedingungen', 'für eine Mission oder Aufgabe', 'Wege, sie auszugeben: Wunsch, Familienziel, Extrazeit'],
+    priceH: 'Kostenlos starten', perYear: 'Jährlich', perMonth: 'Monatlich', perCommit: '12 Monate, monatlich bezahlt (iPhone)',
+    aYear: '{year} pro Jahr', aMonth: '{month} pro Monat', trial: '{d} Tage kostenlos',
     sees: 'Was Chill Move sieht',
     seesText: 'Nur, welche Apps geöffnet sind und wie lange.',
     nos: ['Kein Standort', 'Keine Nachrichten', 'Kein Browserverlauf', 'Kamera-Videos werden nicht gespeichert'],
-    endH: 'Beginnen Sie mit dem Test', endH2: 'Bereit zum Ausprobieren?', endSub2: 'Installieren Sie die App oder beginnen Sie mit dem Test: {n} Fragen und ein Plan für die erste Woche.',
-    endSub: '{n} Fragen. Sie bekommen einen Plan für die erste Woche.',
+    principles: 'Unsere Prinzipien und der Datenschutz der Familie',
+    endH: 'Beginnen Sie mit 3 Fragen', endH2: 'Bereit zum Ausprobieren?', endSub2: 'Installieren Sie die App oder beantworten Sie zuerst 3 Fragen: Sie bekommen einen Start-Plan für die erste Woche.',
+    endSub: '3 Fragen. Sie bekommen einen Start-Plan für die erste Woche.',
+    longQuiz: 'Ausführlicher Test (11 Fragen)',
     contact: 'Fragen',
   },
   uk: {
-    navCta: 'Пройти тест', tag: 'Сімейний застосунок для екранного часу',
-    sub: 'Ліміт задаєте ви. Додатковий час дитина заробляє рухом.',
-    cta: 'Пройти тест',
+    navCta: '3 запитання', tag: 'Сімейний застосунок для екранного часу',
+    sub: 'Ліміт задаєте ви. «Час вийшов» каже застосунок, а не ви.',
+    sub2: 'У дитини є власний тижневий запас чіліків, і вона сама вирішує, на що його витратити. Рух — чесний спосіб цей запас поповнити.',
+    cta: 'Відповісти на 3 запитання', time: '1 хв',
     soon: 'Скоро в App Store і Google Play',
     play: 'Завантажити в Google Play', soonIos: 'App Store — скоро', pricing: 'Ціни', refund: 'Повернення коштів',
-    howH: 'Три кроки замість суперечок', install: 'Спробувати безкоштовно', lang: 'UA',
-    freeH: 'Безкоштовно назавжди', freeList: ['Блокування застосунків і основний час на кожен день тижня', 'Одна дитина', '1 справжня нагорода'],
+    howH: 'Три кроки замість суперечок', install: 'Встановити безкоштовно', lang: 'UA',
+    freeH: 'Безкоштовно, без кінцевої дати', freeList: ['Блокування вибраних застосунків і основний час на кожен день тижня', 'Одна дитина, тижневий запас і 1 справжня нагорода', 'Перший тиждень — усе. Далі рух так само не обмежений, а чіліки приносить {perDayFree} місія на день'],
     devQ: 'На яких телефонах працює?', devA: 'Android: уже в Google Play. iPhone: скоро в App Store, потрібна iOS {v} або новіша.',
     steps: [
       ['Ви задаєте ліміт', 'Коли час вийшов, про це каже застосунок. Не ви.'],
-      ['Дитина заробляє чіліки', 'Місія з камерою або завдання від вас: +{perAction}.'],
-      ['І сама вирішує, на що їх витратити', 'Додаткові хвилини, нагорода з вашого списку або ціль родини.'],
+      ['У дитини є власний запас', '{allowance} чіліків на тиждень, без умов. На що їх витратити, дитина вирішує сама: нагорода з вашого списку, ціль родини або додатковий час.'],
+      ['Рух поповнює запас', 'Місія з камерою або завдання від вас: +{perAction}. Основний час від цього не залежить.'],
     ],
     goal: 'Ціль родини',
-    nums: ['чіліків на тиждень без умов', 'за місію або завдання', '1 чілік = 1 хвилина'],
-    priceH: 'Почніть безкоштовно', perYear: 'На рік', perMonth: 'На місяць',
+    nums: ['чіліків на тиждень без умов', 'за місію або завдання', 'способи витратити: нагорода, ціль родини, додатковий час'],
+    priceH: 'Почніть безкоштовно', perYear: 'На рік', perMonth: 'На місяць', perCommit: '12 місяців з оплатою щомісяця (iPhone)',
+    aYear: '{year} на рік', aMonth: '{month} на місяць', trial: '{d} днів безкоштовно',
     sees: 'Що бачить Chill Move',
     seesText: 'Лише які застосунки відкриті й скільки часу.',
     nos: ['Без геолокації', 'Без листування', 'Без історії браузера', 'Відео з камери не зберігається'],
-    endH: 'Почніть із тесту', endH2: 'Готові спробувати?', endSub2: 'Встановіть застосунок або почніть із тесту: {n} запитань і план на перший тиждень.',
-    endSub: '{n} запитань. Ви отримаєте план на перший тиждень.',
+    principles: 'Наші принципи і приватність родини',
+    endH: 'Почніть із 3 запитань', endH2: 'Готові спробувати?', endSub2: 'Встановіть застосунок або спершу дайте відповідь на 3 запитання й отримайте план на перший тиждень.',
+    endSub: '3 запитання. Ви отримаєте план на перший тиждень.',
+    longQuiz: 'Докладний тест (11 запитань)',
     contact: 'Запитання',
   },
 };
@@ -324,20 +342,20 @@ function el(tag, attrs = {}, ...kids) {
 }
 const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 
-const price = CONFIG.prices[lang === 'uk' ? 'ua' : /^Europe\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'eur' : 'usd'];
+// Prices and trial days: test/js/offer.js (owner 10.12.2026).
 const vars = {
   allowance: CHILLIKI.allowance, perAction: CHILLIKI.perAction, perDay: CHILLIKI.perDay, block: CHILLIKI.block,
-  days: CONFIG.trial.days, year: price.year, month: price.month, v: CONFIG.minIos, n: QUESTIONS.length, webYear: CONFIG.webPay.year,
+  ...offerVars(lang), v: CONFIG.minIos, webYear: CONFIG.webPay.year, webDays: CONFIG.webPay.trialDays ?? '',
 };
 
-// The campaign tags of the ad travel on to the test.
-const pass = new URLSearchParams({ lang });
-for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (params.get(k)) pass.set(k, params.get(k).slice(0, 80));
-const test = 'test/?' + pass.toString();
-// Store links under the main button: Google Play is live, the App Store follows when Apple approves.
-const src = (params.get('utm_source') || 'site').replace(/[^\w.-]/g, '').slice(0, 40) || 'site';
-const play = storeUrl('android', CONFIG, params.get('utm_campaign') || 'home', 'home', src);
-const appStore = storeUrl('ios', CONFIG, params.get('utm_campaign') || 'home', 'home', src);
+// The campaign tags of the ad travel on to the short quiz (3 questions; the long one stays at /test/)
+// and to the store links. The ad network's click identifier goes into the store link only after consent.
+const marks = readMarks(params);
+const test = 'quiz.html?' + passOn(marks, { lang });
+const longTest = 'test/?' + passOn(marks, { lang });
+const storeHref = (s) => storeLink(s, CONFIG, { ...marks, page: 'home', consent: consentGiven(needsConsent, lang) });
+const play = storeHref('android');
+const appStore = storeHref('ios');
 const ICON = {
   apple: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>',
   play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.6v16.8c0 .8.9 1.3 1.6.9l13.6-8.4c.6-.4.6-1.4 0-1.8L6.6 2.7C5.9 2.3 5 2.8 5 3.6z"/></svg>',
@@ -353,16 +371,16 @@ const svg = (name, tag = 'i', cls = '') => { const n = el(tag, { cls, 'aria-hidd
 const coin = () => el('img', { cls: 'c', src: 'test/img/coin-2.webp', alt: '', width: 64, height: 64 });
 const rv = (node, d = 0) => { node.classList.add('rv'); if (d) node.style.setProperty('--d', d + 's'); return node; };
 
-const cta = (via, cls = 'btn') => el('a', { cls, href: test, onclick: () => track('home_cta_click', { via }) }, O.cta + ' · ' + T.land.time);
+const cta = (via, cls = 'btn') => el('a', { cls, href: test, onclick: () => track('home_cta_click', { via }) }, O.cta + ' · ' + O.time);
 // Under the main button: the store of this phone (App Store on an iPhone, Google Play elsewhere).
 const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
 const mine = iphone ? (appStore && 'ios') : (play && 'android');
 const canInstall = !!mine;
-const store = (via, cls, label) => el('a', { cls, href: mine === 'ios' ? appStore : play, rel: 'noopener', onclick: () => track('store_click', { store: mine, via: 'home_' + via }) }, svg(mine === 'ios' ? 'apple' : 'play', 'span'), label || (mine === 'ios' ? T.fin.ios : O.play));
+const store = (via, cls, label) => el('a', { cls, href: mine === 'ios' ? appStore : play, rel: 'noopener', onclick: (e) => { e.currentTarget.href = storeHref(mine); track('store_click', { store: mine, via: 'home_' + via }); } }, svg(mine === 'ios' ? 'apple' : 'play', 'span'), label || (mine === 'ios' ? T.fin.ios : O.play));
 // The other store as a small link (a computer, or a parent with the other kind of phone).
 const other = iphone ? play : appStore;
 const under = () => other
-  ? el('p', { cls: 'under' }, el('a', { href: other, rel: 'noopener', onclick: () => track('store_click', { store: iphone ? 'android' : 'ios', via: 'home_under' }) }, iphone ? O.play : T.fin.ios))
+  ? el('p', { cls: 'under' }, el('a', { href: other, rel: 'noopener', onclick: (e) => { e.currentTarget.href = storeHref(iphone ? 'android' : 'ios'); track('store_click', { store: iphone ? 'android' : 'ios', via: 'home_under' }); } }, iphone ? O.play : T.fin.ios))
   : el('p', { cls: 'under' }, canInstall ? O.soonIos : O.soon);
 const acts = (via) => [
   el('div', { cls: 'acts' }, cta(via), canInstall && store(via, 'alt')),
@@ -395,29 +413,34 @@ function stage() {
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const [h1a, ...h1b] = T.land.h.split('. ');
+// Step pictures in the order of the promise: the limit, the child's own choice (a reward and the family
+// goal first, extra time last), moving that tops the allowance up.
 const pics = [
   () => [svg('ring', 'span'), svg('clock', 'span', 'mid')],
-  () => [el('span', { cls: 'track' }), el('div', { cls: 'mascot run' }), el('span', { cls: 'coin' }, coin(), '+' + CHILLIKI.perAction)],
   () => el('div', { cls: 'picks' },
-    el('div', { cls: 'pick' }, '+' + fmt(T.res.min, { m: CHILLIKI.block }), el('span', {}, String(CHILLIKI.block), coin())),
     el('div', { cls: 'pick' }, T.res.rewards.ice, el('span', {}, String(CHILLIKI.rewards.ice), coin())),
-    el('div', { cls: 'pick' }, O.goal, el('span', {}, '★'))),
+    el('div', { cls: 'pick' }, O.goal, el('span', {}, '★')),
+    el('div', { cls: 'pick' }, '+' + fmt(T.res.min, { m: CHILLIKI.block }), el('span', {}, String(CHILLIKI.block), coin()))),
+  () => [el('span', { cls: 'track' }), el('div', { cls: 'mascot run' }), el('span', { cls: 'coin' }, coin(), '+' + CHILLIKI.perAction)],
 ];
+// "Pricing" and "Refunds" are the pages of the website purchase (Paddle): shown only while it is on.
 const legal = [
   el('a', { href: CONFIG.legal.privacy }, T.foot.privacy), ' · ', el('a', { href: CONFIG.legal.terms }, T.foot.terms),
   ...(CONFIG.legal.impressum ? [' · ', el('a', { href: CONFIG.legal.impressum }, T.foot.impressum)] : []),
-  ' · ', el('a', { href: CONFIG.legal.pricing }, O.pricing), ' · ', el('a', { href: CONFIG.legal.refund }, O.refund),
+  ...(CONFIG.webPay.live ? [' · ', el('a', { href: CONFIG.legal.pricing }, O.pricing), ' · ', el('a', { href: CONFIG.legal.refund }, O.refund)] : []),
+  ...(PAGES.principles?.live ? [' · ', el('a', { href: PAGES.principles.url + '?lang=' + lang }, O.principles)] : []),
+  ' · ', el('a', { href: longTest }, O.longQuiz),
 ];
 const shots = el('div', { cls: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `test/img/store-${lang}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 })));
 const dots = el('div', { cls: 'dots', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => el('i', i ? {} : { cls: 'on' })));
-const dock = el('div', { cls: 'dock' }, cta('dock'));
+const dock = el('div', { cls: 'dock' }, canInstall ? store('dock', 'btn', O.install) : cta('dock'));
 const steps = el('div', { cls: 'steps3' }, O.steps.map(([t, d], i) => el('div', { cls: 'step glass' },
   el('div', { cls: 'pic', 'aria-hidden': 'true' }, pics[i]()),
   el('span', { cls: 'no' }, '0' + (i + 1)),
   el('b', {}, t),
   el('p', {}, fmt(d, vars)))));
 const stepDots = el('div', { cls: 'dots', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => el('i', i ? {} : { cls: 'on' })));
-const heroActs = acts('hero');
+const heroActs = buy('hero');
 const end = el('section', { cls: 'sec end' },
   el('div', { cls: 'spot', 'aria-hidden': 'true' }, el('div', { cls: 'mascot', id: 'cheer' })),
   el('h2', {}, canInstall ? O.endH2 : O.endH),
@@ -437,6 +460,7 @@ document.getElementById('app').replaceChildren(
     el('div', {}, el('span', { cls: 'eyebrow' }, O.tag)),
     el('h1', {}, h1b.length ? [h1a + '. ', el('em', {}, h1b.join('. '))] : T.land.h),
     el('p', { cls: 'lead' }, O.sub),
+    el('p', { cls: 'lead2' }, O.sub2),
     stage(),
     heroActs),
 
@@ -448,21 +472,23 @@ document.getElementById('app').replaceChildren(
     rv(el('h2', {}, O.howH)),
     rv(steps), stepDots,
     rv(el('div', { cls: 'nums glass' },
-      [[CHILLIKI.allowance, ''], [CHILLIKI.perAction, '+'], [1, '', ' = 1']].map(([n, pre, post = ''], i) =>
+      [[CHILLIKI.allowance, ''], [CHILLIKI.perAction, '+'], [3, '']].map(([n, pre, post = ''], i) =>
         el('div', { cls: 'num' }, coin(), el('b', { 'data-n': n, 'data-pre': pre, 'data-post': post }, pre + n + post), el('span', {}, O.nums[i])))))),
 
   el('section', { cls: 'sec' },
     rv(el('h2', {}, O.sees)),
     rv(el('p', { cls: 'lead' }, O.seesText)),
-    rv(el('div', { cls: 'nos' }, O.nos.map((t) => el('span', { cls: 'no1' }, svg('check', 'span'), t))))),
+    rv(el('div', { cls: 'nos' }, O.nos.map((t) => el('span', { cls: 'no1' }, svg('check', 'span'), t)))),
+    PAGES.principles?.live && rv(el('p', { cls: 'under', style: 'text-align:left' }, el('a', { href: PAGES.principles.url + '?lang=' + lang }, O.principles)))),
 
   el('section', { cls: 'sec pay' },
     rv(el('h2', {}, O.priceH)),
     rv(el('div', { cls: 'price' },
       el('h3', {}, T.fin.family, el('span', { cls: 'chip' }, fmt(T.fin.chip, vars))),
       el('div', { cls: 'plans' },
-        el('div', { cls: 'plan main' }, el('span', {}, O.perYear), el('b', {}, price.year)),
-        el('div', { cls: 'plan' }, el('span', {}, O.perMonth), el('b', {}, price.month))),
+        el('div', { cls: 'plan main' }, el('span', {}, O.perYear), el('b', {}, fmt(O.aYear, vars)), el('em', {}, fmt(O.trial, { d: vars.days }))),
+        el('div', { cls: 'plan' }, el('span', {}, O.perCommit), el('b', {}, fmt(O.aMonth, vars)), el('em', {}, fmt(O.trial, { d: vars.commitDays }))),
+        el('div', { cls: 'plan' }, el('span', {}, O.perMonth), el('b', {}, fmt(O.aMonth, vars)), el('em', {}, fmt(O.trial, { d: vars.monthDays })))),
       CONFIG.webPay.live && el('div', { cls: 'web' },
         el('p', { cls: 'big' }, fmt(T.fin.web.title, vars)),
         el('a', { cls: 'btn', href: CONFIG.webPay.url, rel: 'noopener', onclick: () => track('web_pay_click', { via: 'home' }) }, T.fin.web.cta),
@@ -471,7 +497,7 @@ document.getElementById('app').replaceChildren(
       el('p', { cls: 'small' }, fmt(T.fin.small, vars)))),
     rv(el('div', { cls: 'freep glass' },
       el('h3', {}, O.freeH),
-      el('ul', {}, O.freeList.map((t) => el('li', {}, svg('check', 'span'), t)))))),
+      el('ul', {}, O.freeList.map((t) => el('li', {}, svg('check', 'span'), fmt(t, vars))))))),
 
   el('section', { cls: 'sec faqs' },
     rv(el('h2', {}, T.fin.faqH)),
@@ -530,9 +556,7 @@ function askConsent(done) {
     el('button', { cls: 'ghost', onclick: () => { bar.remove(); done(false); } }, T.cookie.no));
   document.body.append(bar);
 }
-const utm = {};
-for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (params.get(k)) utm[k] = params.get(k).slice(0, 80);
-initAnalytics({ site: 'chill-move-home', ...utm, lang }, lang, askConsent);
+initAnalytics({ site: 'chill-move-home', ...marks.utm, lang }, lang, askConsent);
 track('home_open', {}, { once: true });
 </script>
 </body>

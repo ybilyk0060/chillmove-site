@@ -1,12 +1,12 @@
 export default {
   lang: 'en',
-  title: 'Chill Move: less arguing about the phone',
+  title: 'Chill Move: an end to the screen-time argument',
   land: {
-    h: 'Less arguing about the phone. More moving.',
+    h: 'An end to the screen-time argument.',
     sub: 'Answer {n} questions about your family and get:',
     gets: ['Your family’s profile', 'A plan for the first week', 'What to say instead of “no”'],
     says: [
-      { kid: 'Five more minutes!', app: '15 minutes = 15 Chilliki. Your call.' },
+      { kid: 'Five more minutes!', app: 'Time’s up for today. You have 60 Chilliki: your call what for.' },
       { kid: 'Buy it! Please!', app: 'Ice cream is 40 Chilliki. You have 60.' },
       { kid: 'I’ll tidy up later!', app: 'Tidy the room: +10 Chilliki.' },
     ],
@@ -44,7 +44,7 @@ export default {
     steps: [
       { t: 'A weekly allowance arrives', d: '{allowance} Chilliki, no conditions. They belong to your child, who decides how to spend them.' },
       { t: 'The rest is earned', d: 'The mission of the day with the camera, or a task from you, earns +{perAction} Chilliki, up to {perDay} times a day.' },
-      { t: 'Spend or save', d: '1 Chilliki = 1 minute on top of main time, {block} min at a time. Or a reward from your list. Or one goal for the whole family.' },
+      { t: 'Spend or save', d: 'A reward from your list, one goal for the whole family, or extra time on top of main time, {block} min at a time. You can switch the swap for minutes off.' },
     ],
     spendSmall: 'A reward from your list, or one goal for the whole family. For ages 4–6, Chilliki cannot be swapped for minutes.',
     note: 'The price is known in advance and the choice is your child’s. You don’t have to decide and explain every time.',
@@ -136,17 +136,17 @@ export default {
     chip: '{days} days free',
     points: [
       'You set the limit. The app says “time’s up”, not you',
-      'Chilliki instead of arguments: you set the prices',
-      'The camera counts reps on the phone. Video never leaves the phone and is not saved',
+      'Your child has an allowance of Chilliki and decides what to spend it on',
+      'Moving is the honest way to top it up. The camera counts on the phone; video never leaves it',
     ],
     terms: '{days} days free, then {year} a year',
-    small: 'or {month} a month. Cancel anytime in your App Store or Google Play settings. We’ll remind you the day before the first charge. The store shows the exact price for your country.',
+    small: 'Or monthly: {month}, {monthDays} days free. On iPhone there is also “12 months, paid monthly”: {month} a month, {commitDays} days free; cancelling takes effect after the 12th payment. You cancel in your App Store or Google Play settings: cancel before the trial ends and nothing is charged. We remind you 2 days before the first charge. The store shows the exact price and the plans for your country.',
     ios: 'Download on the App Store',
     android: 'Get it on Google Play',
     soonIos: 'Coming soon to the App Store',
     soonAndroid: 'Coming soon to Google Play',
     desktop: 'Open this page on your phone to install the app.',
-    web: { title: 'Cheaper on the website: {webYear} a year', cta: 'Start on the website', note: '{days} days free, then {webYear} a year. After paying you get a link: open it on the phone where Chill Move is installed.' },
+    web: { title: 'Cheaper on the website: {webYear} a year', cta: 'Start on the website', note: 'Free trial: {webDays} days, then {webYear} a year. After paying you get a link: open it on the phone where Chill Move is installed.' },
     code: {
       chip: '{codeDays} days free',
       h: 'A gift for taking the test',
@@ -162,8 +162,9 @@ export default {
     faq: [
       { q: 'Are Chilliki money?', a: 'No. They cannot be bought, and the app never turns them into money. You promise the rewards and give them yourself. If you like, set your own rate for pocket money (for example 50 Chilliki = 1 euro): the app only records the exchange, the money you hand over yourself. Pocket money is part of Family.' },
       { q: 'What if my child doesn’t do the missions or tasks?', a: 'Your child still gets main time and the weekly allowance. Missions and tasks only add to them.' },
-      { q: 'How do I cancel?', a: 'In your App Store or Google Play settings, at any time. If you cancel before the trial ends, nothing is charged.' },
+      { q: 'How do I cancel?', a: 'In your App Store or Google Play settings. If you cancel before the trial ends, nothing is charged. In the plan “12 months, paid monthly” cancelling takes effect after the 12th payment.' },
       { q: 'Does it need the camera? Where does the video go?', a: 'The camera counts reps on the phone. Video never leaves the phone and is not saved.' },
+      { q: 'What stays free?', a: 'Blocking the apps you choose, main time for each day of the week, one child and one real reward. In the first week your child has everything. After it, moving with the camera is still not limited, and one mission a day earns Chilliki. With Family there is no such limit.' },
     ],
   },
   foot: { privacy: 'Privacy', terms: 'Terms', impressum: 'Legal notice', other: 'Deutsch' },

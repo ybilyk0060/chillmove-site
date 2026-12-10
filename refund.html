@@ -3,20 +3,33 @@
 <title>Refund Policy · Chill Move</title><link rel="icon" href="test/img/icon.png"><link rel="stylesheet" href="test/css/app.css"></head>
 <body><div class="legal">
 <a class="brand" href="./"><img src="test/img/icon.png" alt="" width="32" height="32">Chill Move</a>
-<p class="small left"><a href="pricing.html">Pricing</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="test/privacy.html">Privacy</a> · <a href="test/impressum.html">Legal notice</a></p>
+<p class="small left"><a href="pricing.html">Pricing</a> · <a href="terms.html">Terms</a> · <a href="refund.html" data-webpay hidden>Refunds · </a><a href="test/privacy.html">Privacy</a> · <a href="test/impressum.html">Legal notice</a></p>
 <section lang="en"><h1>Refund and cancellation</h1>
-<p class="small left">Last updated 1 December 2026.</p>
-<h2>Free trial</h2>
-<p>A subscription bought on this website starts with a 3-day free trial. If you cancel before the trial ends, nothing is charged.</p>
+<p class="small left">Last updated 10 December 2026.</p>
+<h2>App Store and Google Play</h2>
+<p>Chill Move Family is bought in the App Store or Google Play. You cancel it in your store settings, and refunds are decided and paid by that store under its own rules. If you cancel before the free days end, nothing is charged. If something went wrong with a purchase, write to support@chill-move.com and we will help you with the store’s request.</p>
+<p data-nowebpay>Nothing is sold on this website at the moment, so there are no website payments to refund.</p>
+<div data-webpay hidden>
+<h2>Purchases on this website: free trial</h2>
+<p>A subscription bought on this website starts with a free trial of <span data-v="trialDays"></span> days. If you cancel before the trial ends, nothing is charged.</p>
 <h2>Cancellation</h2>
 <p>Cancel at any time with the link in your receipt email or by writing to support@chill-move.com. No new charges after cancellation; access stays until the end of the paid period.</p>
 <h2>14-day refunds</h2>
-<p>You can get a full refund of a yearly payment within 14 days of the charge. Write to support@chill-move.com with the email you paid with and the date of the charge. After a refund, Chill Move Family is switched off and the account goes back to the free plan.</p>
+<p>You can get a full refund of a yearly payment within 14 days of the charge. Write to support@chill-move.com with the email you paid with and the date of the charge. After a refund, Chill Move Family is switched off and the account goes back to the free version.</p>
 <h2>Technical failures</h2>
 <p>If you were charged twice, or the subscription did not appear in the app and we could not fix it, the charge is refunded in full.</p>
 <h2>How refunds are paid</h2>
 <p>Refunds go back to the payment method you used, usually within 3–10 business days depending on your bank. Refunds are processed by Paddle.com, our Merchant of Record.</p>
-<h2>App Store and Google Play</h2>
-<p>Subscriptions bought in a store are refunded by that store under its own rules.</p>
+</div>
 <p>This policy does not limit any rights you have under the consumer protection law of your country.</p></section>
-</div></body></html>
+</div>
+<script type="module">
+// Paying on the website is frozen (10.12.2026). Its texts stay here, hidden, until CONFIG.webPay.live.
+import { CONFIG } from './test/js/config.js';
+if (CONFIG.webPay.live) {
+  document.querySelectorAll('[data-webpay]').forEach((n) => { n.hidden = false; });
+  document.querySelectorAll('[data-nowebpay]').forEach((n) => { n.hidden = true; });
+  document.querySelectorAll('[data-v]').forEach((n) => { n.textContent = CONFIG.webPay[n.dataset.v] ?? ''; });
+}
+</script>
+</body></html>

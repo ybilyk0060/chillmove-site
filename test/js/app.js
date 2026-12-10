@@ -2,9 +2,11 @@ import { CONFIG } from './config.js';
 import { pickLang as detectLang } from './lang.js';
 // Not imported: a browser may still hold an older lang.js for a few minutes.
 const SAVED_KEY = 'cm_lang2';
-import { QUESTIONS, MID_AFTER, HOW_AFTER, CHILLIKI, score, isComplete, encode, decode, storeUrl, promoUrl } from './quiz.js';
+import { QUESTIONS, MID_AFTER, HOW_AFTER, CHILLIKI, score, isComplete, encode, decode, promoUrl } from './quiz.js';
 import { detect } from './env.js';
-import { initAnalytics, track } from './analytics.js';
+import { initAnalytics, track, needsConsent } from './analytics.js';
+import { offerVars } from './offer.js';
+import { storeLink, readMarks, consentGiven } from './storelink.js';
 import en from './i18n/en.js';
 import de from './i18n/de.js';
 import uk from './i18n/uk.js';
@@ -60,11 +62,11 @@ function save() {
   history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
 }
 
-const utm = {};
-for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (params.get(k)) utm[k] = params.get(k).slice(0, 80);
+const marks = readMarks(params); // UTM tags and the ad network's click identifier, for the store link
+const utm = marks.utm;
 const device = E.ios ? 'ios' : E.android ? 'android' : 'desktop';
-const price = CONFIG.prices[lang === 'uk' ? 'ua' : /^Europe\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') ? 'eur' : 'usd'];
-const trialVars = { days: CONFIG.trial.days, year: price.year, month: price.month, v: CONFIG.minIos, webYear: CONFIG.webPay.year,
+// Prices and trial days: js/offer.js (owner 10.12.2026).
+const trialVars = { ...offerVars(lang), v: CONFIG.minIos, webYear: CONFIG.webPay.year, webDays: CONFIG.webPay.trialDays ?? '',
   code: CONFIG.quizCode.code, codeDays: CONFIG.quizCode.days };
 
 // ---- shared pieces ----
@@ -206,11 +208,14 @@ const storeIcon = (s) => { const i = el('span', { class: 'ico', 'aria-hidden': '
 function storeButtons() {
   const which = E.ios ? ['ios'] : E.android ? ['android'] : ['ios', 'android'];
   return which.map((s) => {
-    const url = CONFIG.trial.trialConfirmed ? storeUrl(s, CONFIG, utm.utm_campaign) : null;
+    // The link is built again at the tap: by then the visitor may have answered the cookie banner.
+    const link = () => storeLink(s, CONFIG, { ...marks, page: 'quiz', consent: consentGiven(needsConsent, lang) });
+    const url = CONFIG.trial.trialConfirmed ? link() : null;
     if (!url) {
       return el('button', { class: 'btn soon store', onclick: () => track('store_soon_click', { store: s }) }, storeIcon(s), s === 'ios' ? T.fin.soonIos : T.fin.soonAndroid);
     }
     const a = el('a', { class: 'btn store', href: url, rel: 'noopener', onclick: () => {
+      a.href = link();
       a.classList.add('busy');
       track('store_click', { store: s, via: params.get('from') === 'qr' ? 'qr' : 'button' });
       setTimeout(() => a.classList.remove('busy'), 4000);
