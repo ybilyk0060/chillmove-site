@@ -155,7 +155,7 @@ export default {
       android: 'Redeem the code on Google Play',
       copy: 'Copy code',
       copied: 'Code copied',
-      terms: '{codeDays} days free with the code, then {year} a year',
+      terms: '{codeDays} days free with the code, then {month} a month',
       plain: 'Without the code: {days} days free',
     },
     faqH: 'Questions',

@@ -155,7 +155,7 @@ export default {
       android: 'Code bei Google Play einlösen',
       copy: 'Code kopieren',
       copied: 'Code kopiert',
-      terms: '{codeDays} Tage kostenlos mit dem Code, danach {year} pro Jahr',
+      terms: '{codeDays} Tage kostenlos mit dem Code, danach {month} pro Monat',
       plain: 'Ohne Code: {days} Tage kostenlos',
     },
     faqH: 'Fragen',

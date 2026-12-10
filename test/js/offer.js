@@ -2,21 +2,23 @@
 // (A new file on purpose: a browser may hold an older config.js for a few minutes after a release,
 // and a page must never break on a field that the older file does not have.)
 //
-//   month   9.99 a month, 7 days free
-//   year    89.99 a year, 14 days free
-//   commit  12 months paid monthly: 9.99 a month, 30 days free; cancelling takes effect after the
+//   month   9.99 a month, 3 days free
+//   year    89.99 a year, 3 days free
+//   commit  12 months paid monthly: 9.99 a month, 3 days free; cancelling takes effect after the
 //           12th payment. An App Store plan (not in the USA and Singapore); Google Play has none.
 //
 // `inStores` says whether the App Store and Google Play already sell exactly this. publish.sh refuses
 // to assemble the site while it is false: the site must never promise a trial or a price the store
 // does not give. Check with the consoles (asc-subs.mjs, Play Console), then set it to true.
+// Owner 10.12.2026 evening: «бесплатные периоды все только с применением промокодов, а без них триал
+// 3 дня только бесплатный». Longer free periods come only with a code (MOVE7 / MOVE14 / MOVE30, config.js).
 export const OFFER = {
   decided: '2026-12-10',
   inStores: true, // 10.12.2026: both stores checked with scripts/store/prices-trials.mjs (dry run: nothing left to change); App Store prices start 11.12.2026
   plans: {
-    year: { trialDays: 14 },
-    month: { trialDays: 7 },
-    commit: { trialDays: 30, months: 12, iosOnly: true },
+    year: { trialDays: 3 },
+    month: { trialDays: 3 },
+    commit: { trialDays: 3, months: 12, iosOnly: true },
   },
   // Shown next to "the store shows the exact price for your country". Ukraine: the App Store sells in
   // USD there; Google Play sells in UAH, at its own converted price.

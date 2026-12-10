@@ -14,13 +14,14 @@ export const CONFIG = {
   // Owner 10.12.2026: the yearly plan has 14 free days (monthly 7, "12 months paid monthly" 30). All the
   // numbers of the offer live in js/offer.js; `days` here is the yearly plan's trial, kept for the old quiz.
   // Change only together with the stores (see OFFER.inStores).
-  trial: { days: 14, trialConfirmed: true },
-  // Owner 04.12.2026: whoever finished the test gets 7 free days instead of 3, by a store code on the yearly plan.
-  // App Store: offer code "Quiz 7 days free" (custom code QUIZ7, till 31.12.2027). Google Play: promotion
-  // "QUIZ7 7 days free (yearly)", live 04.12.2026 12:00 Kyiv till 03.12.2027. Outside these dates the block is hidden.
-  // 10.12.2026: switched OFF. The yearly plan now gives 14 free days by itself, so a code for 7 days would
-  // be a worse offer presented as a gift. Switch on again only with a code that gives more than the plan.
-  quizCode: { code: 'QUIZ7', days: 7, live: false, from: { ios: '2026-12-04T00:00:00Z', android: '2026-12-04T10:00:00Z' }, until: '2027-12-02T22:00:00Z',
+  trial: { days: 3, trialConfirmed: true },
+  // Owner 10.12.2026 evening: 3 free days by default; longer only by a store code, one per plan:
+  // MOVE7 = the monthly plan, 7 days (the quiz gives this one), MOVE14 = yearly, 14 days, MOVE30 = the 12 months
+  // paid monthly (App Store only), 30 days. App Store: custom codes on the offers "Sport 7 days free" (monthly) and
+  // "Yearly 14 days free", till 31.12.2027. Google Play: promotions "MOVE7 7 days free (monthly)" and "MOVE14 14 days
+  // free (yearly)", 11.12.2026 00:00 Kyiv till 10.12.2027 00:00 Kyiv. Outside these dates the block is hidden.
+  // QUIZ7 (yearly, 7 days, 04.12) stays valid in the stores but the site no longer gives it.
+  quizCode: { code: 'MOVE7', days: 7, plan: 'month', live: true, from: { ios: '2026-12-10T21:00:00Z', android: '2026-12-10T22:00:00Z' }, until: '2027-12-09T22:00:00Z',
     ios: 'https://apps.apple.com/redeem?ctx=offercodes&id=6835860395&code=', android: 'https://play.google.com/redeem?code=' },
   // Owner 10.12.2026: 9.99 a month, 89.99 a year. The pages read js/offer.js; these stay for the old quiz.
   prices: {
