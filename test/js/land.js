@@ -8,7 +8,7 @@
 // them only after the cookie banner's "yes", exactly as in the old quiz.
 import { CONFIG } from './config.js';
 import { pickLang } from './lang.js';
-import { MAIN_TIME, CHILLIKI } from './quiz.js';
+import { MAIN_TIME, CHILLIKI, promoUrl } from './quiz.js';
 import { detect } from './env.js';
 import { initAnalytics, track, needsConsent } from './analytics.js';
 import { PAGES, offerVars } from './offer.js';
@@ -54,7 +54,11 @@ const ICON = {
 const icon = (s) => { const i = el('span', { class: 'ico', 'aria-hidden': 'true' }); i.innerHTML = ICON[s]; return i; };
 // UTM tags always travel to the store; the ad network's click identifier only after consent.
 // The link is built again at the tap, because the cookie banner may have been answered meanwhile.
-const link = (s) => storeLink(s, CONFIG, { ...marks, page: PAGE, consent: consentGiven(needsConsent, lang) });
+// After the 3-question quiz the Play link also carries the quiz's code (cm_code), so that the app can put it
+// into the paywall by itself (Install Referrer). Apple passes nothing to the app: there the code goes by its
+// own redeem sheet (gift() below).
+const giftCode = () => (PAGE === 'quiz3' && answers.length === QUIZ.length && promoUrl('android', CONFIG) ? CONFIG.quizCode.code : '');
+const link = (s) => storeLink(s, CONFIG, { ...marks, page: PAGE, consent: consentGiven(needsConsent, lang), code: giftCode() });
 function storeBtn(s, via, cls, label) {
   const url = link(s);
   if (!url) return null;
@@ -143,7 +147,8 @@ function dock(main) {
 
 function landing(top) {
   const main = el('main', { class: 'lp' }, brand(), top, hero(), below());
-  root.replaceChildren(main, dock(main));
+  // dock() is null on a computer; replaceChildren(null) would print the word "null" under the page.
+  root.replaceChildren(...[main, dock(main)].filter(Boolean));
   window.scrollTo(0, 0);
   // How far people get: one event when the part under the first screen is reached.
   if ('IntersectionObserver' in window) {
@@ -210,7 +215,28 @@ function plan() {
       tile('+' + CHILLIKI.perAction, Q.tEarn)),
     el('p', { class: 'body' }, Q.r2[timesup]),
     el('p', { class: 'body' }, Q.r3[goal]),
-    el('p', { class: 'fine' }, Q.note, age === 0 && [' ', Q.small]));
+    el('p', { class: 'fine' }, Q.note, age === 0 && [' ', Q.small]),
+    gift());
+}
+
+// The quiz's gift, as in the long quiz (owner 11.12.2026): the store code for more free days on the monthly
+// plan (CONFIG.quizCode, MOVE7). The button opens the store's own redeem sheet with the code filled in;
+// the code is also shown to copy. Hidden outside the code's dates.
+function gift() {
+  const which = (mine ? [mine] : ['ios', 'android']).filter((s) => promoUrl(s, CONFIG));
+  if (!which.length) return null;
+  const C = T.quiz.code, c = CONFIG.quizCode, v = { ...vars, code: c.code, codeDays: c.days };
+  const copy = el('button', { class: 'copy', type: 'button', onclick: async () => {
+    try { await navigator.clipboard.writeText(c.code); copy.textContent = C.copied; } catch { /* the code stays visible */ }
+    track('promo_copy', { via: 'quiz3' });
+  } }, C.copy);
+  return el('div', { class: 'gift', id: 'gift' },
+    el('h3', {}, fmt(C.h, v)),
+    el('div', { class: 'code' }, el('b', {}, c.code), copy),
+    el('p', { class: 'body' }, fmt(C.body, v)),
+    el('div', { class: 'acts' }, which.map((s) => el('a', { class: 'btn', href: promoUrl(s, CONFIG), rel: 'noopener',
+      onclick: () => track('promo_click', { store: s, via: 'quiz3' }) }, icon(s), s === 'ios' ? C.ios : C.android))),
+    el('p', { class: 'fine' }, fmt(C.plain, v)));
 }
 
 function show() {

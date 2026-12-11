@@ -87,3 +87,11 @@ body{display:flex;flex-direction:column}
 @media (max-height:640px){h1{font-size:28px}.lead{font-size:16px}.frames img,.frames video{width:27%}}
 @media (min-width:760px){.lp{padding-top:20px}.frames{margin:18px 0 0;padding:0;overflow:visible}.two{grid-template-columns:1fr 1fr}.dock{display:none}}
 @media (prefers-reduced-motion:reduce){.dock{transition:none}}
+/* the quiz's gift: the store code (owner 11.12.2026), as in the long quiz */
+.gift{margin-top:14px;padding:14px;border-radius:14px;text-align:center;border:1.5px dashed var(--green);background:rgba(95,217,139,.10)}
+.gift h3{font-size:16px;line-height:1.3}
+.gift .code{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.gift .code b{font-size:24px;letter-spacing:3px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.gift .copy{border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:36px;font-size:13px}
+.gift .acts{margin-top:10px}
+.gift .acts .btn+.btn{margin-top:8px}

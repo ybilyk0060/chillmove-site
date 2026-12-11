@@ -33,7 +33,7 @@ export function passOn(marks, extra = {}) {
   return p.toString();
 }
 
-export function storeLink(store, cfg, { utm = {}, click = {}, page = 'site', consent = false } = {}) {
+export function storeLink(store, cfg, { utm = {}, click = {}, page = 'site', consent = false, code = '' } = {}) {
   const s = cfg.stores[store];
   if (!s || !s.live || !s.url) return null;
   const u = new URL(s.url);
@@ -51,6 +51,9 @@ export function storeLink(store, cfg, { utm = {}, click = {}, page = 'site', con
     if (utm.utm_content) r.set('utm_content', tok(utm.utm_content, 60));
     if (utm.utm_term) r.set('utm_term', tok(utm.utm_term, 60));
     r.set('cm_page', pg);
+    // The quiz's store code (e.g. MOVE7): the app reads it through the Install Referrer API and puts it into
+    // the paywall itself. A code names an offer, not a person, so it travels without consent too.
+    if (code) r.set('cm_code', tok(code, 20));
     if (consent) for (const k of CLICK_KEYS) if (click[k]) r.set(k, tok(click[k], 255));
     u.searchParams.set('referrer', r.toString());
   }
