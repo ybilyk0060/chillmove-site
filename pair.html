@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Chill Move: connect your child's phone</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="test/img/icon.png">
+<link rel="stylesheet" href="test/css/land.css">
+<style>
+  .pair { max-width: 480px; margin: 0 auto; padding: 32px 20px; text-align: center; }
+  .pair .code { font-size: 40px; font-weight: 800; letter-spacing: 4px; margin: 18px 0 8px; user-select: all; }
+  .pair .btn { display: block; margin: 20px auto 8px; }
+  .pair ol { text-align: left; line-height: 1.6; }
+  .pair .muted { opacity: .75; font-size: 14px; }
+</style>
+</head>
+<body>
+<!-- Owner 11.12.2026: a child's phone sends this link to a parent who is not next to it. The code is
+     after '#', so it never reaches this server; the page only shows it and opens the parent's app. -->
+<main class="pair">
+  <header class="top"><div class="brand"><img src="test/img/icon.png" alt="" width="28" height="28">Chill Move</div></header>
+  <h1 id="h">Connect your child's phone</h1>
+  <p id="lead">This code connects your child's phone to your family in Chill Move.</p>
+  <div class="code" id="code">—</div>
+  <a class="btn" id="open" href="#">Open Chill Move</a>
+  <p class="muted" id="valid">The code works for 30 minutes.</p>
+  <p id="manual">If the app does not open:</p>
+  <ol id="steps"></ol>
+  <p class="muted" id="nocode" hidden>There is no code in this link. Ask for a new one on your child's phone.</p>
+</main>
+<script>
+(function () {
+  var T = {
+    en: { h: "Connect your child's phone", lead: "This code connects your child's phone to your family in Chill Move.", open: "Open Chill Move",
+      valid: "The code works for 30 minutes.", manual: "If the app does not open:",
+      steps: ["Open Chill Move on your phone.", "Settings → Children → Connect a phone.", "Enter a code: type the code above."],
+      nocode: "There is no code in this link. Ask for a new one on your child's phone." },
+    uk: { h: "Підключіть телефон дитини", lead: "Цей код підключає телефон дитини до вашої родини в Chill Move.", open: "Відкрити Chill Move",
+      valid: "Код діє 30 хвилин.", manual: "Якщо застосунок не відкрився:",
+      steps: ["Відкрийте Chill Move на своєму телефоні.", "Налаштування → Діти → Підключити телефон.", "Ввести код: наберіть код вище."],
+      nocode: "У цьому посиланні немає коду. Попросіть новий на телефоні дитини." },
+    de: { h: "Verbinde das Handy deines Kindes", lead: "Dieser Code verbindet das Handy deines Kindes mit deiner Familie in Chill Move.", open: "Chill Move öffnen",
+      valid: "Der Code gilt 30 Minuten.", manual: "Wenn sich die App nicht öffnet:",
+      steps: ["Öffne Chill Move auf deinem Handy.", "Einstellungen → Kinder → Handy verbinden.", "Code eingeben: Tippe den Code oben ein."],
+      nocode: "In diesem Link ist kein Code. Lass dir auf dem Handy des Kindes einen neuen geben." },
+    ru: { h: "Подключите телефон ребёнка", lead: "Этот код подключает телефон ребёнка к вашей семье в Chill Move.", open: "Открыть Chill Move",
+      valid: "Код действует 30 минут.", manual: "Если приложение не открылось:",
+      steps: ["Откройте Chill Move на своём телефоне.", "Настройки → Дети → Подключить телефон.", "Ввести код: наберите код выше."],
+      nocode: "В этой ссылке нет кода. Попросите новый на телефоне ребёнка." },
+    fr: { h: "Connectez le téléphone de votre enfant", lead: "Ce code connecte le téléphone de votre enfant à votre famille dans Chill Move.", open: "Ouvrir Chill Move",
+      valid: "Le code est valable 30 minutes.", manual: "Si l’application ne s’ouvre pas :",
+      steps: ["Ouvrez Chill Move sur votre téléphone.", "Réglages → Enfants → Connecter un téléphone.", "Saisir un code : tapez le code ci-dessus."],
+      nocode: "Ce lien ne contient pas de code. Demandez-en un nouveau sur le téléphone de l’enfant." }
+  };
+  var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+  var t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : "en";
+  var set = function (id, s) { document.getElementById(id).textContent = s; };
+  set("h", t.h); set("lead", t.lead); set("open", t.open); set("valid", t.valid); set("manual", t.manual); set("nocode", t.nocode);
+  var ol = document.getElementById("steps");
+  t.steps.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ol.appendChild(li); });
+  var raw = (location.hash || "").replace(/^#/, "").toUpperCase().replace(/[\s-]/g, "");
+  var code = /^[A-HJ-NP-Z2-9]{8}$/.test(raw) ? raw : null;
+  var open = document.getElementById("open");
+  if (!code) {
+    document.getElementById("nocode").hidden = false;
+    // .btn sets display, which beats the hidden attribute.
+    ["open", "code", "valid", "manual", "steps"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
+    return;
+  }
+  set("code", code.slice(0, 4) + "-" + code.slice(4));
+  var android = /Android/i.test(navigator.userAgent);
+  open.href = android
+    ? "intent://pair?c=" + code + "#Intent;scheme=chillmove;package=com.chillmove.app;end"
+    : "chillmove://pair?c=" + code;
+})();
+</script>
+</body>
+</html>
