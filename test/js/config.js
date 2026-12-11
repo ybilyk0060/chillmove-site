@@ -42,7 +42,9 @@ export const CONFIG = {
   // `trialDays` must repeat what the Paddle price really is before this is switched on.
   webPay: { url: 'https://pay.rev.cat/rwpbfjavmebtwwqg/', live: false, year: '$79.00', trialDays: 3 },
   camera: false,
-  langs: ['en', 'de', 'uk'],
-  langNames: { en: 'English', de: 'Deutsch', uk: 'Українська' },
+  // French since 11.12.2026 (owner). The store screenshots exist in en, de, uk only: French pages show the English ones.
+  langs: ['en', 'de', 'uk', 'fr'],
+  langNames: { en: 'English', de: 'Deutsch', uk: 'Українська', fr: 'Français' },
+  shotLangs: ['en', 'de', 'uk'],
   analytics: { posthogKey: 'phc_AfhhsP7znm7dZiNtsycEcsq8R6qhMcqjdUaLb9vY72yn', posthogHost: 'https://eu.i.posthog.com', pixelId: '2160352391354705', capiUrl: 'https://tecjneifjlyarjdyjgqr.supabase.co/functions/v1/meta-capi' },
 };

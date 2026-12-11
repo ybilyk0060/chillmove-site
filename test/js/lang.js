@@ -5,6 +5,7 @@
 
 const ZONES = {
   uk: ['Europe/Kyiv', 'Europe/Kiev', 'Europe/Uzhgorod', 'Europe/Zaporozhye', 'Europe/Simferopol'],
+  fr: ['Europe/Paris', 'Europe/Monaco'],
   de: ['Europe/Berlin', 'Europe/Vienna', 'Europe/Zurich', 'Europe/Busingen', 'Europe/Vaduz', 'Europe/Luxembourg'],
 };
 

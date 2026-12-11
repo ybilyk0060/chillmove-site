@@ -11,8 +11,9 @@ import en from './i18n/en.js';
 import de from './i18n/de.js';
 import uk from './i18n/uk.js';
 import ru from './i18n/ru.js';
+import fr from './i18n/fr.js';
 
-const DICT = { en, de, uk, ru };
+const DICT = { en, de, uk, ru, fr };
 const REVIEW = ['ru']; // owner's review copy: only by ?lang=, never saved or detected
 const root = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -32,7 +33,7 @@ function pickLang() {
 }
 const lang = pickLang();
 const T = DICT[lang];
-const pubLang = CONFIG.langs.includes(lang) ? lang : 'en'; // store screenshots exist only in public languages
+const pubLang = (CONFIG.shotLangs || ['en', 'de', 'uk']).includes(lang) ? lang : 'en'; // store screenshots exist only in public languages
 document.documentElement.lang = lang;
 document.title = T.title;
 

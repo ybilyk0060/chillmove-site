@@ -2,7 +2,7 @@
 // 11-question quiz gave 3 store clicks):
 //   go.html    one screen: the promise, three frames (or a short video), the store button, trust;
 //              below it how it works, the plans, what is free, questions.
-//   quiz.html  three questions, then the same page with a short start plan on top.
+//   quiz.html  six questions, then a short result with the store button; the rest behind 'more'.
 // The page says which one it is with <html data-page="go|quiz">. No libraries, system font, one
 // dictionary loaded for the visitor's language. Events go through js/analytics.js, so Meta gets
 // them only after the cookie banner's "yes", exactly as in the old quiz.
@@ -32,6 +32,7 @@ if (picked.save) ls.set(SAVED_KEY, picked.lang);
 const lang = picked.lang;
 let T; // the dictionary of this language, loaded in start() (no top-level await: older in-app browsers)
 document.documentElement.lang = lang;
+const shot = (CONFIG.shotLangs || ['en', 'de', 'uk']).includes(lang) ? lang : 'en'; // store screenshots exist in these
 
 const vars = { ...offerVars(lang), v: CONFIG.minIos, allowance: CHILLIKI.allowance, perAction: CHILLIKI.perAction };
 const fmt = (s, v = vars) => s.replace(/\{(\w+)\}/g, (_, k) => (v[k] ?? ''));
@@ -86,9 +87,9 @@ const brand = () => el('header', { class: 'top' },
 // Three frames from the store page; a short video takes the first place when there is one.
 function frames() {
   const shots = ['01-limit', '02-camera', '03-choice'].map((n, i) =>
-    el('img', { src: img(`store-${lang}-${n}.jpg`), alt: T.frames[i], width: 414, height: 900, loading: i ? 'lazy' : 'eager', decoding: 'async' }));
+    el('img', { src: img(`store-${shot}-${n}.jpg`), alt: T.frames[i], width: 414, height: 900, loading: i ? 'lazy' : 'eager', decoding: 'async' }));
   const src = PAGES.video?.[lang];
-  const video = src && el('video', { src, poster: img(`store-${lang}-01-limit.jpg`), controls: '', playsinline: '', muted: '', preload: 'none',
+  const video = src && el('video', { src, poster: img(`store-${shot}-01-limit.jpg`), controls: '', playsinline: '', muted: '', preload: 'none',
     'aria-label': T.video, width: 414, height: 900, onplay: () => track('video_play', {}, { once: true }) });
   return el('div', { class: 'frames', 'aria-label': T.framesH }, video, shots);
 }
@@ -157,14 +158,24 @@ function landing(top) {
   }
 }
 
-// ---- the 3-question quiz ----
+// ---- the short quiz: 11 questions (owner 11.12.2026: 10–12 questions that tell us who buys: the child's
+// device, screen hours, what takes the time, the hard moment, what was tried, movement, children, how soon).
+// The answers go to analytics with their names. ----
 const QUIZ = [
   { id: 'age', icons: ['🧸', '🎒', '🎧', '🧑'] },
-  { id: 'timesup', icons: ['🙂', '🙏', '💬', '🌩️'] },
+  { id: 'device', icons: ['🍏', '🤖', '🏠', '⏳'] },
+  { id: 'hours', icons: ['🕐', '🕑', '🕓', '🕗'] },
+  { id: 'content', icons: ['▶️', '🎮', '💬', '🔀'] },
+  { id: 'hard', icons: ['🌅', '🏫', '🌙', '📅'] },
+  { id: 'timesup', icons: ['🙂', '🙏', '🗣️', '🌩️'] },
+  { id: 'tried', icons: ['🆕', '⚙️', '📲', '📝'] },
+  { id: 'active', icons: ['⚽', '🚶', '🛋️', '💤'] },
+  { id: 'kids', icons: ['1️⃣', '2️⃣', '3️⃣'] },
   { id: 'goal', icons: ['🕊️', '🏃', '⏱️', '🌱'] },
+  { id: 'when', icons: ['🔥', '📆', '👀'] },
 ];
 const valid = (a) => a.every((v, i) => i < QUIZ.length && Number.isInteger(v) && v >= 0 && v < QUIZ[i].icons.length);
-let answers = /^\d{0,3}$/.test(params.get('a') || '') ? [...(params.get('a') || '')].map(Number) : [];
+let answers = /^\d{0,11}$/.test(params.get('a') || '') ? [...(params.get('a') || '')].map(Number) : [];
 if (!valid(answers)) answers = [];
 
 function keep() {
@@ -203,20 +214,33 @@ function mainTime(min) {
   return h === 0 ? fmt(Q.min, { m }) : m === 0 ? fmt(Q.hours, { h }) : fmt(Q.hoursMin, { h, m });
 }
 
-// The start plan uses the app's own numbers (js/quiz.js: MAIN_TIME, CHILLIKI).
-function plan() {
-  const [age, timesup, goal] = answers, Q = T.quiz;
+// The result (owner 11.12.2026: it was the whole landing page under a long plan, too much text): a headline
+// for the family's goal, three numbers from the app (js/quiz.js: MAIN_TIME, CHILLIKI), at most four short
+// lines from the answers, the store button and the gift. How it works, the plans and the questions wait
+// behind one "more" line.
+function result() {
+  const [age, device, , content, , timesup, tried, active, kids, goal] = answers, Q = T.quiz;
   const tile = (big, text) => el('div', { class: 'tile' }, el('b', {}, big), el('span', {}, text));
-  return el('section', { class: 'res' },
-    el('p', { class: 'eyebrow' }, Q.resLabel),
-    el('div', { class: 'tiles' },
-      tile(mainTime(MAIN_TIME[age]), Q.tMain),
-      tile(String(age === 0 ? CHILLIKI.allowanceSmall : CHILLIKI.allowance), Q.tAllow),
-      tile('+' + CHILLIKI.perAction, Q.tEarn)),
-    el('p', { class: 'body' }, Q.r2[timesup]),
-    el('p', { class: 'body' }, Q.r3[goal]),
-    el('p', { class: 'fine' }, Q.note, age === 0 && [' ', Q.small]),
-    gift());
+  // At most five short lines; the device line is small print under them.
+  const lines = [Q.rStop[timesup], Q.rContent[content], Q.rActive[active], Q.rTried[tried], kids > 0 && Q.rKids].filter(Boolean);
+  const rest = below(); // how, sees, plans, faq, end, footer
+  const main = el('main', { class: 'lp' }, brand(),
+    el('section', { class: 'res' },
+      el('h1', {}, Q.head[goal]),
+      el('div', { class: 'tiles' },
+        tile(mainTime(MAIN_TIME[age]), Q.tMain),
+        tile(String(age === 0 ? CHILLIKI.allowanceSmall : CHILLIKI.allowance), Q.tAllow),
+        tile('+' + CHILLIKI.perAction, Q.tEarn)),
+      el('ul', { class: 'list' }, lines.map((t) => el('li', {}, check(), t))),
+      el('p', { class: 'fine' }, fmt(Q.rDevice[device]), ' ', Q.note, age === 0 && [' ', Q.small])),
+    el('section', { class: 'hero' },
+      el('div', { class: 'acts', id: 'acts' }, buttons('result')),
+      gift(),
+      el('p', { class: 'terms' }, fmt(T.terms), ' ', T.freeLine)),
+    el('details', { class: 'more', ontoggle: (e) => e.target.open && track('more_open') }, el('summary', {}, Q.more), rest.slice(0, 4)),
+    rest[5]);
+  root.replaceChildren(...[main, dock(main)].filter(Boolean));
+  window.scrollTo(0, 0);
 }
 
 // The quiz's gift, as in the long quiz (owner 11.12.2026): the store code for more free days on the monthly
@@ -233,17 +257,17 @@ function gift() {
   return el('div', { class: 'gift', id: 'gift' },
     el('h3', {}, fmt(C.h, v)),
     el('div', { class: 'code' }, el('b', {}, c.code), copy),
-    el('p', { class: 'body' }, fmt(C.body, v)),
-    el('div', { class: 'acts' }, which.map((s) => el('a', { class: 'btn', href: promoUrl(s, CONFIG), rel: 'noopener',
-      onclick: () => track('promo_click', { store: s, via: 'quiz3' }) }, icon(s), s === 'ios' ? C.ios : C.android))),
-    el('p', { class: 'fine' }, fmt(C.plain, v)));
+    el('p', { class: 'fine' }, fmt(C.body, v), ' ', fmt(C.plain, v)),
+    el('p', { class: 'under' }, which.map((s, n) => [n > 0 && ' · ', el('a', { class: 'plain', href: promoUrl(s, CONFIG), rel: 'noopener',
+      onclick: () => track('promo_click', { store: s, via: 'quiz3' }) }, s === 'ios' ? C.ios : C.android)])));
 }
 
 function show() {
   if (PAGE === 'go') return landing();
   if (answers.length < QUIZ.length) return question(answers.length);
-  track('quiz_complete', { answers: answers.join('') }, { once: true });
-  landing(plan());
+  const named = Object.fromEntries(QUIZ.map((q, i) => [q.id, answers[i] + 1]));
+  track('quiz_complete', { answers: answers.join(''), ...named }, { once: true });
+  result();
   track('result_shown', {}, { once: true });
 }
 

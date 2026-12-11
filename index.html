@@ -13,6 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://chill-move.com/?lang=en">
 <link rel="alternate" hreflang="de" href="https://chill-move.com/?lang=de">
 <link rel="alternate" hreflang="uk" href="https://chill-move.com/?lang=uk">
+<link rel="alternate" hreflang="fr" href="https://chill-move.com/?lang=fr">
 <link rel="alternate" hreflang="x-default" href="https://chill-move.com/">
 <link rel="icon" href="test/img/icon.png">
 <link rel="preload" href="test/fonts/FixelText-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -223,6 +224,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 import en from './test/js/i18n/en.js';
 import de from './test/js/i18n/de.js';
 import uk from './test/js/i18n/uk.js';
+import fr from './test/js/i18n/fr.js';
 import { CONFIG } from './test/js/config.js';
 import { pickLang } from './test/js/lang.js';
 // Not imported: a browser may still hold an older lang.js for a few minutes.
@@ -236,10 +238,10 @@ import { storeLink, readMarks, passOn, consentGiven } from './test/js/storelink.
 // The home page says little: a line per block. The longer wording lives in the test and in the FAQ.
 const OWN = {
   en: {
-    navCta: '3 questions', tag: 'Family screen-time app',
+    navCta: '11 questions', tag: 'Family screen-time app',
     sub: 'You set the limit. The app says “time’s up”, not you.',
     sub2: 'Your child has a weekly allowance of Chilliki and decides what to spend it on. Moving is the honest way to top it up.',
-    cta: 'Answer 3 questions', time: '1 min',
+    cta: 'Answer 11 questions', time: '2 min',
     soon: 'Coming soon to the App Store and Google Play',
     play: 'Get it on Google Play', soonIos: 'App Store coming soon', pricing: 'Pricing', refund: 'Refunds',
     howH: 'Three steps instead of arguing', install: 'Install free', lang: 'EN',
@@ -258,16 +260,16 @@ const OWN = {
     seesText: 'Only which apps are open and for how long.',
     nos: ['No location', 'No messages', 'No browser history', 'Camera video is not saved'],
     principles: 'Our principles and your family’s privacy',
-    endH: 'Start with 3 questions', endH2: 'Ready to try?', endSub2: 'Install the app, or answer 3 questions first and get a start plan for the first week.',
-    endSub: '3 questions. You get a start plan for the first week.',
+    endH: 'Start with 11 questions', endH2: 'Ready to try?', endSub2: 'Install the app, or answer 11 questions first and get a start plan for the first week.',
+    endSub: '11 questions. You get a start plan for the first week.',
     longQuiz: 'The longer quiz (11 questions)',
     contact: 'Questions',
   },
   de: {
-    navCta: '3 Fragen', tag: 'Familien-App für die Bildschirmzeit',
+    navCta: '11 Fragen', tag: 'Familien-App für die Bildschirmzeit',
     sub: 'Das Limit legen Sie fest. „Die Zeit ist um“ sagt die App, nicht Sie.',
     sub2: 'Ihr Kind hat einen eigenen Wochenvorrat an Chilliki und entscheidet selbst, wofür. Bewegung ist der ehrliche Weg, ihn aufzufüllen.',
-    cta: '3 Fragen beantworten', time: '1 Min.',
+    cta: '11 Fragen beantworten', time: '2 Min.',
     soon: 'Bald im App Store und bei Google Play',
     play: 'Jetzt bei Google Play', soonIos: 'App Store folgt bald', pricing: 'Preise', refund: 'Rückerstattung',
     howH: 'Drei Schritte statt Streit', install: 'Kostenlos installieren', lang: 'DE',
@@ -286,16 +288,16 @@ const OWN = {
     seesText: 'Nur, welche Apps geöffnet sind und wie lange.',
     nos: ['Kein Standort', 'Keine Nachrichten', 'Kein Browserverlauf', 'Kamera-Videos werden nicht gespeichert'],
     principles: 'Unsere Prinzipien und der Datenschutz der Familie',
-    endH: 'Beginnen Sie mit 3 Fragen', endH2: 'Bereit zum Ausprobieren?', endSub2: 'Installieren Sie die App oder beantworten Sie zuerst 3 Fragen: Sie bekommen einen Start-Plan für die erste Woche.',
-    endSub: '3 Fragen. Sie bekommen einen Start-Plan für die erste Woche.',
+    endH: 'Beginnen Sie mit 11 Fragen', endH2: 'Bereit zum Ausprobieren?', endSub2: 'Installieren Sie die App oder beantworten Sie zuerst 11 Fragen: Sie bekommen einen Start-Plan für die erste Woche.',
+    endSub: '11 Fragen. Sie bekommen einen Start-Plan für die erste Woche.',
     longQuiz: 'Ausführlicher Test (11 Fragen)',
     contact: 'Fragen',
   },
   uk: {
-    navCta: '3 запитання', tag: 'Сімейний застосунок для екранного часу',
+    navCta: '11 запитань', tag: 'Сімейний застосунок для екранного часу',
     sub: 'Ліміт задаєте ви. «Час вийшов» каже застосунок, а не ви.',
     sub2: 'У дитини є власний тижневий запас чіліків, і вона сама вирішує, на що його витратити. Рух — чесний спосіб цей запас поповнити.',
-    cta: 'Відповісти на 3 запитання', time: '1 хв',
+    cta: 'Відповісти на 11 запитань', time: '2 хв',
     soon: 'Скоро в App Store і Google Play',
     play: 'Завантажити в Google Play', soonIos: 'App Store — скоро', pricing: 'Ціни', refund: 'Повернення коштів',
     howH: 'Три кроки замість суперечок', install: 'Встановити безкоштовно', lang: 'UA',
@@ -314,10 +316,38 @@ const OWN = {
     seesText: 'Лише які застосунки відкриті й скільки часу.',
     nos: ['Без геолокації', 'Без листування', 'Без історії браузера', 'Відео з камери не зберігається'],
     principles: 'Наші принципи і приватність родини',
-    endH: 'Почніть із 3 запитань', endH2: 'Готові спробувати?', endSub2: 'Встановіть застосунок або спершу дайте відповідь на 3 запитання й отримайте план на перший тиждень.',
-    endSub: '3 запитання. Ви отримаєте план на перший тиждень.',
+    endH: 'Почніть із 11 запитань', endH2: 'Готові спробувати?', endSub2: 'Встановіть застосунок або спершу дайте відповідь на 11 запитань й отримайте план на перший тиждень.',
+    endSub: '11 запитань. Ви отримаєте план на перший тиждень.',
     longQuiz: 'Докладний тест (11 запитань)',
     contact: 'Запитання',
+  },
+  fr: {
+    navCta: '11 questions', tag: 'Appli familiale pour le temps d’écran',
+    sub: 'Vous fixez la limite. C’est l’appli qui dit « temps écoulé », pas vous.',
+    sub2: 'Votre enfant a une réserve de Chilliki chaque semaine et décide à quoi la dépenser. Bouger est la façon honnête de la remplir.',
+    cta: 'Répondre à 11 questions', time: '2 min',
+    soon: 'Bientôt dans l’App Store et sur Google Play',
+    play: 'Disponible sur Google Play', soonIos: 'App Store : bientôt', pricing: 'Tarifs', refund: 'Remboursements',
+    howH: 'Trois étapes au lieu de disputes', install: 'Installer gratuitement', lang: 'FR',
+    freeH: 'Gratuit, sans date de fin', freeList: ['Blocage des applis que vous choisissez et temps de base pour chaque jour de la semaine', 'Un enfant, la réserve de la semaine et 1 vraie récompense', 'Première semaine : tout. Ensuite, bouger reste sans limite, et {perDayFree} mission par jour rapporte des Chilliki'],
+    devQ: 'Sur quels téléphones ça marche ?', devA: 'Android : déjà sur Google Play. iPhone : bientôt dans l’App Store, iOS {v} ou plus récent.',
+    steps: [
+      ['Vous fixez la limite', 'Quand le temps est écoulé, c’est l’appli qui le dit. Pas vous.'],
+      ['Votre enfant a sa réserve', '{allowance} Chilliki par semaine, sans condition. À quoi les dépenser, c’est votre enfant qui choisit : une récompense de votre liste, un objectif familial ou du temps en plus.'],
+      ['Bouger la remplit', 'Une mission avec la caméra ou une tâche de votre part : +{perAction}. Le temps de base n’en dépend pas.'],
+    ],
+    goal: 'Objectif familial',
+    nums: ['Chilliki par semaine, sans condition', 'pour une mission ou une tâche', 'façons de les dépenser : une récompense, un objectif familial, du temps en plus'],
+    priceH: 'Commencer gratuitement', perYear: 'Annuel', perMonth: 'Mensuel', perCommit: '12 mois, payés mensuellement (iPhone)',
+    aYear: '{year} par an', aMonth: '{month} par mois', trial: '{d} jours gratuits',
+    sees: 'Ce que voit Chill Move',
+    seesText: 'Seulement quelles applis sont ouvertes et pendant combien de temps.',
+    nos: ['Pas de localisation', 'Pas de messages', 'Pas d’historique de navigation', 'La vidéo de la caméra n’est pas enregistrée'],
+    principles: 'Nos principes et la confidentialité de votre famille',
+    endH: 'Commencez par 11 questions', endH2: 'Envie d’essayer ?', endSub2: 'Installez l’appli, ou répondez d’abord à 11 questions et recevez un plan de départ pour la première semaine.',
+    endSub: '11 questions. Vous recevez un plan de départ pour la première semaine.',
+    longQuiz: 'Le quiz complet (11 questions)',
+    contact: 'Questions',
   },
 };
 
@@ -326,7 +356,7 @@ let savedLang = null; try { savedLang = localStorage.getItem(SAVED_KEY); } catch
 const picked = pickLang(CONFIG.langs, params, savedLang);
 if (picked.save) try { localStorage.setItem(SAVED_KEY, picked.lang); } catch { /* private mode */ }
 const lang = picked.lang;
-const T = { en, de, uk }[lang], O = OWN[lang];
+const T = { en, de, uk, fr }[lang], O = OWN[lang];
 document.documentElement.lang = lang;
 document.title = T.title;
 
@@ -348,7 +378,7 @@ const vars = {
   ...offerVars(lang), v: CONFIG.minIos, webYear: CONFIG.webPay.year, webDays: CONFIG.webPay.trialDays ?? '',
 };
 
-// The campaign tags of the ad travel on to the short quiz (3 questions; the long one stays at /test/)
+// The campaign tags of the ad travel on to the short quiz (11 questions; the long one stays at /test/)
 // and to the store links. The ad network's click identifier goes into the store link only after consent.
 const marks = readMarks(params);
 const test = 'quiz.html?' + passOn(marks, { lang });
@@ -431,7 +461,7 @@ const legal = [
   ...(PAGES.principles?.live ? [' · ', el('a', { href: PAGES.principles.url + '?lang=' + lang }, O.principles)] : []),
   ' · ', el('a', { href: longTest }, O.longQuiz),
 ];
-const shots = el('div', { cls: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `test/img/store-${lang}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 })));
+const shots = el('div', { cls: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `test/img/store-${(CONFIG.shotLangs || ['en', 'de', 'uk']).includes(lang) ? lang : 'en'}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 })));
 const dots = el('div', { cls: 'dots', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => el('i', i ? {} : { cls: 'on' })));
 const dock = el('div', { cls: 'dock' }, canInstall ? store('dock', 'btn', O.install) : cta('dock'));
 const steps = el('div', { cls: 'steps3' }, O.steps.map(([t, d], i) => el('div', { cls: 'step glass' },

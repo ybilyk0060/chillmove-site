@@ -95,3 +95,13 @@ body{display:flex;flex-direction:column}
 .gift .copy{border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:36px;font-size:13px}
 .gift .acts{margin-top:10px}
 .gift .acts .btn+.btn{margin-top:8px}
+/* The short quiz's result (11.12.2026): a smaller headline, the rest behind "more". */
+.res h1{font-size:clamp(24px,6.6vw,30px);line-height:1.15;margin-top:0}
+.res .list li{font-size:14.5px;color:var(--text,#fff)}
+.res + .hero{margin-top:14px}
+.gift .fine{margin-top:8px}
+.more{margin-top:18px;border-top:1px solid var(--line)}
+.more>summary{list-style:none;display:flex;justify-content:center;align-items:center;gap:10px;padding:16px 0;font-weight:600;color:var(--gray);cursor:pointer}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary:after{content:"";width:8px;height:8px;border-right:2px solid var(--gray);border-bottom:2px solid var(--gray);transform:rotate(45deg);margin-top:-4px}
+.more[open]>summary:after{transform:rotate(-135deg);margin-top:4px}
