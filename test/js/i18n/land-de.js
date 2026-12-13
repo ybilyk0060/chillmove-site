@@ -54,7 +54,7 @@ export default {
   ],
   endH: 'Heute Abend ohne „Noch fünf Minuten!“',
   endSub: 'Installieren, Limit festlegen, das Handy Ihres Kindes per QR-Code verbinden.',
-  quizLink: 'Erst 11 Fragen beantworten · 2 Min.',
+  quizLink: 'Quiz machen · 2 Min.',
   longQuiz: 'Ausführlicher Test',
   home: 'Mehr über Chill Move',
   quiz: {

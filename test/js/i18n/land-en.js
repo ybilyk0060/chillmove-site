@@ -52,7 +52,7 @@ export default {
   ],
   endH: 'Tonight without “five more minutes!”',
   endSub: 'Install, set the limit, connect your child’s phone with a QR code.',
-  quizLink: 'Answer 11 questions first · 2 min',
+  quizLink: 'Take the quiz · 2 min',
   longQuiz: 'The detailed test',
   home: 'More about Chill Move',
   quiz: {
