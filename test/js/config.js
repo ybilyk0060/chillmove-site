@@ -23,6 +23,14 @@ export const CONFIG = {
   // QUIZ7 (yearly, 7 days, 04.12) stays valid in the stores but the site no longer gives it.
   quizCode: { code: 'MOVE7', days: 7, plan: 'month', live: true, from: { ios: '2026-12-10T21:00:00Z', android: '2026-12-10T22:00:00Z' }, until: '2027-12-09T22:00:00Z',
     ios: 'https://apps.apple.com/redeem?ctx=offercodes&id=6835860395&code=', android: 'https://play.google.com/redeem?code=' },
+  // Owner 13.12.2026: on the home page a parent picks a plan and gets that plan's code. Without a code the
+  // store gives 3 days. App Store: QUIZ7 = offer "Quiz 7 days free" (yearly, UPFRONT), FAMILY14 = offer
+  // "Commitment 14 days free" (12 months paid monthly, App Store only), both till 31.12.2027.
+  // Google Play: the yearly promotion is typed QU1Z7; Play treats QUIZ7 as the same code (13.12.2026).
+  planCodes: {
+    year: { code: 'QUIZ7', days: 7, ios: true, android: true }, // Play: promotion QU1Z7 (04.12–03.12.2027); Play refused a second one «QUIZ7» as «already used», so it reads I = 1, O = 0
+    commit: { code: 'FAMILY14', days: 14, ios: true, android: false },
+  },
   // Owner 10.12.2026: 9.99 a month, 89.99 a year. The pages read js/offer.js; these stay for the old quiz.
   prices: {
     usd: { year: '$89.99', month: '$9.99' },

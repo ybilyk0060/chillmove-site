@@ -138,6 +138,10 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .plan span{display:block;font-size:13px;font-weight:600;color:var(--cm-body)}
 .plan b{display:block;margin-top:6px;font-size:24px;line-height:1.1;letter-spacing:-.02em;font-weight:700;font-variant-numeric:tabular-nums}
 .plan em{display:block;margin-top:4px;font-style:normal;font-size:13px;font-weight:600;color:var(--cm-green-text)}
+button.plan{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.codebox:empty{display:none}.codebox{margin-top:14px;padding:14px;border-radius:18px;background:rgba(95,217,139,.08);border:1px dashed rgba(95,217,139,.5)}
+.codebox .code{display:flex;align-items:center;gap:12px;margin:8px 0}.codebox .code b{font-size:26px;letter-spacing:.08em}.codebox .big{font-size:18px;line-height:1.3;margin:0}
+.codebox .copy{padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}.pick{margin:0 0 8px}
 .lead2{font-size:15.5px;line-height:1.4;color:var(--cm-body);margin-top:6px;max-width:32em;text-wrap:pretty}
 .price .small{text-align:left;font-size:12px;color:var(--cm-gray)}
 .price .acts{margin-top:16px}
@@ -256,6 +260,7 @@ const OWN = {
     nums: ['Chilliki a week, no conditions', 'for a mission or a task', 'ways to spend: a reward, a family goal, extra time'],
     priceH: 'Start free', perYear: 'Yearly', perMonth: 'Monthly', perCommit: '12 months, paid monthly (iPhone)',
     aYear: '{year} a year', aMonth: '{month} a month', trial: '{d} days free',
+    withCode: (d) => `${d} days free with a code`, pick: 'Tap a plan to get its code', codeH: 'Your code for {d} free days', copy: 'Copy', copied: 'Copied', redeemIos: 'Redeem in the App Store', redeemPlay: 'Redeem in Google Play', codeNote: 'Redeem the code before you subscribe. Without a code: {t}.', noCode: 'This plan has no code: {t}.',
     sees: 'What Chill Move sees',
     seesText: 'Only which apps are open and for how long.',
     nos: ['No location', 'No messages', 'No browser history', 'Camera video is not saved'],
@@ -284,6 +289,7 @@ const OWN = {
     nums: ['Chilliki pro Woche, ohne Bedingungen', 'für eine Mission oder Aufgabe', 'Wege, sie auszugeben: Wunsch, Familienziel, Extrazeit'],
     priceH: 'Kostenlos starten', perYear: 'Jährlich', perMonth: 'Monatlich', perCommit: '12 Monate, monatlich bezahlt (iPhone)',
     aYear: '{year} pro Jahr', aMonth: '{month} pro Monat', trial: '{d} Tage kostenlos',
+    withCode: (d) => `${d} Tage kostenlos mit Code`, pick: 'Tippe auf einen Tarif, um den Code zu sehen', codeH: 'Dein Code für {d} kostenlose Tage', copy: 'Kopieren', copied: 'Kopiert', redeemIos: 'Im App Store einlösen', redeemPlay: 'Bei Google Play einlösen', codeNote: 'Löse den Code vor dem Abo ein. Ohne Code: {t}.', noCode: 'Für diesen Tarif gibt es keinen Code: {t}.',
     sees: 'Was Chill Move sieht',
     seesText: 'Nur, welche Apps geöffnet sind und wie lange.',
     nos: ['Kein Standort', 'Keine Nachrichten', 'Kein Browserverlauf', 'Kamera-Videos werden nicht gespeichert'],
@@ -311,7 +317,8 @@ const OWN = {
     goal: 'Ціль родини',
     nums: ['чіліків на тиждень без умов', 'за місію або завдання', 'способи витратити: нагорода, ціль родини, додатковий час'],
     priceH: 'Почніть безкоштовно', perYear: 'На рік', perMonth: 'На місяць', perCommit: '12 місяців з оплатою щомісяця (iPhone)',
-    aYear: '{year} на рік', aMonth: '{month} на місяць', trial: '{d} днів безкоштовно',
+    aYear: '{year} на рік', aMonth: '{month} на місяць', trial: (d) => `${d} ${d % 10 === 1 && d % 100 !== 11 ? 'день' : [2, 3, 4].includes(d % 10) && ![12, 13, 14].includes(d % 100) ? 'дні' : 'днів'} безкоштовно`,
+    withCode: (d) => `${d} ${d % 10 === 1 && d % 100 !== 11 ? 'день' : [2, 3, 4].includes(d % 10) && ![12, 13, 14].includes(d % 100) ? 'дні' : 'днів'} безкоштовно з кодом`, pick: 'Натисніть на тариф, щоб отримати код', codeH: 'Ваш код на {d} безкоштовних днів', copy: 'Скопіювати', copied: 'Скопійовано', redeemIos: 'Активувати в App Store', redeemPlay: 'Активувати в Google Play', codeNote: 'Активуйте код до оформлення підписки. Без коду: {t}.', noCode: 'Для цього тарифу коду немає: {t}.',
     sees: 'Що бачить Chill Move',
     seesText: 'Лише які застосунки відкриті й скільки часу.',
     nos: ['Без геолокації', 'Без листування', 'Без історії браузера', 'Відео з камери не зберігається'],
@@ -340,6 +347,7 @@ const OWN = {
     nums: ['Chilliki par semaine, sans condition', 'pour une mission ou une tâche', 'façons de les dépenser : une récompense, un objectif familial, du temps en plus'],
     priceH: 'Commencer gratuitement', perYear: 'Annuel', perMonth: 'Mensuel', perCommit: '12 mois, payés mensuellement (iPhone)',
     aYear: '{year} par an', aMonth: '{month} par mois', trial: '{d} jours gratuits',
+    withCode: (d) => `${d} jours gratuits avec un code`, pick: 'Touchez une formule pour obtenir son code', codeH: 'Votre code pour {d} jours gratuits', copy: 'Copier', copied: 'Copié', redeemIos: 'Utiliser dans l’App Store', redeemPlay: 'Utiliser dans Google Play', codeNote: 'Utilisez le code avant de vous abonner. Sans code\u202f: {t}.', noCode: 'Cette formule n’a pas de code\u202f: {t}.',
     sees: 'Ce que voit Chill Move',
     seesText: 'Seulement quelles applis sont ouvertes et pendant combien de temps.',
     nos: ['Pas de localisation', 'Pas de messages', 'Pas d’historique de navigation', 'La vidéo de la caméra n’est pas enregistrée'],
@@ -371,6 +379,7 @@ function el(tag, attrs = {}, ...kids) {
   return n;
 }
 const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+const trialText = (d) => (typeof O.trial === 'function' ? O.trial(d) : fmt(O.trial, { d }));
 
 // Prices and trial days: test/js/offer.js (owner 10.12.2026).
 const vars = {
@@ -420,6 +429,44 @@ const acts = (via) => [
 const buy = (via) => canInstall
   ? [el('div', { cls: 'acts' }, store(via, 'btn', O.install), cta(via, 'alt')), under()]
   : acts(via);
+
+// Plans with codes (owner 13.12.2026): a tap on a plan shows its code for this phone's store.
+const codeFor = (plan) => {
+  const c = CONFIG.planCodes?.[plan];
+  if (!c) return null;
+  const st = (iphone ? ['ios'] : ['android', 'ios']).filter((x) => c[x]);
+  return st.length ? { ...c, stores: st } : null;
+};
+function plansBox() {
+  const list = [['year', O.perYear, fmt(O.aYear, vars), vars.days], ['commit', O.perCommit, fmt(O.aMonth, vars), vars.commitDays],
+    ['month', O.perMonth, fmt(O.aMonth, vars), vars.monthDays]];
+  const box = el('div', { cls: 'codebox' });
+  const cards = list.map(([plan, name, price, days], i) => {
+    const c = codeFor(plan);
+    const card = el('button', { cls: 'plan' + (i === 0 ? ' main' : ''), type: 'button', 'aria-pressed': 'false',
+      onclick: () => { cards.forEach((x) => { x.classList.remove('main'); x.setAttribute('aria-pressed', 'false'); }); card.classList.add('main'); card.setAttribute('aria-pressed', 'true'); show(plan); } },
+      el('span', {}, name), el('b', {}, price), el('em', {}, c ? O.withCode(c.days) : trialText(days)));
+    return card;
+  });
+  function show(plan, quiet) {
+    box.replaceChildren();
+    const c = codeFor(plan);
+    if (!quiet) track('plan_pick', { via: plan });
+    if (!c) { box.append(el('p', { cls: 'small' }, fmt(O.noCode, { t: trialText(vars.monthDays) }))); return; }
+    const copy = el('button', { cls: 'alt copy', type: 'button', onclick: async () => {
+      try { await navigator.clipboard.writeText(c.code); copy.textContent = O.copied; } catch { /* the code stays visible */ }
+      track('promo_copy', { via: 'home_' + plan });
+    } }, O.copy);
+    box.append(el('p', { cls: 'big' }, fmt(O.codeH, { d: c.days })),
+      el('div', { cls: 'code' }, el('b', {}, c.code), copy),
+      el('p', { cls: 'under' }, c.stores.map((x, n) => [n > 0 && ' · ', el('a', { href: CONFIG.quizCode[x] + encodeURIComponent(c.code), rel: 'noopener',
+        onclick: () => track('promo_click', { store: x, via: 'home_' + plan }) }, x === 'ios' ? O.redeemIos : O.redeemPlay)]).flat()),
+      el('p', { cls: 'small' }, fmt(O.codeNote, { t: trialText(vars.days) })));
+  }
+  cards[0].setAttribute('aria-pressed', 'true');
+  show('year', true);
+  return [el('p', { cls: 'small pick' }, O.pick), el('div', { cls: 'plans' }, cards), box];
+}
 
 // What the child says and the calm answer, above the hero from the app.
 function stage() {
@@ -515,10 +562,7 @@ document.getElementById('app').replaceChildren(
     rv(el('h2', {}, O.priceH)),
     rv(el('div', { cls: 'price' },
       el('h3', {}, T.fin.family, el('span', { cls: 'chip' }, fmt(T.fin.chip, vars))),
-      el('div', { cls: 'plans' },
-        el('div', { cls: 'plan main' }, el('span', {}, O.perYear), el('b', {}, fmt(O.aYear, vars)), el('em', {}, fmt(O.trial, { d: vars.days }))),
-        el('div', { cls: 'plan' }, el('span', {}, O.perCommit), el('b', {}, fmt(O.aMonth, vars)), el('em', {}, fmt(O.trial, { d: vars.commitDays }))),
-        el('div', { cls: 'plan' }, el('span', {}, O.perMonth), el('b', {}, fmt(O.aMonth, vars)), el('em', {}, fmt(O.trial, { d: vars.monthDays })))),
+      plansBox(),
       CONFIG.webPay.live && el('div', { cls: 'web' },
         el('p', { cls: 'big' }, fmt(T.fin.web.title, vars)),
         el('a', { cls: 'btn', href: CONFIG.webPay.url, rel: 'noopener', onclick: () => track('web_pay_click', { via: 'home' }) }, T.fin.web.cta),
