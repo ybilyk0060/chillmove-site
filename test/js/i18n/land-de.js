@@ -119,6 +119,7 @@ export default {
     code: {
       h: 'Ihr Geschenk: {codeDays} Tage kostenlos',
       body: 'Code {code} für das Monatsabo. Lösen Sie ihn ein, bevor Sie in der App einen Probezeitraum starten.',
+      bodyPlan: { year: 'Code {code} für das Jahresabo. Lösen Sie ihn ein, bevor Sie in der App einen Probezeitraum starten.', commit: 'Code {code} für den Tarif „12 Monate, monatlich bezahlt“ auf dem iPhone. Lösen Sie ihn ein, bevor Sie in der App einen Probezeitraum starten.' },
       ios: 'Im App Store einlösen',
       android: 'Bei Google Play einlösen',
       copy: 'Code kopieren',

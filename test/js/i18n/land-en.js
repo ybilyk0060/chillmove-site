@@ -117,6 +117,7 @@ export default {
     code: {
       h: 'Your gift: {codeDays} days free',
       body: 'Code {code} for the monthly plan. Redeem it before you start a trial in the app.',
+      bodyPlan: { year: 'Code {code} for the yearly plan. Redeem it before you start a trial in the app.', commit: 'Code {code} for the “12 months, paid monthly” plan on iPhone. Redeem it before you start a trial in the app.' },
       ios: 'Redeem in the App Store',
       android: 'Redeem on Google Play',
       copy: 'Copy code',

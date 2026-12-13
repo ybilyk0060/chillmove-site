@@ -260,7 +260,7 @@ const OWN = {
     nums: ['Chilliki a week, no conditions', 'for a mission or a task', 'ways to spend: a reward, a family goal, extra time'],
     priceH: 'Start free', perYear: 'Yearly', perMonth: 'Monthly', perCommit: '12 months, paid monthly (iPhone)',
     aYear: '{year} a year', aMonth: '{month} a month', trial: '{d} days free',
-    withCode: (d) => `${d} days free with a code`, pick: 'Tap a plan to get its code', codeH: 'Your code for {d} free days', copy: 'Copy', copied: 'Copied', redeemIos: 'Redeem in the App Store', redeemPlay: 'Redeem in Google Play', codeNote: 'Redeem the code before you subscribe. Without a code: {t}.', noCode: 'This plan has no code: {t}.',
+    withCode: (d) => `${d} days free after the quiz`, pick: 'Tap a plan to see how to get more free days', codeH: 'Take the quiz and get a code for {d} free days', copy: 'Copy', copied: 'Copied', redeemIos: 'Redeem in the App Store', redeemPlay: 'Redeem in Google Play', codeNote: 'Redeem the code before you subscribe. Without a code: {t}.', noCode: 'This plan has no code: {t}.',
     sees: 'What Chill Move sees',
     seesText: 'Only which apps are open and for how long.',
     nos: ['No location', 'No messages', 'No browser history', 'Camera video is not saved'],
@@ -289,7 +289,7 @@ const OWN = {
     nums: ['Chilliki pro Woche, ohne Bedingungen', 'für eine Mission oder Aufgabe', 'Wege, sie auszugeben: Wunsch, Familienziel, Extrazeit'],
     priceH: 'Kostenlos starten', perYear: 'Jährlich', perMonth: 'Monatlich', perCommit: '12 Monate, monatlich bezahlt (iPhone)',
     aYear: '{year} pro Jahr', aMonth: '{month} pro Monat', trial: '{d} Tage kostenlos',
-    withCode: (d) => `${d} Tage kostenlos mit Code`, pick: 'Tippe auf einen Tarif, um den Code zu sehen', codeH: 'Dein Code für {d} kostenlose Tage', copy: 'Kopieren', copied: 'Kopiert', redeemIos: 'Im App Store einlösen', redeemPlay: 'Bei Google Play einlösen', codeNote: 'Löse den Code vor dem Abo ein. Ohne Code: {t}.', noCode: 'Für diesen Tarif gibt es keinen Code: {t}.',
+    withCode: (d) => `${d} Tage kostenlos nach dem Quiz`, pick: 'Tippe auf einen Tarif, um mehr kostenlose Tage zu bekommen', codeH: 'Mach das Quiz und erhalte einen Code für {d} kostenlose Tage', copy: 'Kopieren', copied: 'Kopiert', redeemIos: 'Im App Store einlösen', redeemPlay: 'Bei Google Play einlösen', codeNote: 'Löse den Code vor dem Abo ein. Ohne Code: {t}.', noCode: 'Für diesen Tarif gibt es keinen Code: {t}.',
     sees: 'Was Chill Move sieht',
     seesText: 'Nur, welche Apps geöffnet sind und wie lange.',
     nos: ['Kein Standort', 'Keine Nachrichten', 'Kein Browserverlauf', 'Kamera-Videos werden nicht gespeichert'],
@@ -318,7 +318,7 @@ const OWN = {
     nums: ['чіліків на тиждень без умов', 'за місію або завдання', 'способи витратити: нагорода, ціль родини, додатковий час'],
     priceH: 'Почніть безкоштовно', perYear: 'На рік', perMonth: 'На місяць', perCommit: '12 місяців з оплатою щомісяця (iPhone)',
     aYear: '{year} на рік', aMonth: '{month} на місяць', trial: (d) => `${d} ${d % 10 === 1 && d % 100 !== 11 ? 'день' : [2, 3, 4].includes(d % 10) && ![12, 13, 14].includes(d % 100) ? 'дні' : 'днів'} безкоштовно`,
-    withCode: (d) => `${d} ${d % 10 === 1 && d % 100 !== 11 ? 'день' : [2, 3, 4].includes(d % 10) && ![12, 13, 14].includes(d % 100) ? 'дні' : 'днів'} безкоштовно з кодом`, pick: 'Натисніть на тариф, щоб отримати код', codeH: 'Ваш код на {d} безкоштовних днів', copy: 'Скопіювати', copied: 'Скопійовано', redeemIos: 'Активувати в App Store', redeemPlay: 'Активувати в Google Play', codeNote: 'Активуйте код до оформлення підписки. Без коду: {t}.', noCode: 'Для цього тарифу коду немає: {t}.',
+    withCode: (d) => `${d} ${d % 10 === 1 && d % 100 !== 11 ? 'день' : [2, 3, 4].includes(d % 10) && ![12, 13, 14].includes(d % 100) ? 'дні' : 'днів'} безкоштовно після квізу`, pick: 'Натисніть на тариф, щоб дізнатися, як отримати більше безкоштовних днів', codeH: 'Пройдіть квіз і отримайте код на {d} безкоштовних днів', copy: 'Скопіювати', copied: 'Скопійовано', redeemIos: 'Активувати в App Store', redeemPlay: 'Активувати в Google Play', codeNote: 'Активуйте код до оформлення підписки. Без коду: {t}.', noCode: 'Для цього тарифу коду немає: {t}.',
     sees: 'Що бачить Chill Move',
     seesText: 'Лише які застосунки відкриті й скільки часу.',
     nos: ['Без геолокації', 'Без листування', 'Без історії браузера', 'Відео з камери не зберігається'],
@@ -347,7 +347,7 @@ const OWN = {
     nums: ['Chilliki par semaine, sans condition', 'pour une mission ou une tâche', 'façons de les dépenser : une récompense, un objectif familial, du temps en plus'],
     priceH: 'Commencer gratuitement', perYear: 'Annuel', perMonth: 'Mensuel', perCommit: '12 mois, payés mensuellement (iPhone)',
     aYear: '{year} par an', aMonth: '{month} par mois', trial: '{d} jours gratuits',
-    withCode: (d) => `${d} jours gratuits avec un code`, pick: 'Touchez une formule pour obtenir son code', codeH: 'Votre code pour {d} jours gratuits', copy: 'Copier', copied: 'Copié', redeemIos: 'Utiliser dans l’App Store', redeemPlay: 'Utiliser dans Google Play', codeNote: 'Utilisez le code avant de vous abonner. Sans code\u202f: {t}.', noCode: 'Cette formule n’a pas de code\u202f: {t}.',
+    withCode: (d) => `${d} jours gratuits après le quiz`, pick: 'Touchez une formule pour savoir comment obtenir plus de jours gratuits', codeH: 'Faites le quiz et recevez un code pour {d} jours gratuits', copy: 'Copier', copied: 'Copié', redeemIos: 'Utiliser dans l’App Store', redeemPlay: 'Utiliser dans Google Play', codeNote: 'Utilisez le code avant de vous abonner. Sans code\u202f: {t}.', noCode: 'Cette formule n’a pas de code\u202f: {t}.',
     sees: 'Ce que voit Chill Move',
     seesText: 'Seulement quelles applis sont ouvertes et pendant combien de temps.',
     nos: ['Pas de localisation', 'Pas de messages', 'Pas d’historique de navigation', 'La vidéo de la caméra n’est pas enregistrée'],
@@ -453,14 +453,9 @@ function plansBox() {
     const c = codeFor(plan);
     if (!quiet) track('plan_pick', { via: plan });
     if (!c) { box.append(el('p', { cls: 'small' }, fmt(O.noCode, { t: trialText(vars.monthDays) }))); return; }
-    const copy = el('button', { cls: 'alt copy', type: 'button', onclick: async () => {
-      try { await navigator.clipboard.writeText(c.code); copy.textContent = O.copied; } catch { /* the code stays visible */ }
-      track('promo_copy', { via: 'home_' + plan });
-    } }, O.copy);
+    // Owner 13.12.2026: the code itself is given only after the quiz; the quiz reads the plan.
     box.append(el('p', { cls: 'big' }, fmt(O.codeH, { d: c.days })),
-      el('div', { cls: 'code' }, el('b', {}, c.code), copy),
-      el('p', { cls: 'under' }, c.stores.map((x, n) => [n > 0 && ' · ', el('a', { href: CONFIG.quizCode[x] + encodeURIComponent(c.code), rel: 'noopener',
-        onclick: () => track('promo_click', { store: x, via: 'home_' + plan }) }, x === 'ios' ? O.redeemIos : O.redeemPlay)]).flat()),
+      el('div', { cls: 'acts' }, el('a', { cls: 'btn', href: 'quiz.html?' + passOn(marks, { lang, plan }), onclick: () => track('home_cta_click', { via: 'plan_' + plan }) }, O.cta + ' · ' + O.time)),
       el('p', { cls: 'small' }, fmt(O.codeNote, { t: trialText(vars.days) })));
   }
   cards[0].setAttribute('aria-pressed', 'true');

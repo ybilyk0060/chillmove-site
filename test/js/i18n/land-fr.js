@@ -119,6 +119,7 @@ export default {
     code: {
       h: 'Votre cadeau : {codeDays} jours gratuits',
       body: 'Code {code} pour l’offre mensuelle. Utilisez-le avant de lancer un essai dans l’appli.',
+      bodyPlan: { year: 'Code {code} pour l’offre annuelle. Utilisez-le avant de lancer un essai dans l’appli.', commit: 'Code {code} pour l’offre «\u202f12 mois, payés chaque mois\u202f» sur iPhone. Utilisez-le avant de lancer un essai dans l’appli.' },
       ios: 'Utiliser dans l’App Store',
       android: 'Utiliser sur Google Play',
       copy: 'Copier le code',

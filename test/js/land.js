@@ -58,7 +58,12 @@ const icon = (s) => { const i = el('span', { class: 'ico', 'aria-hidden': 'true'
 // After the 3-question quiz the Play link also carries the quiz's code (cm_code), so that the app can put it
 // into the paywall by itself (Install Referrer). Apple passes nothing to the app: there the code goes by its
 // own redeem sheet (gift() below).
-const giftCode = () => (PAGE === 'quiz3' && answers.length === QUIZ.length && promoUrl('android', CONFIG) ? CONFIG.quizCode.code : '');
+// Owner 13.12.2026: the 7- and 14-day codes are given only after the quiz. A parent who picked a plan on the home
+// page comes with ?plan=year|commit and gets that plan's code (CONFIG.planCodes); without it, the quiz code (MOVE7).
+const PLAN = ['year', 'commit'].includes(params.get('plan')) ? params.get('plan') : '';
+const planCode = (s) => { const c = PLAN && CONFIG.planCodes?.[PLAN]; return c && c[s] ? c : null; };
+const codeUrl = (s) => { const c = planCode(s); return c ? CONFIG.quizCode[s] + encodeURIComponent(c.code) : promoUrl(s, CONFIG); };
+const giftCode = () => (PAGE === 'quiz3' && answers.length === QUIZ.length && codeUrl('android') ? (planCode('android') || CONFIG.quizCode).code : '');
 const link = (s) => storeLink(s, CONFIG, { ...marks, page: PAGE, consent: consentGiven(needsConsent, lang), code: giftCode() });
 function storeBtn(s, via, cls, label) {
   const url = link(s);
@@ -247,9 +252,11 @@ function result() {
 // plan (CONFIG.quizCode, MOVE7). The button opens the store's own redeem sheet with the code filled in;
 // the code is also shown to copy. Hidden outside the code's dates.
 function gift() {
-  const which = (mine ? [mine] : ['ios', 'android']).filter((s) => promoUrl(s, CONFIG));
+  let which = (mine ? [mine] : ['ios', 'android']).filter((s) => codeUrl(s));
+  // A plan's code and the quiz code are never shown side by side under one title.
+  if (which.some(planCode)) which = which.filter(planCode);
   if (!which.length) return null;
-  const C = T.quiz.code, c = CONFIG.quizCode, v = { ...vars, code: c.code, codeDays: c.days };
+  const C = T.quiz.code, c = planCode(which[0]) || CONFIG.quizCode, v = { ...vars, code: c.code, codeDays: c.days };
   const copy = el('button', { class: 'copy', type: 'button', onclick: async () => {
     try { await navigator.clipboard.writeText(c.code); copy.textContent = C.copied; } catch { /* the code stays visible */ }
     track('promo_copy', { via: 'quiz3' });
@@ -257,9 +264,9 @@ function gift() {
   return el('div', { class: 'gift', id: 'gift' },
     el('h3', {}, fmt(C.h, v)),
     el('div', { class: 'code' }, el('b', {}, c.code), copy),
-    el('p', { class: 'fine' }, fmt(C.body, v), ' ', fmt(C.plain, v)),
-    el('p', { class: 'under' }, which.map((s, n) => [n > 0 && ' · ', el('a', { class: 'plain', href: promoUrl(s, CONFIG), rel: 'noopener',
-      onclick: () => track('promo_click', { store: s, via: 'quiz3' }) }, s === 'ios' ? C.ios : C.android)])));
+    el('p', { class: 'fine' }, fmt(planCode(which[0]) ? C.bodyPlan[PLAN] : C.body, v), ' ', fmt(C.plain, v)),
+    el('p', { class: 'under' }, which.map((s, n) => [n > 0 && ' · ', el('a', { class: 'plain', href: codeUrl(s), rel: 'noopener',
+      onclick: () => track('promo_click', { store: s, via: 'quiz3' + (PLAN ? '_' + PLAN : '') }) }, s === 'ios' ? C.ios : C.android)])));
 }
 
 function show() {
