@@ -1,9 +1,9 @@
 // The mission page (owner 16.12.2026): the home page with what Chill Move is for said out loud. It adds
 //   the mission and the four things the app helps grow (self-discipline, discipline, order, kindness),
 //   the «grown-up life» mode (from 8; so far only in the test builds 91 and 92 of the app),
-//   the goal of giving a tenth of the subscriptions to good causes ONCE THE APP EARNS. Owner 16.12.2026,
-//   night: «не хочу никого обманывать… когда начнём зарабатывать, тогда сможем 10% отдавать». So the block
-//   says first that nothing is sent yet, has no number in its heading, and promises no date,
+//   the goal of giving a tenth of the subscriptions to good causes ONCE THE APP EARNS (owner 16.12.2026,
+//   night: nothing is promised before that). So the block says first that nothing is sent yet, has no
+//   number in its heading, and promises no date,
 //   a sketch of turning a child's share into money on the website (nothing is connected).
 // home/mission.build.mjs makes mission.html out of home/index.html and this file, so the page follows
 // the home page by itself. A preview: not linked from anywhere, not indexed.
