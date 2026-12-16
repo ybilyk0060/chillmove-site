@@ -41,8 +41,8 @@ export const TEXT = {
     give: {
       chip: 'Planned',
       h: 'Our plan: 10% of every subscription for good causes',
-      lead: 'A tenth of what families pay for Chill Move Family will go, in equal parts, to those who need help. Before it starts we will name our partners here, and then publish how much was sent and where.',
-      causes: [['Animals', 'Shelters and zoos'], ['Children', 'Hospitals and children’s homes'], ['Older people', 'Those who need a hand'], ['Trees', 'Planting new trees']],
+      lead: 'A tenth of what families pay for Chill Move Family will go, in equal parts, to four causes. The first is closest to us: sport for children who could not take it up otherwise. Before it starts we will name our partners here, and then publish how much was sent and where.',
+      causes: [['Children: sport', 'Training, equipment and competitions for children from low-income large families and children’s homes.'], ['Animals', 'Shelters and zoos'], ['Older people', 'Those who need a hand'], ['Trees', 'Planting new trees']],
     },
     pay: {
       chip: 'Sketch',
@@ -86,8 +86,8 @@ export const TEXT = {
     give: {
       chip: 'Geplant',
       h: 'Unser Plan: 10 % jedes Abos für gute Zwecke',
-      lead: 'Ein Zehntel dessen, was Familien für Chill Move Family zahlen, geht zu gleichen Teilen an die, die Hilfe brauchen. Vor dem Start nennen wir hier unsere Partner und veröffentlichen danach, wie viel wohin überwiesen wurde.',
-      causes: [['Tiere', 'Tierheime und Zoos'], ['Kinder', 'Krankenhäuser und Kinderheime'], ['Ältere Menschen', 'Wer allein nicht zurechtkommt'], ['Bäume', 'Neue Bäume pflanzen']],
+      lead: 'Ein Zehntel dessen, was Familien für Chill Move Family zahlen, geht zu gleichen Teilen an vier Zwecke. Der erste liegt uns am nächsten: Sport für Kinder, die ihn sich sonst nicht leisten könnten. Vor dem Start nennen wir hier unsere Partner und veröffentlichen danach, wie viel wohin überwiesen wurde.',
+      causes: [['Kinder: Sport', 'Training, Ausrüstung und Wettkämpfe für Kinder aus kinderreichen Familien mit wenig Geld und aus Kinderheimen.'], ['Tiere', 'Tierheime und Zoos'], ['Ältere Menschen', 'Wer allein nicht zurechtkommt'], ['Bäume', 'Neue Bäume pflanzen']],
     },
     pay: {
       chip: 'Entwurf',
@@ -131,8 +131,8 @@ export const TEXT = {
     give: {
       chip: 'У планах',
       h: 'Наш план: 10% кожної підписки на добрі справи',
-      lead: 'Десята частина того, що родини платять за Chill Move Family, піде рівними частками тим, кому потрібна допомога. До старту ми назвемо тут партнерів і публікуватимемо, скільки й куди надіслано.',
-      causes: [['Тваринам', 'Притулки й зоопарки'], ['Дітям', 'Лікарні та дитячі будинки'], ['Літнім людям', 'Тим, кому важко самим'], ['На дерева', 'Посадити нові дерева']],
+      lead: 'Десята частина того, що родини платять за Chill Move Family, піде рівними частками на чотири справи. Перша нам найближча: спорт для дітей, які інакше не могли б ним займатися. До старту ми назвемо тут партнерів і публікуватимемо, скільки й куди надіслано.',
+      causes: [['Дітям: спорт', 'Тренування, інвентар і змагання для дітей із малозабезпечених багатодітних родин і дитячих будинків.'], ['Тваринам', 'Притулки й зоопарки'], ['Літнім людям', 'Тим, кому важко самим'], ['На дерева', 'Посадити нові дерева']],
     },
     pay: {
       chip: 'Начерк',
@@ -176,8 +176,8 @@ export const TEXT = {
     give: {
       chip: 'En projet',
       h: `Notre projet${NB}: 10${NB}% de chaque abonnement pour de bonnes causes`,
-      lead: 'Un dixième de ce que les familles paient pour Chill Move Family ira, à parts égales, à ceux qui ont besoin d’aide. Avant de commencer, nous nommerons ici nos partenaires, puis nous publierons combien a été envoyé et où.',
-      causes: [['Les animaux', 'Refuges et zoos'], ['Les enfants', 'Hôpitaux et foyers d’enfants'], ['Les personnes âgées', 'Celles qui ont besoin d’aide'], ['Les arbres', 'Planter de nouveaux arbres']],
+      lead: `Un dixième de ce que les familles paient pour Chill Move Family ira, à parts égales, à quatre causes. La première nous tient le plus à cœur${NB}: le sport pour les enfants qui n’y auraient pas accès autrement. Avant de commencer, nous nommerons ici nos partenaires, puis nous publierons combien a été envoyé et où.`,
+      causes: [[`Les enfants${NB}: le sport`, 'Entraînements, équipement et compétitions pour les enfants de familles nombreuses à revenus modestes et de foyers d’enfants.'], ['Les animaux', 'Refuges et zoos'], ['Les personnes âgées', 'Celles qui ont besoin d’aide'], ['Les arbres', 'Planter de nouveaux arbres']],
     },
     pay: {
       chip: 'Ébauche',
@@ -221,8 +221,8 @@ export const TEXT = {
     give: {
       chip: 'В планах',
       h: 'Наш план: 10% каждой подписки на добрые дела',
-      lead: 'Десятая часть того, что семьи платят за Chill Move Family, пойдёт равными долями тем, кому нужна помощь. До старта мы назовём здесь партнёров и будем публиковать, сколько и куда отправлено.',
-      causes: [['Животным', 'Приюты и зоопарки'], ['Детям', 'Больницы и детские дома'], ['Пожилым людям', 'Тем, кому трудно одним'], ['На деревья', 'Посадить новые деревья']],
+      lead: 'Десятая часть того, что семьи платят за Chill Move Family, пойдёт равными долями на четыре дела. Первое нам ближе всего: спорт для детей, которые иначе не смогли бы им заниматься. До старта мы назовём здесь партнёров и будем публиковать, сколько и куда отправлено.',
+      causes: [['Детям: спорт', 'Тренировки, инвентарь и соревнования для детей из малообеспеченных многодетных семей и детских домов.'], ['Животным', 'Приюты и зоопарки'], ['Пожилым людям', 'Тем, кому трудно одним'], ['На деревья', 'Посадить новые деревья']],
     },
     pay: {
       chip: 'Набросок',
@@ -272,9 +272,11 @@ export const OWN_RU = {
   contact: 'Вопросы',
 };
 
-// The same signs as in the app (app/lib/features/life/domain/life.dart).
 const VALUE_ICONS = ['🧭', '⏱️', '🧹', '💚'];
-const CAUSE_ICONS = ['🐶', '🧒', '👵', '🌳'];
+// Owner 16.12.2026, late: the site leans on sport, so the children's cause is sport for children from
+// low-income large families and children's homes (training, equipment, competitions), and it comes first.
+// The other signs are the app's own (app/lib/features/life/domain/life.dart).
+const CAUSE_ICONS = ['🤸', '🐶', '👵', '🌳'];
 // The app's own defaults: the room is 10, the share is a tenth of the week's Chilliki.
 export const RENT = 10;
 export const shareOf = (allowance) => Math.round(allowance / 10);
@@ -290,6 +292,7 @@ export const CSS = `
 .ms-ico{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;font-size:24px;background:rgba(255,255,255,.07)}
 .ms-card b{display:block;margin-top:12px;font-size:19px;line-height:1.2;letter-spacing:-.015em;font-weight:700}
 .ms-card p{margin-top:6px;color:var(--cm-body);font-size:15px;line-height:1.4}
+.ms-first .ms-card:first-child{background:linear-gradient(180deg,rgba(66,205,117,.16),rgba(255,255,255,.03));border-color:rgba(95,217,139,.35)}
 .ms-life{display:grid;gap:14px;margin-top:20px}
 .ms-week{padding:18px}
 .ms-week>b{font-size:18px;font-weight:700}
@@ -321,6 +324,7 @@ export const CSS = `
 .ms-pay .btn[disabled]:after{display:none}
 @media (min-width:760px){
   .ms-grid{grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+  .ms-grid.ms-first{grid-template-columns:2fr 1fr 1fr 1fr}
   .ms-life{grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:28px}
   .ms-week{padding:24px}
   .ms-pay{max-width:560px}
@@ -337,7 +341,7 @@ export function blocks({ el, rv, coin, svg, vars, lang }) {
     rv(el('p', { cls: 'lead' }, t.lead)),
   ];
   const chip = (cls, t) => el('span', { cls: 'ms-chip ' + cls }, t);
-  const cards = (list, icons) => rv(el('div', { cls: 'ms-grid' }, list.map(([t, d], i) => el('div', { cls: 'ms-card glass' },
+  const cards = (list, icons, cls = '') => rv(el('div', { cls: 'ms-grid' + cls }, list.map(([t, d], i) => el('div', { cls: 'ms-card glass' },
     el('span', { cls: 'ms-ico', 'aria-hidden': 'true' }, icons[i]), el('b', {}, t), el('p', {}, d)))));
 
   const mission = el('section', { cls: 'sec ms', id: 'mission' },
@@ -367,7 +371,7 @@ export function blocks({ el, rv, coin, svg, vars, lang }) {
 
   const give = el('section', { cls: 'sec ms', id: 'give' },
     head(chip('plan', M.give.chip), M.give),
-    cards(M.give.causes, CAUSE_ICONS));
+    cards(M.give.causes, CAUSE_ICONS, ' ms-first'));
 
   // A sketch of the payment on the website: the choices can be tapped, the button does nothing.
   const sym = String(vars.month || '').replace(/[\d.,\s]/g, '') || '€';
