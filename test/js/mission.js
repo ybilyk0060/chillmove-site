@@ -33,7 +33,7 @@ export const TEXT = {
       points: [
         ['Pay, not a gift', 'Your child manages the Chilliki of the week alone. Nobody says what to spend them on.'],
         ['The room comes first', 'A small, symbolic payment for their own room. No debts and no penalties: it is practice, not pressure.'],
-        ['A tenth for good', 'Your child chooses whom to help: animals, children, older people or trees.'],
+        ['A tenth for good', 'Your child chooses where it goes: children’s sport, animals, older people or sakura trees.'],
         ['Pocket money, if you wish', 'Chilliki can be exchanged for pocket money. The rate and the decision are yours.'],
       ],
       note: 'You switch it on yourself for each child. Children aged 4–6 never see it.',
@@ -42,7 +42,7 @@ export const TEXT = {
       chip: 'Planned',
       h: 'Our plan: 10% of every subscription for good causes',
       lead: 'A tenth of what families pay for Chill Move Family will go, in equal parts, to four causes. The first is closest to us: sport for children who could not take it up otherwise. Before it starts we will name our partners here, and then publish how much was sent and where.',
-      causes: [['Children: sport', 'Training, equipment and competitions for children from low-income large families and children’s homes.'], ['Animals', 'Shelters and zoos'], ['Older people', 'Those who need a hand'], ['Trees', 'Planting new trees']],
+      causes: [['Children: sport', 'Training, equipment and competitions for children from low-income large families and children’s homes.'], ['Animals', 'Shelters and zoos'], ['Older people', 'Those who need a hand'], ['Sakura trees', 'We chose one tree: the sakura, the Japanese cherry. This share goes only to planting them.']],
     },
     pay: {
       chip: 'Sketch',
@@ -78,7 +78,7 @@ export const TEXT = {
       points: [
         ['Ein Lohn, kein Geschenk', 'Über die Chilliki der Woche verfügt Ihr Kind selbst. Niemand sagt ihm, wofür es sie ausgibt.'],
         ['Zuerst das Zimmer', 'Ein kleiner, symbolischer Betrag für das eigene Zimmer. Ohne Schulden und ohne Strafen: Es ist Übung, kein Druck.'],
-        ['Ein Zehntel fürs Gute', 'Ihr Kind wählt selbst, wem es hilft: Tieren, Kindern, älteren Menschen oder Bäumen.'],
+        ['Ein Zehntel fürs Gute', 'Ihr Kind wählt selbst, wohin der Anteil geht: Kindersport, Tiere, ältere Menschen oder Sakura-Bäume.'],
         ['Taschengeld, wenn Sie möchten', 'Chilliki lassen sich in Taschengeld tauschen. Kurs und Entscheidung liegen bei Ihnen.'],
       ],
       note: 'Sie schalten es selbst für jedes Kind ein. Kinder von 4 bis 6 Jahren sehen es nie.',
@@ -87,7 +87,7 @@ export const TEXT = {
       chip: 'Geplant',
       h: 'Unser Plan: 10 % jedes Abos für gute Zwecke',
       lead: 'Ein Zehntel dessen, was Familien für Chill Move Family zahlen, geht zu gleichen Teilen an vier Zwecke. Der erste liegt uns am nächsten: Sport für Kinder, die ihn sich sonst nicht leisten könnten. Vor dem Start nennen wir hier unsere Partner und veröffentlichen danach, wie viel wohin überwiesen wurde.',
-      causes: [['Kinder: Sport', 'Training, Ausrüstung und Wettkämpfe für Kinder aus kinderreichen Familien mit wenig Geld und aus Kinderheimen.'], ['Tiere', 'Tierheime und Zoos'], ['Ältere Menschen', 'Wer allein nicht zurechtkommt'], ['Bäume', 'Neue Bäume pflanzen']],
+      causes: [['Kinder: Sport', 'Training, Ausrüstung und Wettkämpfe für Kinder aus kinderreichen Familien mit wenig Geld und aus Kinderheimen.'], ['Tiere', 'Tierheime und Zoos'], ['Ältere Menschen', 'Wer allein nicht zurechtkommt'], ['Sakura-Bäume', 'Wir haben uns für einen Baum entschieden: die Sakura, die japanische Zierkirsche. Dieser Anteil geht nur in ihre Pflanzung.']],
     },
     pay: {
       chip: 'Entwurf',
@@ -123,7 +123,7 @@ export const TEXT = {
       points: [
         ['Зарплата, а не подарунок', 'Чіліками за тиждень дитина розпоряджається сама. Ніхто не каже, на що їх витрачати.'],
         ['Спочатку кімната', 'Невелика символічна плата за власну кімнату. Без боргів і покарань: це тренування, а не тиск.'],
-        ['Десята частина на добро', 'Кому допомогти, дитина обирає сама: тваринам, дітям, літнім людям чи деревам.'],
+        ['Десята частина на добро', 'На що віддати, дитина обирає сама: дитячий спорт, тварини, літні люди чи сакури.'],
         ['Кишенькові гроші, якщо захочете', 'Чіліки можна міняти на кишенькові гроші. Курс і рішення за вами.'],
       ],
       note: 'Режим ви вмикаєте самі для кожної дитини. Діти 4–6 років його не бачать.',
@@ -132,7 +132,7 @@ export const TEXT = {
       chip: 'У планах',
       h: 'Наш план: 10% кожної підписки на добрі справи',
       lead: 'Десята частина того, що родини платять за Chill Move Family, піде рівними частками на чотири справи. Перша нам найближча: спорт для дітей, які інакше не могли б ним займатися. До старту ми назвемо тут партнерів і публікуватимемо, скільки й куди надіслано.',
-      causes: [['Дітям: спорт', 'Тренування, інвентар і змагання для дітей із малозабезпечених багатодітних родин і дитячих будинків.'], ['Тваринам', 'Притулки й зоопарки'], ['Літнім людям', 'Тим, кому важко самим'], ['На дерева', 'Посадити нові дерева']],
+      causes: [['Дітям: спорт', 'Тренування, інвентар і змагання для дітей із малозабезпечених багатодітних родин і дитячих будинків.'], ['Тваринам', 'Притулки й зоопарки'], ['Літнім людям', 'Тим, кому важко самим'], ['На сакури', 'Ми обрали одне дерево: сакуру. Ця частка йде лише на висаджування сакур.']],
     },
     pay: {
       chip: 'Начерк',
@@ -168,7 +168,7 @@ export const TEXT = {
       points: [
         ['Une paie, pas un cadeau', 'Votre enfant gère seul les Chilliki de la semaine. Personne ne lui dit à quoi les dépenser.'],
         ['La chambre d’abord', `Un petit paiement symbolique pour sa chambre. Sans dette ni punition${NB}: c’est un entraînement, pas une pression.`],
-        ['Un dixième pour le bien', `Votre enfant choisit qui aider${NB}: les animaux, les enfants, les personnes âgées ou les arbres.`],
+        ['Un dixième pour le bien', `Votre enfant choisit où va sa part${NB}: le sport des enfants, les animaux, les personnes âgées ou les sakuras.`],
         ['De l’argent de poche, si vous le souhaitez', 'Les Chilliki peuvent s’échanger contre de l’argent de poche. Le taux et la décision vous appartiennent.'],
       ],
       note: 'Vous l’activez vous-même pour chaque enfant. Les enfants de 4 à 6 ans ne le voient jamais.',
@@ -177,7 +177,7 @@ export const TEXT = {
       chip: 'En projet',
       h: `Notre projet${NB}: 10${NB}% de chaque abonnement pour de bonnes causes`,
       lead: `Un dixième de ce que les familles paient pour Chill Move Family ira, à parts égales, à quatre causes. La première nous tient le plus à cœur${NB}: le sport pour les enfants qui n’y auraient pas accès autrement. Avant de commencer, nous nommerons ici nos partenaires, puis nous publierons combien a été envoyé et où.`,
-      causes: [[`Les enfants${NB}: le sport`, 'Entraînements, équipement et compétitions pour les enfants de familles nombreuses à revenus modestes et de foyers d’enfants.'], ['Les animaux', 'Refuges et zoos'], ['Les personnes âgées', 'Celles qui ont besoin d’aide'], ['Les arbres', 'Planter de nouveaux arbres']],
+      causes: [[`Les enfants${NB}: le sport`, 'Entraînements, équipement et compétitions pour les enfants de familles nombreuses à revenus modestes et de foyers d’enfants.'], ['Les animaux', 'Refuges et zoos'], ['Les personnes âgées', 'Celles qui ont besoin d’aide'], ['Les sakuras', `Nous avons choisi un seul arbre${NB}: le sakura, le cerisier du Japon. Cette part sert uniquement à en planter.`]],
     },
     pay: {
       chip: 'Ébauche',
@@ -213,7 +213,7 @@ export const TEXT = {
       points: [
         ['Зарплата, а не подарок', 'Чиликами за неделю ребёнок распоряжается сам. Никто не говорит, на что их тратить.'],
         ['Сначала комната', 'Небольшая символическая плата за свою комнату. Без долгов и наказаний: это тренировка, а не давление.'],
-        ['Десятая часть на добро', 'Кому помочь, ребёнок выбирает сам: животным, детям, пожилым людям или деревьям.'],
+        ['Десятая часть на добро', 'На что отдать, ребёнок выбирает сам: детский спорт, животные, пожилые люди или сакуры.'],
         ['Карманные деньги, если захотите', 'Чилики можно менять на карманные деньги. Курс и решение за вами.'],
       ],
       note: 'Режим вы включаете сами для каждого ребёнка. Дети 4–6 лет его не видят.',
@@ -222,7 +222,7 @@ export const TEXT = {
       chip: 'В планах',
       h: 'Наш план: 10% каждой подписки на добрые дела',
       lead: 'Десятая часть того, что семьи платят за Chill Move Family, пойдёт равными долями на четыре дела. Первое нам ближе всего: спорт для детей, которые иначе не смогли бы им заниматься. До старта мы назовём здесь партнёров и будем публиковать, сколько и куда отправлено.',
-      causes: [['Детям: спорт', 'Тренировки, инвентарь и соревнования для детей из малообеспеченных многодетных семей и детских домов.'], ['Животным', 'Приюты и зоопарки'], ['Пожилым людям', 'Тем, кому трудно одним'], ['На деревья', 'Посадить новые деревья']],
+      causes: [['Детям: спорт', 'Тренировки, инвентарь и соревнования для детей из малообеспеченных многодетных семей и детских домов.'], ['Животным', 'Приюты и зоопарки'], ['Пожилым людям', 'Тем, кому трудно одним'], ['На сакуры', 'Мы выбрали одно дерево: сакуру. Эта доля идёт только на посадку сакур.']],
     },
     pay: {
       chip: 'Набросок',
@@ -275,8 +275,9 @@ export const OWN_RU = {
 const VALUE_ICONS = ['🧭', '⏱️', '🧹', '💚'];
 // Owner 16.12.2026, late: the site leans on sport, so the children's cause is sport for children from
 // low-income large families and children's homes (training, equipment, competitions), and it comes first.
+// The trees are one tree, the sakura: the share goes only to planting them (owner, the same night).
 // The other signs are the app's own (app/lib/features/life/domain/life.dart).
-const CAUSE_ICONS = ['🤸', '🐶', '👵', '🌳'];
+const CAUSE_ICONS = ['🤸', '🐶', '👵', '🌸'];
 // The app's own defaults: the room is 10, the share is a tenth of the week's Chilliki.
 export const RENT = 10;
 export const shareOf = (allowance) => Math.round(allowance / 10);
