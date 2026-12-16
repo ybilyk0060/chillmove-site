@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chill Move: an end to the screen-time argument</title>
+<meta name="description" content="Chill Move is a family app for screen time: you set the limit and the app says “time’s up”. Your child has a weekly allowance of Chilliki and decides what to spend it on; moving tops it up.">
+<meta property="og:title" content="Chill Move: an end to the screen-time argument">
+<meta property="og:description" content="You set the limit, the app says “time’s up”. Your child has an allowance and decides what to spend it on.">
+<meta property="og:image" content="https://chill-move.com/test/img/store-en-01-limit.jpg">
+<meta name="theme-color" content="#111316">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://chill-move.com/mission.html">
+<link rel="icon" href="test/img/icon.png">
+<link rel="preload" href="test/fonts/FixelText-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="test/css/app.css">
+<style>
+/* The home page: a short landing. Dark, the app's own blue, the app's own hero (img/hero-*.webp are
+   frames drawn by the app's HeroPainter: app/tool/render_hero_web_test.dart). */
+body{background:#0B0D12;overflow-x:hidden}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform}
+.sky i:nth-child(1){width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;background:radial-gradient(circle,#3D5BD9 0,transparent 65%);animation:drift 22s ease-in-out infinite alternate}
+.sky i:nth-child(2){width:60vmax;height:60vmax;right:-28vmax;top:10vh;background:radial-gradient(circle,#7B4DFF 0,transparent 65%);opacity:.32;animation:drift 28s ease-in-out infinite alternate-reverse}
+.sky i:nth-child(3){width:50vmax;height:50vmax;left:10vw;bottom:-30vmax;background:radial-gradient(circle,#1FA35A 0,transparent 65%);opacity:.22;animation:drift 34s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(6vmax,4vmax,0) scale(1.15)}}
+.lp{max-width:1080px;margin:0 auto;padding:0 20px calc(110px + env(safe-area-inset-bottom))}
+.lp a.btn{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn svg{width:20px;height:20px;flex:none}.btn span,.alt span{display:flex}
+.top{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -20px;padding:calc(10px + env(safe-area-inset-top)) 20px 10px;background:rgba(11,13,18,.62);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
+.top .brand{font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.top nav{display:flex;align-items:center;gap:4px;white-space:nowrap;font-weight:600;font-size:13px}
+.top nav a:not(.btn){color:var(--cm-gray);min-width:32px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.top .btn{width:auto;min-height:38px;padding:10px 14px;font-size:14px;margin:0 0 0 6px;border-radius:999px}
+.btn{background:linear-gradient(135deg,#6C8BFF,#4A63F0 55%,#7B5BFF);box-shadow:0 10px 30px -8px rgba(90,122,247,.7),inset 0 1px 0 rgba(255,255,255,.25);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;border-radius:18px}
+.btn:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(90,122,247,.85),inset 0 1px 0 rgba(255,255,255,.25)}}
+.alt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:10px;border-radius:18px;font-weight:600;font-size:15px;color:var(--cm-text);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.alt svg{width:20px;height:20px;flex:none}
+.btn:active,.alt:active{transform:scale(.97);opacity:1}
+.faqs summary:active{background:rgba(255,255,255,.1)}
+a,summary,.spot{-webkit-tap-highlight-color:transparent}
+a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3px;border-radius:12px}
+#how{scroll-margin-top:80px}
+.spot.hop .mascot{animation-name:f20,hop;animation-duration:2.4s,.6s;animation-timing-function:steps(20),cubic-bezier(.3,1.6,.5,1);animation-iteration-count:infinite,1}
+@keyframes hop{0%{transform:none}35%{transform:translateY(-34px) scale(1.04,.97)}70%{transform:translateY(0) scale(.97,1.03)}100%{transform:none}}
+.under{font-size:13px;color:var(--cm-gray);text-align:center;margin-top:10px}
+.under a{color:var(--cm-text);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:8px 4px}
+
+.lp a.navcta{display:none}
+.hero2{display:grid;gap:8px;padding:16px 0 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#C9D3FF;background:rgba(90,122,247,.16);border:1px solid rgba(143,166,255,.28);padding:6px 12px;border-radius:999px}
+.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cm-green);box-shadow:0 0 0 4px rgba(66,205,117,.2)}
+.hero2 h1{font-size:clamp(32px,9vw,44px);line-height:1.04;letter-spacing:-.03em;font-weight:700;margin-top:10px;text-wrap:balance}
+.hero2 h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#8FA6FF,#B79BFF 55%,#5FD98B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;line-height:1.4;color:var(--cm-body);margin-top:10px;max-width:30em;text-wrap:pretty}
+.acts{margin-top:6px}
+/* the stage: what the child says, the calm answer, and the hero from the app */
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.stage .bubs{width:100%;min-height:84px;gap:6px;justify-content:flex-end;align-self:stretch;flex:none}
+.stage .bub{max-width:82%;font-size:14px;padding:8px 12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+.stage .bub.kid{background:#fff;color:#1A1B1C;border:0}
+.stage .bub.app{background:linear-gradient(135deg,#6C8BFF,#4A63F0)}
+.spot{position:relative;width:290px;max-width:100%;height:158px;margin-top:2px}
+.spot:before{content:"";position:absolute;left:50%;top:52%;width:230px;height:230px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(108,139,255,.55) 0,rgba(123,91,255,.18) 45%,transparent 70%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.8}}
+.mascot{position:absolute;left:50%;bottom:0;width:168px;height:168px;margin-left:-84px;background:0 0/auto 100% no-repeat}
+.mascot.idle{background-image:url(test/img/hero-idle-2.webp);animation:f20 2.4s steps(20) infinite}
+.mascot.run{background-image:url(test/img/hero-run-2.webp);animation:f12 .8s steps(12) infinite}
+.mascot.cheer{-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 71%);mask-image:radial-gradient(circle,#000 58%,transparent 71%);background-image:url(test/img/hero-cheer-2.webp);animation:f16 1.5s steps(16) infinite}
+@keyframes f20{to{background-position:calc(100% * 20 / 19) 0}}
+@keyframes f12{to{background-position:calc(100% * 12 / 11) 0}}
+@keyframes f16{to{background-position:calc(100% * 16 / 15) 0}}
+.coin{position:absolute;display:flex;align-items:center;gap:5px;height:32px;padding:0 11px 0 5px;border-radius:999px;font-weight:700;font-size:14px;color:#FFD65C;background:rgba(20,22,30,.78);border:1px solid rgba(255,214,92,.35);box-shadow:0 8px 20px -6px rgba(251,205,67,.55);opacity:0;animation:rise 3.6s ease-out infinite}
+.c{width:22px;height:22px;flex:none;display:block}
+.pick span{display:inline-flex;align-items:center;gap:6px}.pick .c{width:18px;height:18px}
+.num .c{width:30px;height:30px}
+
+.coin.p1{left:0;bottom:50%}.coin.p2{right:0;bottom:62%;animation-delay:1.2s}.coin.p3{right:2%;bottom:6%;animation-delay:2.4s}
+@keyframes rise{0%{opacity:0;transform:translateY(14px) scale(.8)}18%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}
+
+.sec{margin-top:72px}
+.sec>h2{font-size:clamp(26px,7.4vw,36px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0;text-wrap:balance}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.09);border-radius:24px}
+/* three steps, each with a moving picture */
+.steps3{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -20px 0;padding:0 20px 14px;scroll-padding:0 20px;scrollbar-width:none}
+.steps3::-webkit-scrollbar{display:none}
+.step{flex:none;width:84%;max-width:340px;scroll-snap-align:center;padding:0 0 20px;overflow:hidden}
+.step .pic{position:relative;height:132px;border-radius:23px 23px 0 0;background:radial-gradient(120% 100% at 50% 0,rgba(90,122,247,.28),transparent 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.step .no{display:inline-flex;margin:16px 20px 0;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--cm-blue-strong)}
+.step b{display:block;margin:6px 20px 0;font-size:21px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.step p{margin:8px 20px 0;color:var(--cm-body);font-size:15px;line-height:1.4}
+.ring{width:104px;height:104px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .bg{stroke:rgba(255,255,255,.1)}
+.ring .fg{stroke:url(#rg);stroke-dasharray:283;animation:drain 6s linear infinite}
+@keyframes drain{0%{stroke-dashoffset:0}85%,100%{stroke-dashoffset:283}}
+.pic .mid{position:absolute;display:flex;align-items:center;justify-content:center;width:52px;height:52px;color:#fff}
+.pic .mid svg{width:34px;height:34px}
+.track{position:absolute;left:0;right:0;bottom:22px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 10px,transparent 10px 20px)}
+.pic .mascot.run{width:112px;height:112px;margin:0;left:0;bottom:4px;animation:f12 .8s steps(12) infinite,dash 3.6s linear infinite}
+@keyframes dash{from{left:-120px}to{left:100%}}
+.pic .coin{right:10%;bottom:auto;top:52px;left:auto}
+.picks{display:flex;flex-direction:column;gap:8px;width:78%}
+.pick{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-radius:14px;font-weight:600;font-size:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);animation:pick 6s ease-in-out infinite}
+.pick:nth-child(2){animation-delay:2s}.pick:nth-child(3){animation-delay:4s}
+.pick span{color:#FFD65C;font-weight:700;white-space:nowrap}
+@keyframes pick{0%,28%{background:rgba(90,122,247,.38);border-color:rgba(143,166,255,.6);transform:scale(1.03)}36%,100%{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08);transform:none}}
+/* numbers */
+.nums{margin-top:14px;padding:4px 18px}
+.num{display:flex;align-items:center;gap:12px;padding:14px 0}
+.num+.num{border-top:1px solid rgba(255,255,255,.08)}
+.num b{flex:none;min-width:2.6em;font-size:30px;line-height:1;letter-spacing:-.03em;font-weight:700;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFE27A,#FBCD43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num span{font-size:15px;line-height:1.3;color:var(--cm-body)}
+/* screenshots: swipe on the phone */
+.lp .shots{gap:14px;margin:20px -20px 0;padding:6px 20px 18px;scroll-padding:0 20px}
+.lp .shots img{width:64%;max-width:270px;border-radius:26px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 6px rgba(255,255,255,.03)}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.2);transition:width .25s,background .25s}
+.dots i.on{width:18px;background:var(--cm-blue)}
+/* privacy */
+.nos{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.no1{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;font-weight:600;font-size:14px;background:rgba(66,205,117,.1);border:1px solid rgba(95,217,139,.25);color:#CFF5DD}
+.no1 svg{width:16px;height:16px;color:var(--cm-green)}
+/* price */
+.price{position:relative;padding:22px 20px;margin-top:20px;border-radius:26px;background:linear-gradient(180deg,rgba(90,122,247,.2),rgba(255,255,255,.03));border:1px solid rgba(143,166,255,.35);box-shadow:0 30px 80px -40px rgba(90,122,247,.9)}
+.price h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:16px;color:var(--cm-body);font-weight:600}
+.price .chip{font-size:12px;padding:4px 10px;border-radius:999px}
+.price .big{font-size:26px;font-weight:700;line-height:1.12;letter-spacing:-.02em;margin-top:12px;text-wrap:balance}
+.plans{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+.plan{padding:14px 14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.plan.main{background:rgba(90,122,247,.22);border-color:rgba(143,166,255,.65)}
+.plan span{display:block;font-size:13px;font-weight:600;color:var(--cm-body)}
+.plan b{display:block;margin-top:6px;font-size:24px;line-height:1.1;letter-spacing:-.02em;font-weight:700;font-variant-numeric:tabular-nums}
+.plan em{display:block;margin-top:4px;font-style:normal;font-size:13px;font-weight:600;color:var(--cm-green-text)}
+button.plan{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.codebox:empty{display:none}.codebox{margin-top:14px;padding:14px;border-radius:18px;background:rgba(95,217,139,.08);border:1px dashed rgba(95,217,139,.5)}
+.codebox .code{display:flex;align-items:center;gap:12px;margin:8px 0}.codebox .code b{font-size:26px;letter-spacing:.08em}.codebox .big{font-size:18px;line-height:1.3;margin:0}
+.codebox .copy{padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}.pick{margin:0 0 8px}
+.lead2{font-size:15.5px;line-height:1.4;color:var(--cm-body);margin-top:6px;max-width:32em;text-wrap:pretty}
+.price .small{text-align:left;font-size:12px;color:var(--cm-gray)}
+.price .acts{margin-top:16px}
+.freep{margin-top:12px;padding:18px 20px}
+.freep h3{font-size:16px;font-weight:600}
+.freep ul{list-style:none;padding:0;margin-top:6px}
+.freep li{display:flex;gap:10px;align-items:flex-start;margin-top:8px;color:var(--cm-body);font-size:15px;line-height:1.35}
+.freep li span{flex:none;width:18px;height:18px;color:var(--cm-green);margin-top:1px}.freep svg{width:18px;height:18px}
+.faqs .faq{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:0;margin-top:10px}
+.faqs summary{list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 18px;font-size:16px}
+.faqs summary::-webkit-details-marker{display:none}
+.faqs summary:after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--cm-gray);border-bottom:2px solid var(--cm-gray);transform:rotate(45deg);transition:transform .2s;margin-top:-4px}
+.faqs details[open] summary:after{transform:rotate(-135deg);margin-top:4px}
+.faqs .body{margin:0;padding:0 18px 16px}
+/* the end: the hero cheers */
+.end{position:relative;text-align:center;padding:8px 20px 26px;border-radius:28px;background:radial-gradient(120% 90% at 50% 0,rgba(123,91,255,.35),rgba(90,122,247,.12) 60%,rgba(255,255,255,.03));border:1px solid rgba(143,166,255,.3);overflow:hidden}
+.end .spot{margin:0 auto;width:230px;height:206px}.end .mascot{width:220px;height:220px;margin-left:-110px}
+.end h2{font-size:clamp(28px,8vw,40px);letter-spacing:-.03em;font-weight:700;margin-top:4px}
+.end .lead{margin:10px auto 0}
+.end .acts{max-width:380px;margin:14px auto 0}
+.lp footer.links{margin-top:32px;font-size:12px;line-height:2}
+/* the main button follows on the phone */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(11,13,18,.92) 38%);transform:translateY(110%);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s .35s}
+.dock.on{transform:none;opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.dock .btn{max-width:448px;margin:0 auto}
+/* things come in as you scroll */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+/* short phones (Android with the browser bars: ~620px tall): the first button must stay on the first screen */
+@media (max-width:759px) and (max-height:700px){
+  .hero2{padding-top:10px;gap:6px}
+  .hero2 h1{font-size:clamp(29px,8vw,34px);margin-top:6px}
+  .lead{font-size:16px;margin-top:4px}
+  .stage .bubs{min-height:72px;gap:5px}
+  .stage .bub{font-size:13px;padding:7px 11px}
+  .spot{height:118px}.spot:before{width:180px;height:180px}
+  .hero2 .mascot{width:128px;height:128px;margin-left:-64px}
+  .coin{height:28px;font-size:13px}.coin .c{width:18px;height:18px}
+  .coin.p1{bottom:38%}.coin.p2{bottom:46%}.coin.p3{display:none}
+}
+@media (min-width:760px){
+  .lp{padding-bottom:60px}
+  .lp a.navcta{display:flex}
+  .hero2{grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 20px}
+  .hero2 h1{font-size:64px}
+  .lead{font-size:20px}
+  .acts{display:flex;gap:12px;max-width:520px;margin-top:22px}
+  .acts .btn,.acts .alt{margin-top:0;white-space:nowrap}
+  .under{text-align:left}
+  .stage{grid-column:2;grid-row:1 / span 6;margin:0}
+  .stage .bub{font-size:17px;padding:12px 16px}
+  .spot{width:440px;height:330px;margin-top:-10px}.spot:before{width:440px;height:440px}
+  .hero2 .mascot{width:330px;height:330px;margin-left:-165px}
+  .sec{margin-top:120px}
+  .sec>h2{font-size:46px}
+  .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;overflow:visible;margin:28px 0 0;padding:0}.step{width:auto;max-width:none}
+  .step .pic{height:180px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 0;margin-top:18px}.num{flex-direction:column;text-align:center;padding:22px 16px;gap:10px}.num+.num{border-top:0;border-left:1px solid rgba(255,255,255,.08)}.num b{font-size:52px;min-width:0}
+  .lp .shots{justify-content:center;overflow:visible;margin:28px 0 0;padding:0;gap:26px}
+  .lp .shots img{width:28%}
+  .lp .shots img:nth-child(1){transform:rotate(-4deg) translateY(14px)}
+  .lp .shots img:nth-child(3){transform:rotate(4deg) translateY(14px)}
+  .dots,.dock{display:none}
+  .pay{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}.pay>h2{grid-column:1 / -1}.pay .freep{margin-top:20px;padding:28px}.price{padding:32px}.price .acts{max-width:none}.price .acts>*{flex:1}
+  .plans{grid-template-columns:1fr 1fr 1fr}.plan{padding:18px}.plan b{font-size:26px}
+  .lead2{font-size:17px}
+  .faqs{max-width:720px}
+  .end{padding:20px 20px 44px}
+  .end .acts{max-width:560px;justify-content:center}.end .acts>*{flex:1;white-space:nowrap}.end .under{text-align:center}
+  .end .spot{width:300px;height:280px}.end .mascot{width:280px;height:280px;margin-left:-140px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sky i,.btn:after,.spot:before,.coin,.pick,.ring .fg,.mascot,.pic .mascot.run,.spot.hop .mascot{animation:none!important}
+  .coin{display:none}.pic .mascot.run{left:calc(50% - 60px)}
+  .rv{opacity:1;transform:none;transition:none}
+  .dock{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="app"><noscript><p style="padding:16px">Chill Move. This page needs JavaScript.</p></noscript></div>
+<script type="module">
+// The home page reuses the texts and numbers of the test, so the two never drift apart.
+import en from './test/js/i18n/en.js';
+import de from './test/js/i18n/de.js';
+import uk from './test/js/i18n/uk.js';
+import fr from './test/js/i18n/fr.js';
+import { CONFIG } from './test/js/config.js';
+import { pickLang } from './test/js/lang.js';
+// Not imported: a browser may still hold an older lang.js for a few minutes.
+const SAVED_KEY = 'cm_lang2';
+import { CHILLIKI } from './test/js/quiz.js';
+import { initAnalytics, track, needsConsent } from './test/js/analytics.js';
+// New files (10.12.2026): the offer (prices, trial days), switches of pages, the store link with campaign marks.
+import { PAGES, offerVars } from './test/js/offer.js';
+import { storeLink, readMarks, passOn, consentGiven } from './test/js/storelink.js';
+// The mission page: home/mission.build.mjs put these lines in.
+import ru from './test/js/i18n/ru.js';
+import { OWN_RU, blocks as missionBlocks } from './test/js/mission.js';
+
+// The home page says little: a line per block. The longer wording lives in the test and in the FAQ.
+const OWN = {
+  en: {
+    navCta: 'Take the quiz', tag: 'Family screen-time app',
+    sub: 'You set the limit. The app says “time’s up”, not you.',
+    sub2: 'Your child has a weekly allowance of Chilliki and decides what to spend it on. Moving is the honest way to top it up.',
+    cta: 'Take the quiz', time: '2 min',
+    soon: 'Coming soon to the App Store and Google Play',
+    play: 'Get it on Google Play', soonIos: 'App Store coming soon', pricing: 'Pricing', refund: 'Refunds',
+    howH: 'Three steps instead of arguing', install: 'Install free', lang: 'EN',
+    freeH: 'Free, with no end date', freeList: ['Blocking the apps you choose and main time for each day of the week', 'One child, the weekly allowance and 1 real reward', 'First week: everything. After it moving is still not limited, and {perDayFree} mission a day earns Chilliki'],
+    devQ: 'Which phones does it work on?', devA: 'Android: on Google Play now. iPhone: coming soon to the App Store, iOS {v} or later.',
+    steps: [
+      ['You set the limit', 'When time is up, the app says so. Not you.'],
+      ['Your child has an allowance', '{allowance} Chilliki a week, no conditions. What for is your child’s choice: a reward from your list, a family goal or extra time.'],
+      ['Moving tops it up', 'A mission with the camera or a task from you: +{perAction}. Main time does not depend on it.'],
+    ],
+    goal: 'Family goal',
+    nums: ['Chilliki a week, no conditions', 'for a mission or a task', 'ways to spend: a reward, a family goal, extra time'],
+    priceH: 'Start free', perYear: 'Yearly', perMonth: 'Monthly', perCommit: '12 months, paid monthly (iPhone)',
+    aYear: '{year} a year', aMonth: '{month} a month', trial: '{d} days free',
+    withCode: (d) => `${d} days free after the quiz`, pick: 'Tap a plan to see how to get more free days', codeH: 'Take the quiz and get a code for {d} free days', copy: 'Copy', copied: 'Copied', redeemIos: 'Redeem in the App Store', redeemPlay: 'Redeem in Google Play', codeNote: 'Redeem the code before you subscribe. Without a code: {t}.', noCode: 'This plan has no code: {t}.',
+    sees: 'What Chill Move sees',
+    seesText: 'Only which apps are open and for how long.',
+    nos: ['No location', 'No messages', 'No browser history', 'Camera video is not saved'],
+    principles: 'Our principles and your family’s privacy',
+    endH: 'Start with 11 questions', endH2: 'Ready to try?', endSub2: 'Install the app, or answer 11 questions first and get a start plan for the first week.',
+    endSub: '11 questions. You get a start plan for the first week.',
+    longQuiz: 'The longer quiz (11 questions)',
+    contact: 'Questions',
+  },
+  de: {
+    navCta: 'Quiz machen', tag: 'Familien-App für die Bildschirmzeit',
+    sub: 'Das Limit legen Sie fest. „Die Zeit ist um“ sagt die App, nicht Sie.',
+    sub2: 'Ihr Kind hat einen eigenen Wochenvorrat an Chilliki und entscheidet selbst, wofür. Bewegung ist der ehrliche Weg, ihn aufzufüllen.',
+    cta: 'Quiz machen', time: '2 Min.',
+    soon: 'Bald im App Store und bei Google Play',
+    play: 'Jetzt bei Google Play', soonIos: 'App Store folgt bald', pricing: 'Preise', refund: 'Rückerstattung',
+    howH: 'Drei Schritte statt Streit', install: 'Kostenlos installieren', lang: 'DE',
+    freeH: 'Kostenlos, ohne Ablaufdatum', freeList: ['Sperre der gewählten Apps und Grundzeit für jeden Wochentag', 'Ein Kind, der Wochenvorrat und 1 echter Wunsch', 'Erste Woche: alles. Danach bleibt Bewegung unbegrenzt, und {perDayFree} Mission am Tag bringt Chilliki'],
+    devQ: 'Auf welchen Handys läuft die App?', devA: 'Android: jetzt bei Google Play. iPhone: bald im App Store, ab iOS {v}.',
+    steps: [
+      ['Sie legen das Limit fest', 'Ist die Zeit um, sagt das die App. Nicht Sie.'],
+      ['Ihr Kind hat einen eigenen Vorrat', '{allowance} Chilliki pro Woche, ohne Bedingungen. Wofür, entscheidet Ihr Kind selbst: ein Wunsch von Ihrer Liste, ein Familienziel oder Extrazeit.'],
+      ['Bewegung füllt den Vorrat auf', 'Eine Mission mit der Kamera oder eine Aufgabe von Ihnen: +{perAction}. Die Grundzeit hängt davon nicht ab.'],
+    ],
+    goal: 'Familienziel',
+    nums: ['Chilliki pro Woche, ohne Bedingungen', 'für eine Mission oder Aufgabe', 'Wege, sie auszugeben: Wunsch, Familienziel, Extrazeit'],
+    priceH: 'Kostenlos starten', perYear: 'Jährlich', perMonth: 'Monatlich', perCommit: '12 Monate, monatlich bezahlt (iPhone)',
+    aYear: '{year} pro Jahr', aMonth: '{month} pro Monat', trial: '{d} Tage kostenlos',
+    withCode: (d) => `${d} Tage kostenlos nach dem Quiz`, pick: 'Tippe auf einen Tarif, um mehr kostenlose Tage zu bekommen', codeH: 'Mach das Quiz und erhalte einen Code für {d} kostenlose Tage', copy: 'Kopieren', copied: 'Kopiert', redeemIos: 'Im App Store einlösen', redeemPlay: 'Bei Google Play einlösen', codeNote: 'Löse den Code vor dem Abo ein. Ohne Code: {t}.', noCode: 'Für diesen Tarif gibt es keinen Code: {t}.',
+    sees: 'Was Chill Move sieht',
+    seesText: 'Nur, welche Apps geöffnet sind und wie lange.',
+    nos: ['Kein Standort', 'Keine Nachrichten', 'Kein Browserverlauf', 'Kamera-Videos werden nicht gespeichert'],
+    principles: 'Unsere Prinzipien und der Datenschutz der Familie',
+    endH: 'Beginnen Sie mit 11 Fragen', endH2: 'Bereit zum Ausprobieren?', endSub2: 'Installieren Sie die App oder beantworten Sie zuerst 11 Fragen: Sie bekommen einen Start-Plan für die erste Woche.',
+    endSub: '11 Fragen. Sie bekommen einen Start-Plan für die erste Woche.',
+    longQuiz: 'Ausführlicher Test (11 Fragen)',
+    contact: 'Fragen',
+  },
+  uk: {
+    navCta: 'Пройти квіз', tag: 'Сімейний застосунок для екранного часу',
+    sub: 'Ліміт задаєте ви. «Час вийшов» каже застосунок, а не ви.',
+    sub2: 'У дитини є власний тижневий запас чіліків, і вона сама вирішує, на що його витратити. Рух — чесний спосіб цей запас поповнити.',
+    cta: 'Пройти квіз', time: '2 хв',
+    soon: 'Скоро в App Store і Google Play',
+    play: 'Завантажити в Google Play', soonIos: 'App Store — скоро', pricing: 'Ціни', refund: 'Повернення коштів',
+    howH: 'Три кроки замість суперечок', install: 'Встановити безкоштовно', lang: 'UA',
+    freeH: 'Безкоштовно, без кінцевої дати', freeList: ['Блокування вибраних застосунків і основний час на кожен день тижня', 'Одна дитина, тижневий запас і 1 справжня нагорода', 'Перший тиждень — усе. Далі рух так само не обмежений, а чіліки приносить {perDayFree} місія на день'],
+    devQ: 'На яких телефонах працює?', devA: 'Android: уже в Google Play. iPhone: скоро в App Store, потрібна iOS {v} або новіша.',
+    steps: [
+      ['Ви задаєте ліміт', 'Коли час вийшов, про це каже застосунок. Не ви.'],
+      ['У дитини є власний запас', '{allowance} чіліків на тиждень, без умов. На що їх витратити, дитина вирішує сама: нагорода з вашого списку, ціль родини або додатковий час.'],
+      ['Рух поповнює запас', 'Місія з камерою або завдання від вас: +{perAction}. Основний час від цього не залежить.'],
+    ],
+    goal: 'Ціль родини',
+    nums: ['чіліків на тиждень без умов', 'за місію або завдання', 'способи витратити: нагорода, ціль родини, додатковий час'],
+    priceH: 'Почніть безкоштовно', perYear: 'На рік', perMonth: 'На місяць', perCommit: '12 місяців з оплатою щомісяця (iPhone)',
+    aYear: '{year} на рік', aMonth: '{month} на місяць', trial: (d) => `${d} ${d % 10 === 1 && d % 100 !== 11 ? 'день' : [2, 3, 4].includes(d % 10) && ![12, 13, 14].includes(d % 100) ? 'дні' : 'днів'} безкоштовно`,
+    withCode: (d) => `${d} ${d % 10 === 1 && d % 100 !== 11 ? 'день' : [2, 3, 4].includes(d % 10) && ![12, 13, 14].includes(d % 100) ? 'дні' : 'днів'} безкоштовно після квізу`, pick: 'Натисніть на тариф, щоб дізнатися, як отримати більше безкоштовних днів', codeH: 'Пройдіть квіз і отримайте код на {d} безкоштовних днів', copy: 'Скопіювати', copied: 'Скопійовано', redeemIos: 'Активувати в App Store', redeemPlay: 'Активувати в Google Play', codeNote: 'Активуйте код до оформлення підписки. Без коду: {t}.', noCode: 'Для цього тарифу коду немає: {t}.',
+    sees: 'Що бачить Chill Move',
+    seesText: 'Лише які застосунки відкриті й скільки часу.',
+    nos: ['Без геолокації', 'Без листування', 'Без історії браузера', 'Відео з камери не зберігається'],
+    principles: 'Наші принципи і приватність родини',
+    endH: 'Почніть із 11 запитань', endH2: 'Готові спробувати?', endSub2: 'Встановіть застосунок або спершу дайте відповідь на 11 запитань й отримайте план на перший тиждень.',
+    endSub: '11 запитань. Ви отримаєте план на перший тиждень.',
+    longQuiz: 'Докладний тест (11 запитань)',
+    contact: 'Запитання',
+  },
+  fr: {
+    navCta: 'Faire le quiz', tag: 'Appli familiale pour le temps d’écran',
+    sub: 'Vous fixez la limite. C’est l’appli qui dit « temps écoulé », pas vous.',
+    sub2: 'Votre enfant a une réserve de Chilliki chaque semaine et décide à quoi la dépenser. Bouger est la façon honnête de la remplir.',
+    cta: 'Faire le quiz', time: '2 min',
+    soon: 'Bientôt dans l’App Store et sur Google Play',
+    play: 'Disponible sur Google Play', soonIos: 'App Store : bientôt', pricing: 'Tarifs', refund: 'Remboursements',
+    howH: 'Trois étapes au lieu de disputes', install: 'Installer gratuitement', lang: 'FR',
+    freeH: 'Gratuit, sans date de fin', freeList: ['Blocage des applis que vous choisissez et temps de base pour chaque jour de la semaine', 'Un enfant, la réserve de la semaine et 1 vraie récompense', 'Première semaine : tout. Ensuite, bouger reste sans limite, et {perDayFree} mission par jour rapporte des Chilliki'],
+    devQ: 'Sur quels téléphones ça marche ?', devA: 'Android : déjà sur Google Play. iPhone : bientôt dans l’App Store, iOS {v} ou plus récent.',
+    steps: [
+      ['Vous fixez la limite', 'Quand le temps est écoulé, c’est l’appli qui le dit. Pas vous.'],
+      ['Votre enfant a sa réserve', '{allowance} Chilliki par semaine, sans condition. À quoi les dépenser, c’est votre enfant qui choisit : une récompense de votre liste, un objectif familial ou du temps en plus.'],
+      ['Bouger la remplit', 'Une mission avec la caméra ou une tâche de votre part : +{perAction}. Le temps de base n’en dépend pas.'],
+    ],
+    goal: 'Objectif familial',
+    nums: ['Chilliki par semaine, sans condition', 'pour une mission ou une tâche', 'façons de les dépenser : une récompense, un objectif familial, du temps en plus'],
+    priceH: 'Commencer gratuitement', perYear: 'Annuel', perMonth: 'Mensuel', perCommit: '12 mois, payés mensuellement (iPhone)',
+    aYear: '{year} par an', aMonth: '{month} par mois', trial: '{d} jours gratuits',
+    withCode: (d) => `${d} jours gratuits après le quiz`, pick: 'Touchez une formule pour savoir comment obtenir plus de jours gratuits', codeH: 'Faites le quiz et recevez un code pour {d} jours gratuits', copy: 'Copier', copied: 'Copié', redeemIos: 'Utiliser dans l’App Store', redeemPlay: 'Utiliser dans Google Play', codeNote: 'Utilisez le code avant de vous abonner. Sans code\u202f: {t}.', noCode: 'Cette formule n’a pas de code\u202f: {t}.',
+    sees: 'Ce que voit Chill Move',
+    seesText: 'Seulement quelles applis sont ouvertes et pendant combien de temps.',
+    nos: ['Pas de localisation', 'Pas de messages', 'Pas d’historique de navigation', 'La vidéo de la caméra n’est pas enregistrée'],
+    principles: 'Nos principes et la confidentialité de votre famille',
+    endH: 'Commencez par 11 questions', endH2: 'Envie d’essayer ?', endSub2: 'Installez l’appli, ou répondez d’abord à 11 questions et recevez un plan de départ pour la première semaine.',
+    endSub: '11 questions. Vous recevez un plan de départ pour la première semaine.',
+    longQuiz: 'Le quiz complet (11 questions)',
+    contact: 'Questions',
+  },
+};
+
+const params = new URLSearchParams(location.search);
+let savedLang = null; try { savedLang = localStorage.getItem(SAVED_KEY); } catch { /* private mode */ }
+OWN.ru = OWN_RU;
+const picked = params.get('lang') === 'ru' ? { lang: 'ru', save: false } : pickLang(CONFIG.langs, params, savedLang);
+if (picked.save) try { localStorage.setItem(SAVED_KEY, picked.lang); } catch { /* private mode */ }
+const lang = picked.lang;
+const T = { en, de, uk, fr, ru }[lang], O = OWN[lang];
+document.documentElement.lang = lang;
+document.title = T.title;
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'cls') n.className = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k) n.append(k);
+  return n;
+}
+const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+const trialText = (d) => (typeof O.trial === 'function' ? O.trial(d) : fmt(O.trial, { d }));
+
+// Prices and trial days: test/js/offer.js (owner 10.12.2026).
+const vars = {
+  allowance: CHILLIKI.allowance, perAction: CHILLIKI.perAction, perDay: CHILLIKI.perDay, block: CHILLIKI.block,
+  ...offerVars(lang), v: CONFIG.minIos, webYear: CONFIG.webPay.year, webDays: CONFIG.webPay.trialDays ?? '',
+};
+
+// The campaign tags of the ad travel on to the short quiz (11 questions; the long one stays at /test/)
+// and to the store links. The ad network's click identifier goes into the store link only after consent.
+const marks = readMarks(params);
+const test = 'quiz.html?' + passOn(marks, { lang });
+const longTest = 'test/?' + passOn(marks, { lang });
+const storeHref = (s) => storeLink(s, CONFIG, { ...marks, page: 'home', consent: consentGiven(needsConsent, lang) });
+const play = storeHref('android');
+const appStore = storeHref('ios');
+const ICON = {
+  apple: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.6v16.8c0 .8.9 1.3 1.6.9l13.6-8.4c.6-.4.6-1.4 0-1.8L6.6 2.7C5.9 2.3 5 2.8 5 3.6z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  coin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.3a3.6 3.6 0 1 0 0 5.4"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7H8.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zm0 0h3.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>',
+  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',
+  ring: '<svg class="ring" viewBox="0 0 104 104"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA6FF"/><stop offset="1" stop-color="#5FD98B"/></linearGradient></defs><circle class="bg" cx="52" cy="52" r="45"/><circle class="fg" cx="52" cy="52" r="45"/></svg>',
+};
+const svg = (name, tag = 'i', cls = '') => { const n = el(tag, { cls, 'aria-hidden': 'true' }); n.innerHTML = ICON[name]; return n; };
+const coin = () => el('img', { cls: 'c', src: 'test/img/coin-2.webp', alt: '', width: 64, height: 64 });
+const rv = (node, d = 0) => { node.classList.add('rv'); if (d) node.style.setProperty('--d', d + 's'); return node; };
+
+const cta = (via, cls = 'btn') => el('a', { cls, href: test, onclick: () => track('home_cta_click', { via }) }, O.cta + ' · ' + O.time);
+// Under the main button: the store of this phone (App Store on an iPhone, Google Play elsewhere).
+const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const mine = iphone ? (appStore && 'ios') : (play && 'android');
+const canInstall = !!mine;
+const store = (via, cls, label) => el('a', { cls, href: mine === 'ios' ? appStore : play, rel: 'noopener', onclick: (e) => { e.currentTarget.href = storeHref(mine); track('store_click', { store: mine, via: 'home_' + via }); } }, svg(mine === 'ios' ? 'apple' : 'play', 'span'), label || (mine === 'ios' ? T.fin.ios : O.play));
+// The other store as a small link (a computer, or a parent with the other kind of phone).
+const other = iphone ? play : appStore;
+const under = () => other
+  ? el('p', { cls: 'under' }, el('a', { href: other, rel: 'noopener', onclick: (e) => { e.currentTarget.href = storeHref(iphone ? 'android' : 'ios'); track('store_click', { store: iphone ? 'android' : 'ios', via: 'home_under' }); } }, iphone ? O.play : T.fin.ios))
+  : el('p', { cls: 'under' }, canInstall ? O.soonIos : O.soon);
+const acts = (via) => [
+  el('div', { cls: 'acts' }, cta(via), canInstall && store(via, 'alt')),
+  under(),
+];
+// Where the price is: installing first, the test second.
+const buy = (via) => canInstall
+  ? [el('div', { cls: 'acts' }, store(via, 'btn', O.install), cta(via, 'alt')), under()]
+  : acts(via);
+
+// Plans with codes (owner 13.12.2026): a tap on a plan shows its code for this phone's store.
+const codeFor = (plan) => {
+  const c = CONFIG.planCodes?.[plan];
+  if (!c) return null;
+  const st = (iphone ? ['ios'] : ['android', 'ios']).filter((x) => c[x]);
+  return st.length ? { ...c, stores: st } : null;
+};
+function plansBox() {
+  const list = [['year', O.perYear, fmt(O.aYear, vars), vars.days], ['commit', O.perCommit, fmt(O.aMonth, vars), vars.commitDays],
+    ['month', O.perMonth, fmt(O.aMonth, vars), vars.monthDays]];
+  const box = el('div', { cls: 'codebox' });
+  const cards = list.map(([plan, name, price, days], i) => {
+    const c = codeFor(plan);
+    const card = el('button', { cls: 'plan' + (i === 0 ? ' main' : ''), type: 'button', 'aria-pressed': 'false',
+      onclick: () => { cards.forEach((x) => { x.classList.remove('main'); x.setAttribute('aria-pressed', 'false'); }); card.classList.add('main'); card.setAttribute('aria-pressed', 'true'); show(plan); } },
+      el('span', {}, name), el('b', {}, price), el('em', {}, c ? O.withCode(c.days) : trialText(days)));
+    return card;
+  });
+  function show(plan, quiet) {
+    box.replaceChildren();
+    const c = codeFor(plan);
+    if (!quiet) track('plan_pick', { via: plan });
+    if (!c) { box.append(el('p', { cls: 'small' }, fmt(O.noCode, { t: trialText(vars.monthDays) }))); return; }
+    // Owner 13.12.2026: the code itself is given only after the quiz; the quiz reads the plan.
+    box.append(el('p', { cls: 'big' }, fmt(O.codeH, { d: c.days })),
+      el('div', { cls: 'acts' }, el('a', { cls: 'btn', href: 'quiz.html?' + passOn(marks, { lang, plan }), onclick: () => track('home_cta_click', { via: 'plan_' + plan }) }, O.cta + ' · ' + O.time)),
+      el('p', { cls: 'small' }, fmt(O.codeNote, { t: trialText(vars.days) })));
+  }
+  cards[0].setAttribute('aria-pressed', 'true');
+  show('year', true);
+  return [el('p', { cls: 'small pick' }, O.pick), el('div', { cls: 'plans' }, cards), box];
+}
+
+// What the child says and the calm answer, above the hero from the app.
+function stage() {
+  const kid = el('p', { cls: 'bub kid' }), app = el('p', { cls: 'bub app' });
+  const box = el('div', { cls: 'bubs' }, kid, app);
+  let i = 0;
+  const put = () => {
+    const x = T.land.says[i++ % T.land.says.length];
+    kid.textContent = x.kid; app.textContent = x.app;
+    box.classList.remove('go'); void box.offsetWidth; box.classList.add('go');
+  };
+  put();
+  if (!still) setInterval(put, 3800);
+  // A tap on the hero: it hops and the next line comes.
+  const hop = (e) => { const sp = e.currentTarget; sp.classList.remove('hop'); void sp.offsetWidth; sp.classList.add('hop'); put(); track('home_hero_tap', {}, { once: true }); };
+  return el('div', { cls: 'stage', 'aria-hidden': 'true' }, box,
+    el('div', { cls: 'spot', onclick: hop },
+      el('div', { cls: 'mascot idle' }),
+      ['p1', 'p2', 'p3'].map((c) => el('span', { cls: 'coin ' + c }, coin(), '+' + CHILLIKI.perAction))));
+}
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const [h1a, ...h1b] = T.land.h.split('. ');
+// Step pictures in the order of the promise: the limit, the child's own choice (a reward and the family
+// goal first, extra time last), moving that tops the allowance up.
+const pics = [
+  () => [svg('ring', 'span'), svg('clock', 'span', 'mid')],
+  () => el('div', { cls: 'picks' },
+    el('div', { cls: 'pick' }, T.res.rewards.ice, el('span', {}, String(CHILLIKI.rewards.ice), coin())),
+    el('div', { cls: 'pick' }, O.goal, el('span', {}, '★')),
+    el('div', { cls: 'pick' }, '+' + fmt(T.res.min, { m: CHILLIKI.block }), el('span', {}, String(CHILLIKI.block), coin()))),
+  () => [el('span', { cls: 'track' }), el('div', { cls: 'mascot run' }), el('span', { cls: 'coin' }, coin(), '+' + CHILLIKI.perAction)],
+];
+// "Pricing" and "Refunds" are the pages of the website purchase (Paddle): shown only while it is on.
+const legal = [
+  el('a', { href: CONFIG.legal.privacy }, T.foot.privacy), ' · ', el('a', { href: CONFIG.legal.terms }, T.foot.terms),
+  ...(CONFIG.legal.impressum ? [' · ', el('a', { href: CONFIG.legal.impressum }, T.foot.impressum)] : []),
+  ...(CONFIG.webPay.live ? [' · ', el('a', { href: CONFIG.legal.pricing }, O.pricing), ' · ', el('a', { href: CONFIG.legal.refund }, O.refund)] : []),
+  ...(PAGES.principles?.live ? [' · ', el('a', { href: PAGES.principles.url + '?lang=' + lang }, O.principles)] : []),
+  ' · ', el('a', { href: longTest }, O.longQuiz),
+];
+const shots = el('div', { cls: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `test/img/store-${(CONFIG.shotLangs || ['en', 'de', 'uk']).includes(lang) ? lang : 'en'}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 })));
+const dots = el('div', { cls: 'dots', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => el('i', i ? {} : { cls: 'on' })));
+const dock = el('div', { cls: 'dock' }, canInstall ? store('dock', 'btn', O.install) : cta('dock'));
+const steps = el('div', { cls: 'steps3' }, O.steps.map(([t, d], i) => el('div', { cls: 'step glass' },
+  el('div', { cls: 'pic', 'aria-hidden': 'true' }, pics[i]()),
+  el('span', { cls: 'no' }, '0' + (i + 1)),
+  el('b', {}, t),
+  el('p', {}, fmt(d, vars)))));
+const stepDots = el('div', { cls: 'dots', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => el('i', i ? {} : { cls: 'on' })));
+const heroActs = buy('hero');
+const end = el('section', { cls: 'sec end' },
+  el('div', { cls: 'spot', 'aria-hidden': 'true' }, el('div', { cls: 'mascot', id: 'cheer' })),
+  el('h2', {}, canInstall ? O.endH2 : O.endH),
+  el('p', { cls: 'lead' }, fmt(canInstall ? O.endSub2 : O.endSub, vars)),
+  buy('end'));
+
+const MS = missionBlocks({ el, rv, coin, svg, vars, lang });
+
+document.getElementById('app').replaceChildren(
+  el('div', { cls: 'sky', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')),
+  el('main', { cls: 'lp' },
+  el('header', { cls: 'top' },
+    el('div', { cls: 'brand' }, el('img', { src: 'test/img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name),
+    el('nav', {},
+      CONFIG.langs.filter((x) => x !== lang).map((x) => el('a', { href: '?lang=' + x + '&pick=1', lang: x }, OWN[x].lang)),
+      el('a', { cls: 'btn navcta', href: test, onclick: () => track('home_cta_click', { via: 'top' }) }, O.navCta))),
+
+  el('section', { cls: 'hero2' },
+    el('div', {}, el('span', { cls: 'eyebrow' }, O.tag)),
+    el('h1', {}, h1b.length ? [h1a + '. ', el('em', {}, h1b.join('. '))] : T.land.h),
+    el('p', { cls: 'lead' }, O.sub),
+    el('p', { cls: 'lead2' }, O.sub2),
+    stage(),
+    heroActs),
+
+  MS.mission,
+
+  el('section', { cls: 'sec' },
+    rv(el('h2', {}, T.res.insideH)),
+    rv(shots), dots),
+
+  el('section', { cls: 'sec', id: 'how' },
+    rv(el('h2', {}, O.howH)),
+    rv(steps), stepDots,
+    rv(el('div', { cls: 'nums glass' },
+      [[CHILLIKI.allowance, ''], [CHILLIKI.perAction, '+'], [3, '']].map(([n, pre, post = ''], i) =>
+        el('div', { cls: 'num' }, coin(), el('b', { 'data-n': n, 'data-pre': pre, 'data-post': post }, pre + n + post), el('span', {}, O.nums[i])))))),
+
+  MS.life,
+
+  MS.give,
+
+  MS.pay,
+
+  el('section', { cls: 'sec' },
+    rv(el('h2', {}, O.sees)),
+    rv(el('p', { cls: 'lead' }, O.seesText)),
+    rv(el('div', { cls: 'nos' }, O.nos.map((t) => el('span', { cls: 'no1' }, svg('check', 'span'), t)))),
+    PAGES.principles?.live && rv(el('p', { cls: 'under', style: 'text-align:left' }, el('a', { href: PAGES.principles.url + '?lang=' + lang }, O.principles)))),
+
+  el('section', { cls: 'sec pay' },
+    rv(el('h2', {}, O.priceH)),
+    rv(el('div', { cls: 'price' },
+      el('h3', {}, T.fin.family, el('span', { cls: 'chip' }, fmt(T.fin.chip, vars))),
+      plansBox(),
+      CONFIG.webPay.live && el('div', { cls: 'web' },
+        el('p', { cls: 'big' }, fmt(T.fin.web.title, vars)),
+        el('a', { cls: 'btn', href: CONFIG.webPay.url, rel: 'noopener', onclick: () => track('web_pay_click', { via: 'home' }) }, T.fin.web.cta),
+        el('p', { cls: 'small' }, fmt(T.fin.web.note, vars))),
+      buy('price'),
+      el('p', { cls: 'small' }, fmt(T.fin.small, vars)))),
+    rv(el('div', { cls: 'freep glass' },
+      el('h3', {}, O.freeH),
+      el('ul', {}, O.freeList.map((t) => el('li', {}, svg('check', 'span'), fmt(t, vars))))))),
+
+  el('section', { cls: 'sec faqs' },
+    rv(el('h2', {}, T.fin.faqH)),
+    [...T.fin.faq, ...MS.faq, ...(CONFIG.stores.ios.live ? [] : [{ q: O.devQ, a: O.devA }])].map((f) => rv(el('details', { cls: 'faq' }, el('summary', {}, f.q), el('p', { cls: 'body' }, fmt(f.a, vars)))))),
+
+  rv(end),
+
+  el('footer', { cls: 'links' },
+    legal, ' · ', el('a', { href: 'mailto:' + CONFIG.supportEmail }, O.contact + ': ' + CONFIG.supportEmail)),
+  ),
+  dock,
+);
+
+// Motion: blocks come in on scroll, numbers count up, the hero at the end starts cheering when seen.
+const countUp = (b) => {
+  const n = +b.dataset.n, t0 = performance.now();
+  if (still || n < 2) return;
+  const tick = (t) => {
+    const k = Math.min(1, (t - t0) / 900), v = Math.round(n * (1 - Math.pow(1 - k, 3)));
+    b.textContent = b.dataset.pre + v + b.dataset.post;
+    if (k < 1 && t - t0 < 1250) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  setTimeout(() => { b.textContent = b.dataset.pre + n + b.dataset.post; }, 1300);
+};
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-n]').forEach(countUp);
+    if (e.target === end) document.getElementById('cheer').classList.add('cheer');
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach((n) => io.observe(n));
+  // The main button follows on the phone once the first one is out of sight, and steps aside at the end.
+  const seen = new Set();
+  const dk = new IntersectionObserver((es) => {
+    es.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    dock.classList.toggle('on', seen.size === 0 && scrollY > 200);
+  });
+  dk.observe(heroActs[0]); dk.observe(end); dk.observe(document.querySelector('.price .acts'));
+} else {
+  document.querySelectorAll('.rv').forEach((n) => n.classList.add('in'));
+  document.getElementById('cheer').classList.add('cheer');
+}
+const follow = (row, dots) => row.addEventListener('scroll', () => {
+  const kids = [...row.children], mid = row.scrollLeft + row.clientWidth / 2;
+  const at = kids.reduce((b, k, i) => Math.abs(k.offsetLeft + k.offsetWidth / 2 - mid) < Math.abs(kids[b].offsetLeft + kids[b].offsetWidth / 2 - mid) ? i : b, 0);
+  [...dots.children].forEach((d, i) => d.classList.toggle('on', i === at));
+}, { passive: true });
+follow(shots, dots); follow(steps, stepDots);
+
+function askConsent(done) {
+  const bar = el('div', { cls: 'cookie' }, el('p', {}, T.cookie.text),
+    el('button', { onclick: () => { bar.remove(); done(true); } }, T.cookie.yes),
+    el('button', { cls: 'ghost', onclick: () => { bar.remove(); done(false); } }, T.cookie.no));
+  document.body.append(bar);
+}
+initAnalytics({ site: 'chill-move-mission', ...marks.utm, lang }, lang, askConsent);
+track('home_open', {}, { once: true });
+</script>
+</body>
+</html>
