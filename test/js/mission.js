@@ -1,13 +1,12 @@
 // The mission page (owner 16.12.2026): the home page with what Chill Move is for said out loud. It adds
 //   the mission and the four things the app helps grow (self-discipline, discipline, order, kindness),
 //   the «grown-up life» mode (from 8; so far only in the test builds 91 and 92 of the app),
-//   the goal of giving a tenth of the subscriptions to good causes ONCE THE APP EARNS (owner 16.12.2026,
-//   night: nothing is promised before that). So the block says first that nothing is sent yet, has no
-//   number in its heading, and promises no date,
+//   giving: we teach children to share with those who need help, and the four directions we chose for
+//   it. The block is about the child's own share and says nothing about anybody else's money,
 //   a sketch of turning a child's share into money on the website (nothing is connected).
 // home/mission.build.mjs makes mission.html out of home/index.html and this file, so the page follows
 // the home page by itself. A preview: not linked from anywhere, not indexed.
-// Nothing here is said as already there: the «Coming soon», «Planned» and «Sketch» chips say what each
+// Nothing here is said as already there: the «Coming soon» and «Sketch» chips say what each
 // block is. The names of the mode are the app's own (app/lib/l10n: lifeParTitle, lifeSalary, …).
 // Russian is for the owner's reading only: it is shown with ?lang=ru and never picked by itself.
 
@@ -41,9 +40,9 @@ export const TEXT = {
       note: 'You switch it on yourself for each child. Children aged 4–6 never see it.',
     },
     give: {
-      chip: 'Not started yet',
-      h: 'Our goal: to share with those who need help',
-      lead: 'To be honest: we are just starting out and do not send anything yet. Once Chill Move starts earning, we want to give a tenth of every subscription to four causes, in equal parts. The first is closest to us: sport for children who could not take it up otherwise. When we begin, we will name our partners here and publish how much was sent and where.',
+      chip: 'Giving share',
+      h: 'We teach children to share with those who need help',
+      lead: 'Your child gives a part of their own Chilliki to a good cause. We chose four directions for it, the closest and the most important to us. The first is sport for children who could not take it up otherwise.',
       causes: [['Children: sport', 'Training, equipment and competitions for children from low-income large families and children’s homes.'], ['Animals', 'Shelters and zoos'], ['Older people', 'Those who need a hand'], ['Sakura trees', 'We chose one tree: the sakura, the Japanese cherry. This share will go only to planting them.']],
     },
     pay: {
@@ -86,9 +85,9 @@ export const TEXT = {
       note: 'Sie schalten es selbst für jedes Kind ein. Kinder von 4 bis 6 Jahren sehen es nie.',
     },
     give: {
-      chip: 'Noch nicht gestartet',
-      h: 'Unser Ziel: mit denen teilen, die Hilfe brauchen',
-      lead: 'Ganz ehrlich: Wir stehen noch am Anfang und überweisen bisher nichts. Sobald Chill Move Geld verdient, möchten wir ein Zehntel jedes Abos zu gleichen Teilen an vier Zwecke geben. Der erste liegt uns am nächsten: Sport für Kinder, die ihn sich sonst nicht leisten könnten. Wenn es so weit ist, nennen wir hier unsere Partner und veröffentlichen, wie viel wohin überwiesen wurde.',
+      chip: 'Anteil fürs Gute',
+      h: 'Wir bringen Kindern bei, mit denen zu teilen, die Hilfe brauchen',
+      lead: 'Einen Teil der eigenen Chilliki gibt Ihr Kind selbst für einen guten Zweck. Dafür haben wir vier Richtungen gewählt, die uns am nächsten und am wichtigsten sind. Die erste ist Sport für Kinder, die ihn sich sonst nicht leisten könnten.',
       causes: [['Kinder: Sport', 'Training, Ausrüstung und Wettkämpfe für Kinder aus kinderreichen Familien mit wenig Geld und aus Kinderheimen.'], ['Tiere', 'Tierheime und Zoos'], ['Ältere Menschen', 'Wer allein nicht zurechtkommt'], ['Sakura-Bäume', 'Wir haben uns für einen Baum entschieden: die Sakura, die japanische Zierkirsche. Dieser Anteil ist nur für ihre Pflanzung gedacht.']],
     },
     pay: {
@@ -131,9 +130,9 @@ export const TEXT = {
       note: 'Режим ви вмикаєте самі для кожної дитини. Діти 4–6 років його не бачать.',
     },
     give: {
-      chip: 'Ще не почали',
-      h: 'Наша мета: ділитися з тими, кому потрібна допомога',
-      lead: 'Кажемо чесно: ми лише починаємо й поки нічого не перераховуємо. Коли Chill Move почне заробляти, ми хочемо віддавати десяту частину кожної підписки на чотири справи, порівну. Перша нам найближча: спорт для дітей, які інакше не могли б ним займатися. Коли почнемо, назвемо тут партнерів і публікуватимемо, скільки й куди надіслано.',
+      chip: 'Частка добра',
+      h: 'Вчимо дітей ділитися з тими, кому потрібна допомога',
+      lead: 'Частину власних чіліків дитина сама віддає на добру справу. Для цього ми обрали чотири напрями, найближчі й найважливіші для нас. Перший — спорт для дітей, які інакше не могли б ним займатися.',
       causes: [['Дітям: спорт', 'Тренування, інвентар і змагання для дітей із малозабезпечених багатодітних родин і дитячих будинків.'], ['Тваринам', 'Притулки й зоопарки'], ['Літнім людям', 'Тим, кому важко самим'], ['На сакури', 'Ми обрали одне дерево: сакуру. Ця частка піде лише на висаджування сакур.']],
     },
     pay: {
@@ -176,9 +175,9 @@ export const TEXT = {
       note: 'Vous l’activez vous-même pour chaque enfant. Les enfants de 4 à 6 ans ne le voient jamais.',
     },
     give: {
-      chip: 'Pas encore lancé',
-      h: `Notre objectif${NB}: partager avec ceux qui ont besoin d’aide`,
-      lead: `Soyons honnêtes${NB}: nous débutons et nous ne versons encore rien. Dès que Chill Move gagnera de l’argent, nous voulons reverser un dixième de chaque abonnement à quatre causes, à parts égales. La première nous tient le plus à cœur${NB}: le sport pour les enfants qui n’y auraient pas accès autrement. Le moment venu, nous nommerons ici nos partenaires et nous publierons combien a été envoyé et où.`,
+      chip: 'Part solidaire',
+      h: 'Nous apprenons aux enfants à partager avec ceux qui ont besoin d’aide',
+      lead: `Votre enfant donne lui-même une part de ses Chilliki pour une bonne cause. Nous avons choisi pour cela quatre directions, les plus proches de nous et les plus importantes. La première${NB}: le sport pour les enfants qui n’y auraient pas accès autrement.`,
       causes: [[`Les enfants${NB}: le sport`, 'Entraînements, équipement et compétitions pour les enfants de familles nombreuses à revenus modestes et de foyers d’enfants.'], ['Les animaux', 'Refuges et zoos'], ['Les personnes âgées', 'Celles qui ont besoin d’aide'], ['Les sakuras', `Nous avons choisi un seul arbre${NB}: le sakura, le cerisier du Japon. Cette part servira uniquement à en planter.`]],
     },
     pay: {
@@ -221,9 +220,9 @@ export const TEXT = {
       note: 'Режим вы включаете сами для каждого ребёнка. Дети 4–6 лет его не видят.',
     },
     give: {
-      chip: 'Ещё не начали',
-      h: 'Наша цель: делиться с теми, кому нужна помощь',
-      lead: 'Говорим честно: мы только начинаем и пока ничего не перечисляем. Когда Chill Move начнёт зарабатывать, мы хотим отдавать десятую часть каждой подписки на четыре дела, поровну. Первое нам ближе всего: спорт для детей, которые иначе не смогли бы им заниматься. Когда начнём, назовём здесь партнёров и будем публиковать, сколько и куда отправлено.',
+      chip: 'Доля добра',
+      h: 'Учим детей делиться с теми, кому нужна помощь',
+      lead: 'Часть своих чиликов ребёнок сам отдаёт на доброе дело. Для этого мы выбрали четыре направления, самые близкие и самые важные для нас. Первое — спорт для детей, которые иначе не смогли бы им заниматься.',
       causes: [['Детям: спорт', 'Тренировки, инвентарь и соревнования для детей из малообеспеченных многодетных семей и детских домов.'], ['Животным', 'Приюты и зоопарки'], ['Пожилым людям', 'Тем, кому трудно одним'], ['На сакуры', 'Мы выбрали одно дерево: сакуру. Эта доля пойдёт только на посадку сакур.']],
     },
     pay: {
