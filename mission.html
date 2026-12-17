@@ -235,8 +235,7 @@ import { initAnalytics, track, needsConsent } from './test/js/analytics.js';
 import { PAGES, offerVars } from './test/js/offer.js';
 import { storeLink, readMarks, passOn, consentGiven } from './test/js/storelink.js';
 // The mission page: home/mission.build.mjs put these lines in.
-import ru from './test/js/i18n/ru.js';
-import { OWN_RU, blocks as missionBlocks } from './test/js/mission.js';
+import { blocks as missionBlocks } from './test/js/mission.js';
 
 // The home page says little: a line per block. The longer wording lives in the test and in the FAQ.
 const OWN = {
@@ -360,11 +359,14 @@ const OWN = {
 
 const params = new URLSearchParams(location.search);
 let savedLang = null; try { savedLang = localStorage.getItem(SAVED_KEY); } catch { /* private mode */ }
-OWN.ru = OWN_RU;
-const picked = params.get('lang') === 'ru' ? { lang: 'ru', save: false } : pickLang(CONFIG.langs, params, savedLang);
+// Owner 17.12.2026, as in the app: Russian is in no list; a device set to Russian gets it by itself.
+const picked = pickLang([...CONFIG.langs, ...(CONFIG.autoLangs || [])], params, savedLang);
 if (picked.save) try { localStorage.setItem(SAVED_KEY, picked.lang); } catch { /* private mode */ }
 const lang = picked.lang;
-const T = { en, de, uk, fr, ru }[lang], O = OWN[lang];
+const DICT = { en, de, uk, fr };
+// The Russian texts load only when they are shown.
+if (lang === 'ru') { DICT.ru = (await import('./test/js/i18n/ru.js')).default; OWN.ru = (await import('./test/js/i18n/home-ru.js')).default; }
+const T = DICT[lang], O = OWN[lang];
 document.documentElement.lang = lang;
 document.title = T.title;
 

@@ -14,7 +14,7 @@ import ru from './i18n/ru.js';
 import fr from './i18n/fr.js';
 
 const DICT = { en, de, uk, ru, fr };
-const REVIEW = ['ru']; // owner's review copy: only by ?lang=, never saved or detected
+// Russian (owner 17.12.2026, as in the app): not in the switcher, never saved; a device set to Russian gets it.
 const root = document.getElementById('app');
 const params = new URLSearchParams(location.search);
 const E = detect();
@@ -25,9 +25,7 @@ const ls = {
 };
 
 function pickLang() {
-  const q = params.get('lang');
-  if (REVIEW.includes(q)) return q;
-  const r = detectLang(CONFIG.langs, params, ls.get(SAVED_KEY));
+  const r = detectLang([...CONFIG.langs, ...(CONFIG.autoLangs || [])], params, ls.get(SAVED_KEY));
   if (r.save) ls.set(SAVED_KEY, r.lang);
   return r.lang;
 }

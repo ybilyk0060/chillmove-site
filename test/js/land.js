@@ -27,7 +27,8 @@ const ls = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
 };
-const picked = pickLang(CONFIG.langs, params, ls.get(SAVED_KEY));
+// Russian comes only from a device set to Russian (CONFIG.autoLangs); the switcher shows CONFIG.langs.
+const picked = pickLang([...CONFIG.langs, ...(CONFIG.autoLangs || [])], params, ls.get(SAVED_KEY));
 if (picked.save) ls.set(SAVED_KEY, picked.lang);
 const lang = picked.lang;
 let T; // the dictionary of this language, loaded in start() (no top-level await: older in-app browsers)

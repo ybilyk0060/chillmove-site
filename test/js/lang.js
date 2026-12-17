@@ -1,7 +1,10 @@
 // Which language to show (owner 04.12.2026): the device's languages first,
 // then the country the person is in (by the time zone), English last.
-// Russian is never picked this way: a Russian-language phone in Ukraine gets
-// Ukrainian, elsewhere English.
+// Russian (owner 17.12.2026, as in the app): it is in no list and nobody can
+// pick it by hand; a device set to Russian gets it by itself on the pages that
+// have Russian texts (they pass CONFIG.langs plus CONFIG.autoLangs). A page
+// without Russian passes its own languages: there a Russian-language phone in
+// Ukraine gets Ukrainian, elsewhere English.
 
 const ZONES = {
   uk: ['Europe/Kyiv', 'Europe/Kiev', 'Europe/Uzhgorod', 'Europe/Zaporozhye', 'Europe/Simferopol'],
@@ -37,10 +40,13 @@ export const SAVED_KEY = 'cm_lang2';
 // shown as asked; it is remembered only when it comes from the language
 // switcher (pick=1), not from our own links such as the home page's quiz link.
 export function pickLang(langs, params, saved, env) {
-  const q = params.get('lang');
+  // Russian cannot be asked for by a link either: «lang=ru» counts only on a device set to Russian.
+  const asked = params.get('lang');
+  const q = asked === 'ru' && deviceLang(langs, env) !== 'ru' ? null : asked;
   const fromAd = [...params.keys()].some((k) => k.startsWith('utm_'));
-  if (langs.includes(q) && !fromAd) return { lang: q, save: params.get('pick') === '1' };
-  if (langs.includes(saved)) return { lang: saved, save: false };
+  // Russian is never remembered: it is not a choice of the switcher.
+  if (langs.includes(q) && !fromAd) return { lang: q, save: params.get('pick') === '1' && q !== 'ru' };
+  if (langs.includes(saved) && saved !== 'ru') return { lang: saved, save: false };
   const dev = deviceLang(langs, env);
   if (langs.includes(q) && fromAd && dev === 'en' && !matchesDevice('en', env)) return { lang: q, save: false };
   return { lang: dev, save: false };

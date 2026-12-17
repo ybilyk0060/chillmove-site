@@ -28,7 +28,8 @@ const ls = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
 };
-const picked = params.get('lang') === 'ru' ? { lang: 'ru', save: false } : pickLang(CONFIG.langs, params, ls.get(SAVED_KEY));
+// Russian comes only from a device set to Russian (CONFIG.autoLangs); the switcher shows CONFIG.langs.
+const picked = pickLang([...CONFIG.langs, ...(CONFIG.autoLangs || [])], params, ls.get(SAVED_KEY));
 if (picked.save) ls.set(SAVED_KEY, picked.lang);
 const lang = picked.lang;
 const T = TEXT[lang] || TEXT.en;
