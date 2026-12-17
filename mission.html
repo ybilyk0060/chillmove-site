@@ -551,11 +551,11 @@ document.getElementById('app').replaceChildren(
       [[CHILLIKI.allowance, ''], [CHILLIKI.perAction, '+'], [3, '']].map(([n, pre, post = ''], i) =>
         el('div', { cls: 'num' }, coin(), el('b', { 'data-n': n, 'data-pre': pre, 'data-post': post }, pre + n + post), el('span', {}, O.nums[i])))))),
 
-  MS.life,
-
   MS.give,
 
   MS.pay,
+
+  MS.life,
 
   el('section', { cls: 'sec' },
     rv(el('h2', {}, O.sees)),
