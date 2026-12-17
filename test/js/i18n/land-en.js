@@ -22,7 +22,7 @@ export default {
   howH: 'How it works',
   how: [
     ['You set the limit', 'Main time for each day of the week and the apps that close after it. When time is up, the app says so. Not you.'],
-    ['Your child has an allowance', '{allowance} Chilliki a week, no conditions. Your child decides what for: a reward from your list, one goal for the whole family, or extra time.'],
+    ['Your child has an allowance', '{allowance} Chilliki a week, no conditions. Your child decides what to spend them on: a reward from your list, one goal for the whole family, or extra time.'],
     ['Moving tops it up', 'A mission of the day in front of the camera, or a task from you, adds +{perAction} Chilliki. Main time does not depend on it.'],
   ],
   plansH: 'Chill Move Family: plain terms',
@@ -44,7 +44,7 @@ export default {
   principles: 'Our principles and your family’s privacy',
   faqH: 'Questions',
   faq: [
-    { q: 'Does my child have to earn screen time?', a: 'No. You set the main time and your child gets it with no conditions; it is not cut as a punishment either. The weekly allowance of Chilliki also comes with no conditions. Moving adds Chilliki, and your child chooses what for: a reward from your list, a family goal, or extra time. You can switch the swap for minutes off; for ages 4–6 it is off from the start.' },
+    { q: 'Does my child have to earn screen time?', a: 'No. You set the main time and your child gets it with no conditions; it is not cut as a punishment either. The weekly allowance of Chilliki also comes with no conditions. Moving adds Chilliki, and your child chooses what to spend them on: a reward from your list, a family goal, or extra time. You can turn off swapping Chilliki for minutes; for ages 4–6 it is off from the start.' },
     { q: 'What stays free?', a: 'Blocking the apps you choose, main time for each day of the week, one child and one real reward. In the first week your child has everything. After it, moving with the camera is still not limited, and one mission a day earns Chilliki. With Family there is no such limit.' },
     { q: 'How do I cancel?', a: 'In your App Store or Google Play settings. If you cancel before the trial ends, nothing is charged. In the plan “12 months, paid monthly” cancelling takes effect after the 12th payment.' },
     { q: 'Which phones does it work on?', a: 'iPhone with iOS {v} or later, and Android. You install Chill Move on your phone and on your child’s phone; the child’s phone is connected with a QR code, with no email or password for the child.' },
@@ -53,7 +53,7 @@ export default {
   endH: 'Tonight without “five more minutes!”',
   endSub: 'Install, set the limit, connect your child’s phone with a QR code.',
   quizLink: 'Take the quiz · 2 min',
-  longQuiz: 'The detailed test',
+  longQuiz: 'The detailed quiz',
   home: 'More about Chill Move',
   quiz: {
     title: 'Chill Move: 11 questions about your family',
@@ -94,7 +94,7 @@ export default {
     rDevice: [
       'Works on your child’s iPhone or iPad (iOS {v} or later).',
       'Works on your child’s Android phone or tablet.',
-      'Best on a device of the child’s own; a family tablet can be one.',
+      'Best on a device of the child’s own; a family tablet can serve as one.',
       'Set it up with the first device: the rules are there from day one.',
     ],
     rContent: [

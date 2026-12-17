@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chill Move: an end to the screen-time argument</title>
-<meta name="description" content="Chill Move is a family app for screen time: you set the limit and the app says “time’s up”. Your child has a weekly allowance of Chilliki and decides what to spend it on; moving tops it up.">
-<meta property="og:title" content="Chill Move: an end to the screen-time argument">
-<meta property="og:description" content="You set the limit, the app says “time’s up”. Your child has an allowance and decides what to spend it on.">
+<title>Chill Move: a parent’s helper for calmer screen time</title>
+<meta name="description" content="Chill Move is a parent’s helper: you set the screen rules once and the app says “time’s up”. Your child moves in front of the camera, earns Chilliki and decides what to spend them on.">
+<meta property="og:title" content="Chill Move: less arguing about screens, a calmer home">
+<meta property="og:description" content="A parent’s helper: you set the rules once, the app says “time’s up”. Your child moves, earns Chilliki and decides what to spend them on.">
 <meta property="og:image" content="https://chill-move.com/test/img/store-en-01-limit.jpg">
 <meta name="theme-color" content="#111316">
 <link rel="canonical" href="https://chill-move.com/">
@@ -34,8 +34,8 @@ body{background:#0B0D12;overflow-x:hidden}
 .top{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -20px;padding:calc(10px + env(safe-area-inset-top)) 20px 10px;background:rgba(11,13,18,.62);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
 .top .brand{font-size:17px;letter-spacing:-.01em;white-space:nowrap}
 .top nav{display:flex;align-items:center;gap:4px;white-space:nowrap;font-weight:600;font-size:13px}
-.top nav a:not(.btn){color:var(--cm-gray);min-width:32px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-.top .btn{width:auto;min-height:38px;padding:10px 14px;font-size:14px;margin:0 0 0 6px;border-radius:999px}
+.top nav a:not(.btn){color:var(--cm-gray);min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.top .btn{width:auto;min-height:44px;padding:10px 16px;font-size:14px;margin:0 0 0 6px;border-radius:999px}
 .btn{background:linear-gradient(135deg,#6C8BFF,#4A63F0 55%,#7B5BFF);box-shadow:0 10px 30px -8px rgba(90,122,247,.7),inset 0 1px 0 rgba(255,255,255,.25);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;border-radius:18px}
 .btn:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
 @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
@@ -46,15 +46,15 @@ body{background:#0B0D12;overflow-x:hidden}
 .faqs summary:active{background:rgba(255,255,255,.1)}
 a,summary,.spot{-webkit-tap-highlight-color:transparent}
 a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3px;border-radius:12px}
-#how{scroll-margin-top:80px}
+.sec{scroll-margin-top:80px}
 .spot.hop .mascot{animation-name:f20,hop;animation-duration:2.4s,.6s;animation-timing-function:steps(20),cubic-bezier(.3,1.6,.5,1);animation-iteration-count:infinite,1}
 @keyframes hop{0%{transform:none}35%{transform:translateY(-34px) scale(1.04,.97)}70%{transform:translateY(0) scale(.97,1.03)}100%{transform:none}}
-.under{font-size:13px;color:var(--cm-gray);text-align:center;margin-top:10px}
-.under a{color:var(--cm-text);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:8px 4px}
+.under{font-size:14px;color:var(--cm-gray);text-align:center;margin-top:4px}
+.under a{color:var(--cm-text);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:14px 6px}
 
 .lp a.navcta{display:none}
 .hero2{display:grid;gap:8px;padding:16px 0 0}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#C9D3FF;background:rgba(90,122,247,.16);border:1px solid rgba(143,166,255,.28);padding:6px 12px;border-radius:999px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.02em;color:#C9D3FF;background:rgba(90,122,247,.16);border:1px solid rgba(143,166,255,.28);padding:6px 12px;border-radius:999px}
 .eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cm-green);box-shadow:0 0 0 4px rgba(66,205,117,.2)}
 .hero2 h1{font-size:clamp(32px,9vw,44px);line-height:1.04;letter-spacing:-.03em;font-weight:700;margin-top:10px;text-wrap:balance}
 .hero2 h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#8FA6FF,#B79BFF 55%,#5FD98B);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -92,7 +92,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .steps3::-webkit-scrollbar{display:none}
 .step{flex:none;width:84%;max-width:340px;scroll-snap-align:center;padding:0 0 20px;overflow:hidden}
 .step .pic{position:relative;height:132px;border-radius:23px 23px 0 0;background:radial-gradient(120% 100% at 50% 0,rgba(90,122,247,.28),transparent 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.step .no{display:inline-flex;margin:16px 20px 0;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--cm-blue-strong)}
+.step .no{display:inline-flex;margin:16px 20px 0;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--cm-blue-strong)}
 .step b{display:block;margin:6px 20px 0;font-size:21px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
 .step p{margin:8px 20px 0;color:var(--cm-body);font-size:15px;line-height:1.4}
 .ring{width:104px;height:104px;transform:rotate(-90deg)}
@@ -111,6 +111,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .pick:nth-child(2){animation-delay:2s}.pick:nth-child(3){animation-delay:4s}
 .pick span{color:#FFD65C;font-weight:700;white-space:nowrap}
 @keyframes pick{0%,28%{background:rgba(90,122,247,.38);border-color:rgba(143,166,255,.6);transform:scale(1.03)}36%,100%{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08);transform:none}}
+.earn{display:flex;align-items:center;gap:12px}.earn .c{width:56px;height:56px}
+.earn b{font-size:46px;line-height:1;letter-spacing:-.03em;font-weight:700;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFE27A,#FBCD43);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* numbers */
 .nums{margin-top:14px;padding:4px 18px}
 .num{display:flex;align-items:center;gap:12px;padding:14px 0}
@@ -130,7 +132,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 /* price */
 .price{position:relative;padding:22px 20px;margin-top:20px;border-radius:26px;background:linear-gradient(180deg,rgba(90,122,247,.2),rgba(255,255,255,.03));border:1px solid rgba(143,166,255,.35);box-shadow:0 30px 80px -40px rgba(90,122,247,.9)}
 .price h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:16px;color:var(--cm-body);font-weight:600}
-.price .chip{font-size:12px;padding:4px 10px;border-radius:999px}
+.price .chip{font-size:13px;padding:4px 10px;border-radius:999px}
 .price .big{font-size:26px;font-weight:700;line-height:1.12;letter-spacing:-.02em;margin-top:12px;text-wrap:balance}
 .plans{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
 .plan{padding:14px 14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
@@ -143,7 +145,7 @@ button.plan{display:block;width:100%;text-align:left;font:inherit;color:inherit;
 .codebox .code{display:flex;align-items:center;gap:12px;margin:8px 0}.codebox .code b{font-size:26px;letter-spacing:.08em}.codebox .big{font-size:18px;line-height:1.3;margin:0}
 .codebox .copy{padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}.pick{margin:0 0 8px}
 .lead2{font-size:15.5px;line-height:1.4;color:var(--cm-body);margin-top:6px;max-width:32em;text-wrap:pretty}
-.price .small{text-align:left;font-size:12px;color:var(--cm-gray)}
+.price .small{text-align:left;font-size:13px;color:var(--cm-gray)}
 .price .acts{margin-top:16px}
 .freep{margin-top:12px;padding:18px 20px}
 .freep h3{font-size:16px;font-weight:600}
@@ -162,11 +164,13 @@ button.plan{display:block;width:100%;text-align:left;font:inherit;color:inherit;
 .end h2{font-size:clamp(28px,8vw,40px);letter-spacing:-.03em;font-weight:700;margin-top:4px}
 .end .lead{margin:10px auto 0}
 .end .acts{max-width:380px;margin:14px auto 0}
-.lp footer.links{margin-top:32px;font-size:12px;line-height:2}
+/* The links stand in rows of their own; the dots between them are for readers without styles. */
+.lp footer.links{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;font-size:0;line-height:1.4}
+.lp footer.links a{font-size:13px;padding:14px 8px;margin:0}
 /* the main button follows on the phone */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(11,13,18,.92) 38%);transform:translateY(110%);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s .35s}
 .dock.on{transform:none;opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
-.dock .btn{max-width:448px;margin:0 auto}
+.dock .btn{max-width:448px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
 /* things come in as you scroll */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -186,10 +190,10 @@ button.plan{display:block;width:100%;text-align:left;font:inherit;color:inherit;
   .lp{padding-bottom:60px}
   .lp a.navcta{display:flex}
   .hero2{grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 20px}
-  .hero2 h1{font-size:64px}
+  .hero2 h1{font-size:56px}
   .lead{font-size:20px}
   .acts{display:flex;gap:12px;max-width:520px;margin-top:22px}
-  .acts .btn,.acts .alt{margin-top:0;white-space:nowrap}
+  .acts .btn,.acts .alt{margin-top:0;white-space:nowrap;flex:1 1 auto;width:auto;padding-left:20px;padding-right:20px}
   .under{text-align:left}
   .stage{grid-column:2;grid-row:1 / span 6;margin:0}
   .stage .bub{font-size:17px;padding:12px 16px}
@@ -205,12 +209,12 @@ button.plan{display:block;width:100%;text-align:left;font:inherit;color:inherit;
   .lp .shots img:nth-child(1){transform:rotate(-4deg) translateY(14px)}
   .lp .shots img:nth-child(3){transform:rotate(4deg) translateY(14px)}
   .dots,.dock{display:none}
-  .pay{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}.pay>h2{grid-column:1 / -1}.pay .freep{margin-top:20px;padding:28px}.price{padding:32px}.price .acts{max-width:none}.price .acts>*{flex:1}
+  .pay{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}.pay>h2{grid-column:1 / -1}.pay .freep{margin-top:20px;padding:28px}.price{padding:32px}.price .acts{max-width:none}.price .acts>*{flex:1 1 auto}
   .plans{grid-template-columns:1fr 1fr 1fr}.plan{padding:18px}.plan b{font-size:26px}
   .lead2{font-size:17px}
   .faqs{max-width:720px}
   .end{padding:20px 20px 44px}
-  .end .acts{max-width:560px;justify-content:center}.end .acts>*{flex:1;white-space:nowrap}.end .under{text-align:center}
+  .end .acts{max-width:560px;justify-content:center}.end .acts>*{flex:1 1 auto;white-space:nowrap}.end .under{text-align:center}
   .end .spot{width:300px;height:280px}.end .mascot{width:280px;height:280px;margin-left:-140px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -238,26 +242,24 @@ import { initAnalytics, track, needsConsent } from './test/js/analytics.js';
 // New files (10.12.2026): the offer (prices, trial days), switches of pages, the store link with campaign marks.
 import { PAGES, offerVars } from './test/js/offer.js';
 import { storeLink, readMarks, passOn, consentGiven } from './test/js/storelink.js';
+// The home page of 17.12.2026 (owner): a parent's helper first, then three steps, the child's own choice, the
+// giving share, grown-up life from 8, safety. New files: the page's own lines (js/home-new.js) and what the
+// stores already have (js/features.js). The share and the mode are the blocks of the mission page (js/mission.js).
+import { NEW, sections as homeSections } from './test/js/home-new.js';
+import { FEATURES } from './test/js/features.js';
+import { blocks as missionBlocks } from './test/js/mission.js';
 
-// The home page says little: a line per block. The longer wording lives in the test and in the FAQ.
+// The lines the home page had before 17.12.2026 and still uses (buttons, plans, what is free, what the app sees).
+// The first screen and the new blocks: js/home-new.js.
 const OWN = {
   en: {
-    navCta: 'Take the quiz', tag: 'Family screen-time app',
-    sub: 'You set the limit. The app says “time’s up”, not you.',
-    sub2: 'Your child has a weekly allowance of Chilliki and decides what to spend it on. Moving is the honest way to top it up.',
+    navCta: 'Take the quiz',
     cta: 'Take the quiz', time: '2 min',
     soon: 'Coming soon to the App Store and Google Play',
     play: 'Get it on Google Play', soonIos: 'App Store coming soon', pricing: 'Pricing', refund: 'Refunds',
-    howH: 'Three steps instead of arguing', install: 'Install free', lang: 'EN',
+    install: 'Install free', lang: 'EN',
     freeH: 'Free, with no end date', freeList: ['Blocking the apps you choose and main time for each day of the week', 'One child, the weekly allowance and 1 real reward', 'First week: everything. After it moving is still not limited, and {perDayFree} mission a day earns Chilliki'],
     devQ: 'Which phones does it work on?', devA: 'Android: on Google Play now. iPhone: coming soon to the App Store, iOS {v} or later.',
-    steps: [
-      ['You set the limit', 'When time is up, the app says so. Not you.'],
-      ['Your child has an allowance', '{allowance} Chilliki a week, no conditions. What for is your child’s choice: a reward from your list, a family goal or extra time.'],
-      ['Moving tops it up', 'A mission with the camera or a task from you: +{perAction}. Main time does not depend on it.'],
-    ],
-    goal: 'Family goal',
-    nums: ['Chilliki a week, no conditions', 'for a mission or a task', 'ways to spend: a reward, a family goal, extra time'],
     priceH: 'Start free', perYear: 'Yearly', perMonth: 'Monthly', perCommit: '12 months, paid monthly (iPhone)',
     aYear: '{year} a year', aMonth: '{month} a month', trial: '{d} days free',
     withCode: (d) => `${d} days free after the quiz`, pick: 'Tap a plan to see how to get more free days', codeH: 'Take the quiz and get a code for {d} free days', copy: 'Copy', copied: 'Copied', redeemIos: 'Redeem in the App Store', redeemPlay: 'Redeem in Google Play', codeNote: 'Redeem the code before you subscribe. Without a code: {t}.', noCode: 'This plan has no code: {t}.',
@@ -265,96 +267,69 @@ const OWN = {
     seesText: 'Only which apps are open and for how long.',
     nos: ['No location', 'No messages', 'No browser history', 'Camera video is not saved'],
     principles: 'Our principles and your family’s privacy',
-    endH: 'Start with 11 questions', endH2: 'Ready to try?', endSub2: 'Install the app, or answer 11 questions first and get a start plan for the first week.',
-    endSub: '11 questions. You get a start plan for the first week.',
-    longQuiz: 'The longer quiz (11 questions)',
+    endH: 'Start with 11 questions', endH2: 'Ready to try?', endSub2: 'Install the app, or answer 11 questions first and get a plan for the first week.',
+    endSub: '11 questions. You get a plan for the first week.',
+    longQuiz: 'The detailed test',
     contact: 'Questions',
   },
   de: {
-    navCta: 'Quiz machen', tag: 'Familien-App für die Bildschirmzeit',
-    sub: 'Das Limit legen Sie fest. „Die Zeit ist um“ sagt die App, nicht Sie.',
-    sub2: 'Ihr Kind hat einen eigenen Wochenvorrat an Chilliki und entscheidet selbst, wofür. Bewegung ist der ehrliche Weg, ihn aufzufüllen.',
+    navCta: 'Quiz machen',
     cta: 'Quiz machen', time: '2 Min.',
     soon: 'Bald im App Store und bei Google Play',
     play: 'Jetzt bei Google Play', soonIos: 'App Store folgt bald', pricing: 'Preise', refund: 'Rückerstattung',
-    howH: 'Drei Schritte statt Streit', install: 'Kostenlos installieren', lang: 'DE',
+    install: 'Kostenlos installieren', lang: 'DE',
     freeH: 'Kostenlos, ohne Ablaufdatum', freeList: ['Sperre der gewählten Apps und Grundzeit für jeden Wochentag', 'Ein Kind, der Wochenvorrat und 1 echter Wunsch', 'Erste Woche: alles. Danach bleibt Bewegung unbegrenzt, und {perDayFree} Mission am Tag bringt Chilliki'],
     devQ: 'Auf welchen Handys läuft die App?', devA: 'Android: jetzt bei Google Play. iPhone: bald im App Store, ab iOS {v}.',
-    steps: [
-      ['Sie legen das Limit fest', 'Ist die Zeit um, sagt das die App. Nicht Sie.'],
-      ['Ihr Kind hat einen eigenen Vorrat', '{allowance} Chilliki pro Woche, ohne Bedingungen. Wofür, entscheidet Ihr Kind selbst: ein Wunsch von Ihrer Liste, ein Familienziel oder Extrazeit.'],
-      ['Bewegung füllt den Vorrat auf', 'Eine Mission mit der Kamera oder eine Aufgabe von Ihnen: +{perAction}. Die Grundzeit hängt davon nicht ab.'],
-    ],
-    goal: 'Familienziel',
-    nums: ['Chilliki pro Woche, ohne Bedingungen', 'für eine Mission oder Aufgabe', 'Wege, sie auszugeben: Wunsch, Familienziel, Extrazeit'],
     priceH: 'Kostenlos starten', perYear: 'Jährlich', perMonth: 'Monatlich', perCommit: '12 Monate, monatlich bezahlt (iPhone)',
     aYear: '{year} pro Jahr', aMonth: '{month} pro Monat', trial: '{d} Tage kostenlos',
-    withCode: (d) => `${d} Tage kostenlos nach dem Quiz`, pick: 'Tippe auf einen Tarif, um mehr kostenlose Tage zu bekommen', codeH: 'Mach das Quiz und erhalte einen Code für {d} kostenlose Tage', copy: 'Kopieren', copied: 'Kopiert', redeemIos: 'Im App Store einlösen', redeemPlay: 'Bei Google Play einlösen', codeNote: 'Löse den Code vor dem Abo ein. Ohne Code: {t}.', noCode: 'Für diesen Tarif gibt es keinen Code: {t}.',
+    withCode: (d) => `${d} Tage kostenlos nach dem Quiz`, pick: 'Tippen Sie auf einen Tarif und sehen Sie, wie Sie mehr kostenlose Tage bekommen', codeH: 'Machen Sie das Quiz und erhalten Sie einen Code für {d} kostenlose Tage', copy: 'Kopieren', copied: 'Kopiert', redeemIos: 'Im App Store einlösen', redeemPlay: 'Bei Google Play einlösen', codeNote: 'Lösen Sie den Code ein, bevor Sie das Abo abschließen. Ohne Code: {t}.', noCode: 'Für diesen Tarif gibt es keinen Code: {t}.',
     sees: 'Was Chill Move sieht',
     seesText: 'Nur, welche Apps geöffnet sind und wie lange.',
     nos: ['Kein Standort', 'Keine Nachrichten', 'Kein Browserverlauf', 'Kamera-Videos werden nicht gespeichert'],
-    principles: 'Unsere Prinzipien und der Datenschutz der Familie',
-    endH: 'Beginnen Sie mit 11 Fragen', endH2: 'Bereit zum Ausprobieren?', endSub2: 'Installieren Sie die App oder beantworten Sie zuerst 11 Fragen: Sie bekommen einen Start-Plan für die erste Woche.',
-    endSub: '11 Fragen. Sie bekommen einen Start-Plan für die erste Woche.',
-    longQuiz: 'Ausführlicher Test (11 Fragen)',
+    principles: 'Unsere Prinzipien und die Privatsphäre Ihrer Familie',
+    endH: 'Beginnen Sie mit 11 Fragen', endH2: 'Bereit zum Ausprobieren?', endSub2: 'Installieren Sie die App oder beantworten Sie zuerst 11 Fragen: Sie bekommen einen Startplan für die erste Woche.',
+    endSub: '11 Fragen. Sie bekommen einen Startplan für die erste Woche.',
+    longQuiz: 'Der ausführliche Test',
     contact: 'Fragen',
   },
   uk: {
-    navCta: 'Пройти квіз', tag: 'Сімейний застосунок для екранного часу',
-    sub: 'Ліміт задаєте ви. «Час вийшов» каже застосунок, а не ви.',
-    sub2: 'У дитини є власний тижневий запас чіліків, і вона сама вирішує, на що його витратити. Рух — чесний спосіб цей запас поповнити.',
+    navCta: 'Пройти квіз',
     cta: 'Пройти квіз', time: '2 хв',
     soon: 'Скоро в App Store і Google Play',
     play: 'Завантажити в Google Play', soonIos: 'App Store — скоро', pricing: 'Ціни', refund: 'Повернення коштів',
-    howH: 'Три кроки замість суперечок', install: 'Встановити безкоштовно', lang: 'UA',
+    install: 'Встановити безкоштовно', lang: 'UA',
     freeH: 'Безкоштовно, без кінцевої дати', freeList: ['Блокування вибраних застосунків і основний час на кожен день тижня', 'Одна дитина, тижневий запас і 1 справжня нагорода', 'Перший тиждень — усе. Далі рух так само не обмежений, а чіліки приносить {perDayFree} місія на день'],
     devQ: 'На яких телефонах працює?', devA: 'Android: уже в Google Play. iPhone: скоро в App Store, потрібна iOS {v} або новіша.',
-    steps: [
-      ['Ви задаєте ліміт', 'Коли час вийшов, про це каже застосунок. Не ви.'],
-      ['У дитини є власний запас', '{allowance} чіліків на тиждень, без умов. На що їх витратити, дитина вирішує сама: нагорода з вашого списку, ціль родини або додатковий час.'],
-      ['Рух поповнює запас', 'Місія з камерою або завдання від вас: +{perAction}. Основний час від цього не залежить.'],
-    ],
-    goal: 'Ціль родини',
-    nums: ['чіліків на тиждень без умов', 'за місію або завдання', 'способи витратити: нагорода, ціль родини, додатковий час'],
     priceH: 'Почніть безкоштовно', perYear: 'На рік', perMonth: 'На місяць', perCommit: '12 місяців з оплатою щомісяця (iPhone)',
     aYear: '{year} на рік', aMonth: '{month} на місяць', trial: (d) => `${d} ${d % 10 === 1 && d % 100 !== 11 ? 'день' : [2, 3, 4].includes(d % 10) && ![12, 13, 14].includes(d % 100) ? 'дні' : 'днів'} безкоштовно`,
-    withCode: (d) => `${d} ${d % 10 === 1 && d % 100 !== 11 ? 'день' : [2, 3, 4].includes(d % 10) && ![12, 13, 14].includes(d % 100) ? 'дні' : 'днів'} безкоштовно після квізу`, pick: 'Натисніть на тариф, щоб дізнатися, як отримати більше безкоштовних днів', codeH: 'Пройдіть квіз і отримайте код на {d} безкоштовних днів', copy: 'Скопіювати', copied: 'Скопійовано', redeemIos: 'Активувати в App Store', redeemPlay: 'Активувати в Google Play', codeNote: 'Активуйте код до оформлення підписки. Без коду: {t}.', noCode: 'Для цього тарифу коду немає: {t}.',
+    withCode: (d) => `${d} ${d % 10 === 1 && d % 100 !== 11 ? 'день' : [2, 3, 4].includes(d % 10) && ![12, 13, 14].includes(d % 100) ? 'дні' : 'днів'} безкоштовно після квізу`, pick: 'Натисніть на план, щоб дізнатися, як отримати більше безкоштовних днів', codeH: 'Пройдіть квіз і отримайте код на {d} безкоштовних днів', copy: 'Скопіювати', copied: 'Скопійовано', redeemIos: 'Активувати в App Store', redeemPlay: 'Активувати в Google Play', codeNote: 'Активуйте код до оформлення підписки. Без коду: {t}.', noCode: 'Для цього плану коду немає: {t}.',
     sees: 'Що бачить Chill Move',
     seesText: 'Лише які застосунки відкриті й скільки часу.',
     nos: ['Без геолокації', 'Без листування', 'Без історії браузера', 'Відео з камери не зберігається'],
     principles: 'Наші принципи і приватність родини',
-    endH: 'Почніть із 11 запитань', endH2: 'Готові спробувати?', endSub2: 'Встановіть застосунок або спершу дайте відповідь на 11 запитань й отримайте план на перший тиждень.',
+    endH: 'Почніть із 11 запитань', endH2: 'Готові спробувати?', endSub2: 'Встановіть застосунок або спершу дайте відповідь на 11 запитань і отримайте план на перший тиждень.',
     endSub: '11 запитань. Ви отримаєте план на перший тиждень.',
-    longQuiz: 'Докладний тест (11 запитань)',
+    longQuiz: 'Докладний тест',
     contact: 'Запитання',
   },
   fr: {
-    navCta: 'Faire le quiz', tag: 'Appli familiale pour le temps d’écran',
-    sub: 'Vous fixez la limite. C’est l’appli qui dit « temps écoulé », pas vous.',
-    sub2: 'Votre enfant a une réserve de Chilliki chaque semaine et décide à quoi la dépenser. Bouger est la façon honnête de la remplir.',
+    navCta: 'Faire le quiz',
     cta: 'Faire le quiz', time: '2 min',
     soon: 'Bientôt dans l’App Store et sur Google Play',
     play: 'Disponible sur Google Play', soonIos: 'App Store : bientôt', pricing: 'Tarifs', refund: 'Remboursements',
-    howH: 'Trois étapes au lieu de disputes', install: 'Installer gratuitement', lang: 'FR',
+    install: 'Installer gratuitement', lang: 'FR',
     freeH: 'Gratuit, sans date de fin', freeList: ['Blocage des applis que vous choisissez et temps de base pour chaque jour de la semaine', 'Un enfant, la réserve de la semaine et 1 vraie récompense', 'Première semaine : tout. Ensuite, bouger reste sans limite, et {perDayFree} mission par jour rapporte des Chilliki'],
     devQ: 'Sur quels téléphones ça marche ?', devA: 'Android : déjà sur Google Play. iPhone : bientôt dans l’App Store, iOS {v} ou plus récent.',
-    steps: [
-      ['Vous fixez la limite', 'Quand le temps est écoulé, c’est l’appli qui le dit. Pas vous.'],
-      ['Votre enfant a sa réserve', '{allowance} Chilliki par semaine, sans condition. À quoi les dépenser, c’est votre enfant qui choisit : une récompense de votre liste, un objectif familial ou du temps en plus.'],
-      ['Bouger la remplit', 'Une mission avec la caméra ou une tâche de votre part : +{perAction}. Le temps de base n’en dépend pas.'],
-    ],
-    goal: 'Objectif familial',
-    nums: ['Chilliki par semaine, sans condition', 'pour une mission ou une tâche', 'façons de les dépenser : une récompense, un objectif familial, du temps en plus'],
     priceH: 'Commencer gratuitement', perYear: 'Annuel', perMonth: 'Mensuel', perCommit: '12 mois, payés mensuellement (iPhone)',
     aYear: '{year} par an', aMonth: '{month} par mois', trial: '{d} jours gratuits',
-    withCode: (d) => `${d} jours gratuits après le quiz`, pick: 'Touchez une formule pour savoir comment obtenir plus de jours gratuits', codeH: 'Faites le quiz et recevez un code pour {d} jours gratuits', copy: 'Copier', copied: 'Copié', redeemIos: 'Utiliser dans l’App Store', redeemPlay: 'Utiliser dans Google Play', codeNote: 'Utilisez le code avant de vous abonner. Sans code\u202f: {t}.', noCode: 'Cette formule n’a pas de code\u202f: {t}.',
+    withCode: (d) => `${d} jours gratuits après le quiz`, pick: 'Touchez une formule pour savoir comment obtenir plus de jours gratuits', codeH: 'Faites le quiz et recevez un code pour {d} jours gratuits', copy: 'Copier', copied: 'Copié', redeemIos: 'Utiliser dans l’App Store', redeemPlay: 'Utiliser sur Google Play', codeNote: 'Utilisez le code avant de vous abonner. Sans code\u202f: {t}.', noCode: 'Cette formule n’a pas de code\u202f: {t}.',
     sees: 'Ce que voit Chill Move',
     seesText: 'Seulement quelles applis sont ouvertes et pendant combien de temps.',
     nos: ['Pas de localisation', 'Pas de messages', 'Pas d’historique de navigation', 'La vidéo de la caméra n’est pas enregistrée'],
     principles: 'Nos principes et la confidentialité de votre famille',
     endH: 'Commencez par 11 questions', endH2: 'Envie d’essayer ?', endSub2: 'Installez l’appli, ou répondez d’abord à 11 questions et recevez un plan de départ pour la première semaine.',
     endSub: '11 questions. Vous recevez un plan de départ pour la première semaine.',
-    longQuiz: 'Le quiz complet (11 questions)',
+    longQuiz: 'Le test détaillé',
     contact: 'Questions',
   },
 };
@@ -369,8 +344,10 @@ const DICT = { en, de, uk, fr };
 // The Russian texts load only when they are shown.
 if (lang === 'ru') { DICT.ru = (await import('./test/js/i18n/ru.js')).default; OWN.ru = (await import('./test/js/i18n/home-ru.js')).default; }
 const T = DICT[lang], O = OWN[lang];
+const N = NEW[lang] || NEW.en;
 document.documentElement.lang = lang;
-document.title = T.title;
+document.title = N.title;
+document.querySelector('meta[name="description"]')?.setAttribute('content', N.desc);
 
 function el(tag, attrs = {}, ...kids) {
   const n = document.createElement(tag);
@@ -488,16 +465,12 @@ function stage() {
 }
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const [h1a, ...h1b] = T.land.h.split('. ');
-// Step pictures in the order of the promise: the limit, the child's own choice (a reward and the family
-// goal first, extra time last), moving that tops the allowance up.
+const [h1a, ...h1b] = N.h1.split('. ');
+// Step pictures: the limit the parent sets, the child moving, the Chilliki that come for it.
 const pics = [
   () => [svg('ring', 'span'), svg('clock', 'span', 'mid')],
-  () => el('div', { cls: 'picks' },
-    el('div', { cls: 'pick' }, T.res.rewards.ice, el('span', {}, String(CHILLIKI.rewards.ice), coin())),
-    el('div', { cls: 'pick' }, O.goal, el('span', {}, '★')),
-    el('div', { cls: 'pick' }, '+' + fmt(T.res.min, { m: CHILLIKI.block }), el('span', {}, String(CHILLIKI.block), coin()))),
-  () => [el('span', { cls: 'track' }), el('div', { cls: 'mascot run' }), el('span', { cls: 'coin' }, coin(), '+' + CHILLIKI.perAction)],
+  () => [el('span', { cls: 'track' }), el('div', { cls: 'mascot run' })],
+  () => el('div', { cls: 'earn' }, coin(), el('b', {}, '+' + CHILLIKI.perAction)),
 ];
 // "Pricing" and "Refunds" are the pages of the website purchase (Paddle): shown only while it is on.
 const legal = [
@@ -510,7 +483,7 @@ const legal = [
 const shots = el('div', { cls: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `test/img/store-${(CONFIG.shotLangs || ['en', 'de', 'uk']).includes(lang) ? lang : 'en'}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 })));
 const dots = el('div', { cls: 'dots', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => el('i', i ? {} : { cls: 'on' })));
 const dock = el('div', { cls: 'dock' }, canInstall ? store('dock', 'btn', O.install) : cta('dock'));
-const steps = el('div', { cls: 'steps3' }, O.steps.map(([t, d], i) => el('div', { cls: 'step glass' },
+const steps = el('div', { cls: 'steps3' }, N.how.steps.map(([t, d], i) => el('div', { cls: 'step glass' },
   el('div', { cls: 'pic', 'aria-hidden': 'true' }, pics[i]()),
   el('span', { cls: 'no' }, '0' + (i + 1)),
   el('b', {}, t),
@@ -523,6 +496,10 @@ const end = el('section', { cls: 'sec end' },
   el('p', { cls: 'lead' }, fmt(canInstall ? O.endSub2 : O.endSub, vars)),
   buy('end'));
 
+// The blocks of js/home-new.js and of js/mission.js, built with this page's helpers and numbers.
+const NS = homeSections({ el, rv, fmt, vars, lang, missionHref: 'mission.html?' + passOn(marks, { lang }) });
+const MS = missionBlocks({ el, rv, coin, svg, vars, lang, live: FEATURES.life });
+
 document.getElementById('app').replaceChildren(
   el('div', { cls: 'sky', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')),
   el('main', { cls: 'lp' },
@@ -533,27 +510,39 @@ document.getElementById('app').replaceChildren(
       el('a', { cls: 'btn navcta', href: test, onclick: () => track('home_cta_click', { via: 'top' }) }, O.navCta))),
 
   el('section', { cls: 'hero2' },
-    el('div', {}, el('span', { cls: 'eyebrow' }, O.tag)),
-    el('h1', {}, h1b.length ? [h1a + '. ', el('em', {}, h1b.join('. '))] : T.land.h),
-    el('p', { cls: 'lead' }, O.sub),
-    el('p', { cls: 'lead2' }, O.sub2),
+    el('div', {}, el('span', { cls: 'eyebrow' }, N.tag)),
+    el('h1', {}, h1b.length ? [h1a + '. ', el('em', {}, h1b.join('. '))] : N.h1),
+    el('p', { cls: 'lead' }, N.sub),
+    el('p', { cls: 'lead2' }, N.sub2),
     stage(),
     heroActs),
+
+  NS.helper,
+
+  // [mission.html: the mission]
+  el('section', { cls: 'sec', id: 'how' },
+    rv(el('h2', {}, N.how.h)),
+    rv(steps), stepDots,
+    rv(el('div', { cls: 'nums glass' },
+      [[CHILLIKI.allowance, ''], [CHILLIKI.perAction, '+'], [CHILLIKI.perDay, '']].map(([n, pre, post = ''], i) =>
+        el('div', { cls: 'num' }, coin(), el('b', { 'data-n': n, 'data-pre': pre, 'data-post': post }, pre + n + post), el('span', {}, N.how.nums[i])))))),
 
   el('section', { cls: 'sec' },
     rv(el('h2', {}, T.res.insideH)),
     rv(shots), dots),
 
-  el('section', { cls: 'sec', id: 'how' },
-    rv(el('h2', {}, O.howH)),
-    rv(steps), stepDots,
-    rv(el('div', { cls: 'nums glass' },
-      [[CHILLIKI.allowance, ''], [CHILLIKI.perAction, '+'], [3, '']].map(([n, pre, post = ''], i) =>
-        el('div', { cls: 'num' }, coin(), el('b', { 'data-n': n, 'data-pre': pre, 'data-post': post }, pre + n + post), el('span', {}, O.nums[i])))))),
+  NS.choice,
 
-  el('section', { cls: 'sec' },
-    rv(el('h2', {}, O.sees)),
-    rv(el('p', { cls: 'lead' }, O.seesText)),
+  // What every child has comes first, then the mode from 8 (owner 17.12.2026).
+  MS.give,
+
+  // [mission.html: the sketch of a payment]
+  MS.life,
+
+  el('section', { cls: 'sec', id: 'safe' },
+    NS.safe,
+    rv(el('h3', { cls: 'hn-sub' }, O.sees)),
+    rv(el('p', { cls: 'lead2' }, O.seesText)),
     rv(el('div', { cls: 'nos' }, O.nos.map((t) => el('span', { cls: 'no1' }, svg('check', 'span'), t)))),
     PAGES.principles?.live && rv(el('p', { cls: 'under', style: 'text-align:left' }, el('a', { href: PAGES.principles.url + '?lang=' + lang }, O.principles)))),
 
@@ -574,7 +563,9 @@ document.getElementById('app').replaceChildren(
 
   el('section', { cls: 'sec faqs' },
     rv(el('h2', {}, T.fin.faqH)),
-    [...T.fin.faq, ...(CONFIG.stores.ios.live ? [] : [{ q: O.devQ, a: O.devA }])].map((f) => rv(el('details', { cls: 'faq' }, el('summary', {}, f.q), el('p', { cls: 'body' }, fmt(f.a, vars)))))),
+    [...T.fin.faq, ...MS.faq, ...(CONFIG.stores.ios.live ? [] : [{ q: O.devQ, a: O.devA }])].map((f) => rv(el('details', { cls: 'faq' }, el('summary', {}, f.q), el('p', { cls: 'body' }, fmt(f.a, vars)))))),
+
+  NS.mission,
 
   rv(end),
 

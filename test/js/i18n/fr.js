@@ -6,7 +6,7 @@ export default {
     sub: 'Répondez à {n} questions sur votre famille et recevez :',
     gets: ['Le profil de votre famille', 'Un plan pour la première semaine', 'Que dire au lieu de « non »'],
     says: [
-      { kid: 'Encore cinq minutes !', app: 'Le temps est écoulé pour aujourd’hui. Tu as 60 Chilliki : à toi de choisir pour quoi.' },
+      { kid: 'Encore cinq minutes !', app: 'Le temps est écoulé pour aujourd’hui. Tu as 60 Chilliki : à toi de choisir quoi en faire.' },
       { kid: 'Achète-le ! S’il te plaît !', app: 'Une glace coûte 40 Chilliki. Tu en as 60.' },
       { kid: 'Je rangerai plus tard !', app: 'Ranger ta chambre : +10 Chilliki.' },
     ],
@@ -26,9 +26,9 @@ export default {
     { t: 'Y a-t-il des règles pour les écrans à la maison ?', a: ['Oui, et elles fonctionnent', 'Oui, mais elles ne tiennent pas', 'Non'] },
     { t: 'Votre enfant demande quelque chose en plus : plus de temps, une friandise, un jouet. Que se passe-t-il le plus souvent ?', a: ['Il accepte le « non » calmement', 'Il insiste jusqu’à ce que je cède', 'On négocie : « fais ceci, tu auras cela »', 'Bouderie, larmes ou cris'] },
     { t: 'Tâches ménagères et devoirs : comment ça se passe ?', a: ['Il les fait sans qu’on le lui rappelle', 'Après un rappel', 'Après plusieurs rappels', 'Une dispute à chaque fois'] },
-    { t: 'Quand votre enfant reçoit quelque chose à lui (argent, friandises, temps), qu’en fait-il ?', a: ['Tout part tout de suite', 'Il le fait durer quelques jours', 'Il le met de côté pour quelque chose de grand', 'Je ne sais pas, on n’a pas essayé'] },
+    { t: 'Quand votre enfant reçoit quelque chose à lui (argent, friandises, temps), qu’en fait-il ?', a: ['Tout part tout de suite', 'Il le fait durer quelques jours', 'Il le met de côté pour quelque chose d’important', 'Je ne sais pas, on n’a pas essayé'] },
     { t: 'À quelle fréquence votre enfant bouge-t-il assez pour être un peu fatigué ?', a: ['Tous les jours', '3–4 fois par semaine', '1–2 fois par semaine', 'Rarement'] },
-    { t: 'Qu’est-ce qui fait le plus plaisir à votre enfant ?', a: ['Plus de temps d’écran', 'Une friandise', 'Du temps avec vous', 'Économiser pour quelque chose de grand'] },
+    { t: 'Qu’est-ce qui fait le plus plaisir à votre enfant ?', a: ['Plus de temps d’écran', 'Une friandise', 'Du temps avec vous', 'Économiser pour quelque chose d’important'] },
     { t: 'Qu’est-ce qui compte le plus pour vous ?', a: ['Moins de disputes et de cris', 'Que mon enfant bouge plus', 'Que mon enfant gère seul son temps et ses tâches', 'Que mon enfant apprenne à choisir et à économiser'] },
   ],
   mid: {
@@ -62,13 +62,13 @@ export default {
     strengths: {
       accepts: 'Vous avez indiqué que votre enfant accepte un « non » calmement. Des règles claires peuvent rendre cela encore plus facile.',
       stops: 'Vous avez indiqué que votre enfant pose le téléphone quand le temps est écoulé. C’est une maîtrise de soi sur laquelle vous pouvez vous appuyer.',
-      selfstart: 'Vous avez indiqué que les tâches sont faites sans rappel ou après un seul. Les tâches dans l’appli devraient venir naturellement.',
+      selfstart: 'Vous avez indiqué que les tâches sont faites sans rappel ou après un seul. Les tâches dans l’appli devraient se faire naturellement.',
       moves: 'Vous avez indiqué que votre enfant bouge plusieurs fois par semaine. L’habitude est déjà là ; la mission du jour s’y intègre facilement.',
       saver: 'Vous avez indiqué que votre enfant sait faire durer ou mettre de côté ce qui est à lui. Économiser des Chilliki pour une récompense devrait lui convenir.',
       likes0: 'Vous avez indiqué que le temps d’écran est ce que votre enfant préfère. Cela lui donne une raison de bouger et de faire ses tâches.',
       likes1: 'Vous avez indiqué que votre enfant aime les friandises. Cela fait une bonne première récompense.',
       likes2: 'Vous avez indiqué que votre enfant aime passer du temps avec vous. Cela fait une bonne première récompense.',
-      likes3: 'Vous avez indiqué que votre enfant aime économiser pour quelque chose de grand. Un objectif pour toute la famille devrait lui plaire.',
+      likes3: 'Vous avez indiqué que votre enfant aime économiser pour quelque chose d’important. Un objectif pour toute la famille devrait lui plaire.',
       asks: 'Vous avez indiqué que votre enfant demande ce qu’il veut. Il sait donc dire ce qu’il veut ; il lui manque seulement une façon calme de le faire.',
     },
     growthH: 'Ce qui peut progresser',
@@ -137,7 +137,7 @@ export default {
     points: [
       'Vous fixez la limite. C’est l’appli qui dit « temps écoulé », pas vous',
       'Votre enfant a une réserve de Chilliki et décide à quoi la dépenser',
-      'Bouger est la façon honnête de la remplir. La caméra compte sur le téléphone ; la vidéo ne le quitte jamais',
+      'Bouger est la façon honnête de la remplir. La caméra compte les mouvements sur le téléphone ; la vidéo ne le quitte jamais',
     ],
     terms: '{days} jours gratuits, puis {year} par an',
     small: 'Ou au mois : {month}, {monthDays} jours gratuits. Sur iPhone, il existe aussi « 12 mois, payés mensuellement » : {month} par mois, {commitDays} jours gratuits ; la résiliation prend effet après le 12e paiement. Vous résiliez dans les réglages de l’App Store ou de Google Play : si vous résiliez avant la fin de l’essai, rien n’est prélevé. Nous vous le rappelons 2 jours avant le premier prélèvement. L’App Store ou Google Play indique le prix exact et les formules pour votre pays.',
@@ -168,5 +168,5 @@ export default {
     ],
   },
   foot: { privacy: 'Confidentialité', terms: 'Conditions d’utilisation', impressum: 'Mentions légales', other: 'English' },
-  cookie: { text: 'Nous utilisons des cookies et enregistrons la façon dont cette page est utilisée (appuis et défilement) pour améliorer le site et voir quelles publicités amènent des visiteurs. Aucun nom ni contact n’est collecté.', yes: 'OK', no: 'Non, merci' },
+  cookie: { text: 'Nous utilisons des cookies et enregistrons la façon dont cette page est utilisée (appuis et défilement) pour améliorer le site et voir quelles publicités amènent des visiteurs. Aucun nom ni coordonnée n’est collecté.', yes: 'OK', no: 'Non, merci' },
 };

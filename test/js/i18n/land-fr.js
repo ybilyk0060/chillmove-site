@@ -25,7 +25,7 @@ export default {
   how: [
     ['Vous fixez la limite', 'Un temps de base pour chaque jour de la semaine et les applis qui se ferment ensuite. Quand le temps est écoulé, c’est l’appli qui le dit. Pas vous.'],
     ['Votre enfant a sa réserve', '{allowance} Chilliki par semaine, sans condition. Votre enfant décide à quoi les dépenser : une récompense de votre liste, un objectif pour toute la famille ou du temps en plus.'],
-    ['Bouger la remplit', 'Une mission du jour devant la caméra, ou une tâche de votre part, ajoute +{perAction} Chilliki. Le temps de base n’en dépend pas.'],
+    ['Bouger remplit la réserve', 'Une mission du jour devant la caméra, ou une tâche de votre part, ajoute +{perAction} Chilliki. Le temps de base n’en dépend pas.'],
   ],
   plansH: 'Chill Move Family : des conditions claires',
   plans: {
@@ -67,9 +67,9 @@ export default {
       { t: 'Combien de temps d’écran un jour d’école ordinaire ?', a: ['Moins d’1 heure', '1 à 2 heures', '2 à 4 heures', 'Plus de 4 heures'] },
       { t: 'À quoi passe la plus grande partie de ce temps ?', a: ['Vidéos (YouTube, TikTok)', 'Jeux', 'Messages et réseaux sociaux', 'Un peu de tout'] },
       { t: 'Quand est-ce le plus dur de lâcher l’écran ?', a: ['Le matin avant l’école', 'Après l’école', 'Le soir avant de dormir', 'Le week-end'] },
-      { t: 'Que se passe-t-il quand vous dites « c’est fini » ?', a: ['Le téléphone est posé', 'Il demande encore cinq minutes', 'On finit par en discuter', 'Ça finit en dispute'] },
+      { t: 'Que se passe-t-il quand vous dites « c’est fini » ?', a: ['Il pose le téléphone', 'Il demande encore cinq minutes', 'On finit par en discuter', 'Ça finit en dispute'] },
       { t: 'Qu’avez-vous déjà essayé ?', a: ['Rien encore', 'Les limites intégrées (Temps d’écran, Family Link)', 'Une autre appli de contrôle parental', 'Seulement des règles et des discussions'] },
-      { t: 'Combien votre enfant bouge-t-il un jour ordinaire ?', a: ['Beaucoup : sport ou jeux dehors', 'Assez', 'Peu', 'Presque pas'] },
+      { t: 'Votre enfant bouge-t-il beaucoup un jour ordinaire ?', a: ['Beaucoup : sport ou jeux dehors', 'Assez', 'Peu', 'Presque pas'] },
       { t: 'Combien d’enfants utilisent des écrans chez vous ?', a: ['Un', 'Deux', 'Trois ou plus'] },
       { t: 'Qu’est-ce qui compte le plus pour vous ?', a: ['Moins de disputes et de cris', 'Que mon enfant bouge plus', 'Que mon enfant gère son temps sans moi', 'Que mon enfant apprenne à choisir et à économiser'] },
       { t: 'Quand aimeriez-vous que ça change ?', a: ['Cette semaine', 'Dans les prochaines semaines', 'Je me renseigne simplement'] },
@@ -82,21 +82,21 @@ export default {
     hours: '{h} h',
     hoursMin: '{h} h {m} min',
     rStop: [
-      'S’arrêter marche déjà. L’appli garde les règles stables.',
+      'S’arrêter, ça se passe déjà bien. Avec l’appli, les règles ne bougent pas.',
       'Plus de marchandage pour « encore cinq minutes » : l’appli annonce la fin.',
       'Plus de débat avec vous : la limite est fixée, et l’appli le dit.',
-      'C’est l’appli qui dit « ça suffit », pas vous. Plus personne contre qui se disputer.',
+      'C’est l’appli qui dit « ça suffit », pas vous. Plus personne avec qui se disputer.',
     ],
     rTried: [
       'Vous pouvez commencer ce soir : la limite, les applis à fermer, le téléphone de l’enfant par QR code.',
       'Les limites intégrées ferment les applis. Avec Chill Move, votre enfant a aussi une réserve et décide à quoi elle sert.',
       'Plus qu’un blocage : votre enfant a une réserve et décide à quoi elle sert.',
-      'Vos règles restent. L’appli les tient chaque jour, pour que vous n’ayez pas à le faire.',
+      'Vos règles restent. L’appli les fait respecter chaque jour, pour que vous n’ayez pas à le faire.',
     ],
     rDevice: [
       'Fonctionne sur l’iPhone ou l’iPad de votre enfant (iOS {v} ou plus récent).',
       'Fonctionne sur le téléphone ou la tablette Android de votre enfant.',
-      'Idéal sur un appareil à l’enfant ; une tablette familiale peut l’être.',
+      'Idéal sur un appareil qui appartient à l’enfant ; une tablette familiale convient aussi.',
       'Installez-la avec le premier appareil : les règles sont là dès le premier jour.',
     ],
     rContent: [
@@ -108,8 +108,8 @@ export default {
     rActive: [
       'Déjà actif ? Les missions du jour en font des Chilliki.',
       'Une courte mission du jour ajoute du mouvement et des Chilliki.',
-      'Les missions du jour commencent petit : quelques minutes de mouvement pour des Chilliki.',
-      'Les missions du jour commencent petit : quelques minutes de mouvement pour des Chilliki.',
+      'Les missions du jour commencent en douceur : quelques minutes de mouvement pour des Chilliki.',
+      'Les missions du jour commencent en douceur : quelques minutes de mouvement pour des Chilliki.',
     ],
     rKids: 'Chill Move Family couvre jusqu’à deux enfants.',
     note: 'Vous pouvez changer chaque nombre dans l’appli.',
@@ -119,7 +119,7 @@ export default {
     code: {
       h: 'Votre cadeau : {codeDays} jours gratuits',
       body: 'Code {code} pour l’offre mensuelle. Utilisez-le avant de lancer un essai dans l’appli.',
-      bodyPlan: { year: 'Code {code} pour l’offre annuelle. Utilisez-le avant de lancer un essai dans l’appli.', commit: 'Code {code} pour l’offre «\u202f12 mois, payés chaque mois\u202f» sur iPhone. Utilisez-le avant de lancer un essai dans l’appli.' },
+      bodyPlan: { year: 'Code {code} pour l’offre annuelle. Utilisez-le avant de lancer un essai dans l’appli.', commit: 'Code {code} pour l’offre «\u202f12 mois, payés mensuellement\u202f» sur iPhone. Utilisez-le avant de lancer un essai dans l’appli.' },
       ios: 'Utiliser dans l’App Store',
       android: 'Utiliser sur Google Play',
       copy: 'Copier le code',
@@ -128,5 +128,5 @@ export default {
     },
   },
   foot: { privacy: 'Confidentialité', terms: 'Conditions', impressum: 'Mentions légales' },
-  cookie: { text: 'Nous utilisons des cookies et enregistrons l’usage de cette page (touches et défilement) pour améliorer le site et voir quelles publicités amènent des visiteurs. Aucun nom ni contact n’est collecté.', yes: 'OK', no: 'Non merci' },
+  cookie: { text: 'Nous utilisons des cookies et enregistrons l’usage de cette page (appuis et défilement) pour améliorer le site et voir quelles publicités amènent des visiteurs. Aucun nom ni coordonnée n’est collecté.', yes: 'OK', no: 'Non merci' },
 };

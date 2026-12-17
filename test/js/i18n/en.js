@@ -6,7 +6,7 @@ export default {
     sub: 'Answer {n} questions about your family and get:',
     gets: ['Your family’s profile', 'A plan for the first week', 'What to say instead of “no”'],
     says: [
-      { kid: 'Five more minutes!', app: 'Time’s up for today. You have 60 Chilliki: your call what for.' },
+      { kid: 'Five more minutes!', app: 'Time’s up for today. You have 60 Chilliki: you decide what to spend them on.' },
       { kid: 'Buy it! Please!', app: 'Ice cream is 40 Chilliki. You have 60.' },
       { kid: 'I’ll tidy up later!', app: 'Tidy the room: +10 Chilliki.' },
     ],
@@ -44,7 +44,7 @@ export default {
     steps: [
       { t: 'A weekly allowance arrives', d: '{allowance} Chilliki, no conditions. They belong to your child, who decides how to spend them.' },
       { t: 'The rest is earned', d: 'The mission of the day with the camera, or a task from you, earns +{perAction} Chilliki, up to {perDay} times a day.' },
-      { t: 'Spend or save', d: 'A reward from your list, one goal for the whole family, or extra time on top of main time, {block} min at a time. You can switch the swap for minutes off.' },
+      { t: 'Spend or save', d: 'A reward from your list, one goal for the whole family, or extra time on top of main time, {block} min at a time. You can turn off swapping Chilliki for minutes.' },
     ],
     spendSmall: 'A reward from your list, or one goal for the whole family. For ages 4–6, Chilliki cannot be swapped for minutes.',
     note: 'The price is known in advance and the choice is your child’s. You don’t have to decide and explain every time.',
@@ -111,7 +111,7 @@ export default {
     whyH: 'What you get out of it',
     why: [
       'You no longer have to decide “yes” or “no” every time. The rules you set once do that.',
-      'Your child gets to practice choosing: spend now or save for more.',
+      'Your child gets to practise choosing: spend now or save for more.',
       'Movement and chores become a way to get more, not a reason for an argument.',
       'Main time does not depend on Chilliki. It can’t be taken away and doesn’t have to be earned.',
     ],
@@ -149,7 +149,7 @@ export default {
     web: { title: 'Cheaper on the website: {webYear} a year', cta: 'Start on the website', note: 'Free trial: {webDays} days, then {webYear} a year. After paying you get a link: open it on the phone where Chill Move is installed.' },
     code: {
       chip: '{codeDays} days free',
-      h: 'A gift for taking the test',
+      h: 'A gift for taking the quiz',
       body: '{codeDays} days of Chill Move Family instead of {days}. Redeem the code before you start a free trial in the app.',
       ios: 'Redeem the code in the App Store',
       android: 'Redeem the code on Google Play',
@@ -160,7 +160,7 @@ export default {
     },
     faqH: 'Questions',
     faq: [
-      { q: 'Are Chilliki money?', a: 'No. They cannot be bought, and the app never turns them into money. You promise the rewards and give them yourself. If you like, set your own rate for pocket money (for example 50 Chilliki = 1 euro): the app only records the exchange, the money you hand over yourself. Pocket money is part of Family.' },
+      { q: 'Are Chilliki money?', a: 'No. They cannot be bought, and the app never turns them into money. You promise the rewards and give them yourself. If you like, set your own rate for pocket money (for example 50 Chilliki = 1 euro): the app only records the exchange; you hand over the money yourself. Pocket money is part of Family.' },
       { q: 'What if my child doesn’t do the missions or tasks?', a: 'Your child still gets main time and the weekly allowance. Missions and tasks only add to them.' },
       { q: 'How do I cancel?', a: 'In your App Store or Google Play settings. If you cancel before the trial ends, nothing is charged. In the plan “12 months, paid monthly” cancelling takes effect after the 12th payment.' },
       { q: 'Does it need the camera? Where does the video go?', a: 'The camera counts reps on the phone. Video never leaves the phone and is not saved.' },

@@ -14,7 +14,7 @@ a{color:var(--cm-blue-strong);text-decoration:none}
 .screen{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .pad{padding:16px 16px 0;flex:1;display:flex;flex-direction:column}
 .foot{padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}
 .brand img{border-radius:8px}
 h1{font-size:30px;line-height:1.06;font-weight:600;margin-top:18px}
 h2{font-size:24px;line-height:1.1;font-weight:600;margin-top:18px}
@@ -26,8 +26,9 @@ h3{font-size:18px;line-height:1.14;font-weight:600}
 .small{font-size:13px;line-height:1.55;color:var(--cm-body);text-align:center;margin-top:8px}
 .tiny{font-size:12px;line-height:1.55;color:var(--cm-gray);text-align:center;margin-top:4px}
 .note{font-size:13px;color:var(--cm-body);background:var(--cm-blue-tint);border-radius:12px;padding:10px 12px;margin-top:12px}
-.links{font-size:12px;color:var(--cm-gray);text-align:center;margin-top:10px}
-.links a{color:var(--cm-gray)}
+.links{font-size:0;color:var(--cm-gray);text-align:center;margin-top:10px}
+.links a{color:var(--cm-gray);display:inline-block;padding:15px 4px;min-width:44px;text-align:center;font-size:12px;margin:0 5px}
+.legal>p.small a{display:inline-block;padding:14px 3px;min-width:44px;text-align:center}
 .btn{display:block;width:100%;min-height:56px;border-radius:16px;background:var(--cm-blue);color:#fff;font-weight:600;font-size:16px;line-height:1.2;padding:18px 16px;text-align:center;margin-top:10px}
 .btn:active{opacity:.85}
 .btn.soon{background:var(--cm-stroke);color:var(--cm-body)}
@@ -74,7 +75,7 @@ h3{font-size:18px;line-height:1.14;font-weight:600}
 @keyframes spin{to{transform:rotate(360deg)}}
 .cookie{position:fixed;left:8px;right:8px;top:8px;z-index:5;background:var(--cm-surface);border:1px solid var(--cm-stroke);border-radius:14px;padding:10px 12px;font-size:12px;display:flex;gap:8px;align-items:center;max-width:464px;margin:0 auto}
 .cookie p{flex:1;color:var(--cm-body)}
-.cookie button{font-weight:600;color:var(--cm-blue-strong);padding:8px}
+.cookie button{font-weight:600;color:var(--cm-blue-strong);padding:8px 10px;min-height:44px;min-width:44px}
 .cookie .ghost{color:var(--cm-gray)}
 .legal{max-width:640px;margin:0 auto;padding:16px}
 .legal h2{font-size:18px}.legal p,.legal li{color:var(--cm-body);margin-top:8px}

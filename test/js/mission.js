@@ -8,8 +8,9 @@
 //   a sketch of turning a child's share into money on the website (nothing is connected).
 // home/mission.build.mjs makes mission.html out of home/index.html and this file, so the page follows
 // the home page by itself. A preview: not linked from anywhere, not indexed.
-// Nothing here is said as already there: the «Coming soon» and «Sketch» chips say what each
-// block is. The names of the mode are the app's own (app/lib/l10n: lifeParTitle, lifeSalary, …).
+// Until the stores have the share and the mode (js/features.js: FEATURES.life) nothing here is said as
+// already there: the «Coming soon» and «Sketch» chips say what each block is. Since 17.12.2026 the home page
+// shows the share and the mode too (blocks().give and .life); the mission and the sketch stay here. The names of the mode are the app's own (app/lib/l10n: lifeParTitle, lifeSalary, …).
 // Russian (owner 17.12.2026, as in the app): in no list; a device set to Russian gets it by itself.
 
 const NB = ' '; // French: before : ; ? ! and inside « »
@@ -22,16 +23,17 @@ export const TEXT = {
       lead: 'Our task is to help you raise an independent child: one who makes their own decisions, sets priorities and gets ready for grown-up life. With Chill Move they practise it every week, starting with screen time.',
       valuesH: 'What we help grow',
       values: [
-        ['Self-discipline', 'Their own time and their own Chilliki. When and on what is your child’s decision, with no daily negotiating.'],
+        ['Self-discipline', 'Their own time and their own Chilliki. When to use them and what to spend them on is your child’s decision, with no daily negotiating.'],
         ['Discipline', 'The same rules every day. When time is up, it is up: the app says so, calmly.'],
         ['Order', 'Chores without bargaining: you set a task once, your child does it and marks it done.'],
         ['Kindness', 'Good deeds the whole family does together. Soon: a share of the Chilliki for those who need help.'],
       ],
+      kindLive: 'Good deeds the whole family does together, and a share of the Chilliki for those who need help.',
     },
     life: {
-      chip: 'Coming soon · from age 8',
+      chip: 'Coming soon · from age 8', chipLive: 'From age 8',
       h: 'Grown-up life, in Chilliki',
-      lead: 'From age 8 the Chilliki of the week become pay. First what has to be paid, then the wishes: the way grown-ups do it.',
+      lead: 'From age 8 the Chilliki of the week become pay. First what has to be paid, then the wishes: the way grown-ups do it. These are first lessons in handling what you have earned.',
       week: 'My week', salary: 'Weekly pay', room: 'My room', tax: 'Family tax', share: 'Giving share', paid: 'Paid', given: 'Given', left: 'Left for wishes:',
       points: [
         ['Pay, not a gift', 'Your child manages the Chilliki of the week alone. Nobody says what to spend them on.'],
@@ -44,7 +46,7 @@ export const TEXT = {
     give: {
       chip: 'Giving share',
       h: 'We teach children to share with those who need help',
-      lead: 'Every child has a giving share from the start: a tenth of the week’s Chilliki, or more if you wish. Whom to help is your child’s choice. We picked four directions; the first is sport for children who could not take it up otherwise.',
+      lead: 'Every child has a giving share from the start: a tenth of the week’s Chilliki, or more if you wish. Whom to help is your child’s choice. We picked four causes; the first is sport for children who could not take it up otherwise.',
       causes: [['Children: sport', 'Training, equipment and competitions for children from low-income large families and children’s homes.'], ['Animals', 'Shelters and zoos'], ['Older people', 'Those who need a hand'], ['Sakura trees', 'We chose one tree: the sakura, the Japanese cherry. This share will go only to planting them.']],
     },
     pay: {
@@ -55,9 +57,11 @@ export const TEXT = {
       whom: 'Whom to help', sum: 'How much', btn: 'Soon',
       note: 'This is a sketch: payment is not connected and nothing is charged. Donations are never paid inside the app.',
     },
+    soon: 'Coming soon',
+    faqSoon: 'Both are coming in one of the next versions.',
     faq: [
-      { q: 'From what age is “Grown-up life”?', a: 'From age 8, and you switch it on yourself for each child. The giving share is for every child, at any age. Both are coming in one of the next versions.' },
-      { q: 'Does the app collect donations?', a: 'No. Nothing is paid for donations inside the app, and a child never sees a payment screen. Real help is decided and paid for by a parent, outside the app.' },
+      { q: 'From what age is “Grown-up life”?', a: 'From age 8, and you switch it on yourself for each child. The giving share is for every child, at any age.' },
+      { q: 'Does the app collect donations?', a: 'No. No donations are paid inside the app, and a child never sees a payment screen. Real help is decided and paid for by a parent, outside the app.' },
     ],
   },
   de: {
@@ -70,38 +74,41 @@ export const TEXT = {
         ['Selbstdisziplin', 'Eigene Zeit und eigene Chilliki. Wann und wofür, entscheidet Ihr Kind selbst, ohne tägliches Verhandeln.'],
         ['Disziplin', 'Jeden Tag dieselben Regeln. Ist die Zeit um, dann ist sie um: Das sagt die App, ganz ruhig.'],
         ['Ordnung', 'Aufgaben im Haushalt ohne Feilschen: Sie legen eine Aufgabe einmal fest, Ihr Kind erledigt sie und hakt sie ab.'],
-        ['Hilfsbereitschaft', 'Gute Taten, die die ganze Familie gemeinsam macht. Bald: ein Teil der Chilliki für alle, die Hilfe brauchen.'],
+        ['Hilfsbereitschaft', 'Gute Taten der ganzen Familie. Bald: ein Teil der Chilliki für alle, die Hilfe brauchen.'],
       ],
+      kindLive: 'Gute Taten der ganzen Familie und ein Teil der Chilliki für alle, die Hilfe brauchen.',
     },
     life: {
-      chip: 'Bald · ab 8 Jahren',
+      chip: 'Bald · ab 8 Jahren', chipLive: 'Ab 8 Jahren',
       h: 'Leben wie die Großen, in Chilliki',
-      lead: 'Ab 8 Jahren werden die Chilliki der Woche zum Wochenlohn. Erst das, was bezahlt werden muss, dann die Wünsche: so wie bei den Großen.',
+      lead: 'Ab 8 Jahren werden die Chilliki der Woche zum Wochenlohn. Erst das, was bezahlt werden muss, dann die Wünsche: so wie bei den Großen. Das sind erste Lektionen im Umgang mit dem, was man verdient hat.',
       week: 'Meine Woche', salary: 'Wochenlohn', room: 'Mein Zimmer', tax: 'Familiensteuer', share: 'Anteil fürs Gute', paid: 'Bezahlt', given: 'Gegeben', left: 'Bleibt für Wünsche:',
       points: [
         ['Ein Lohn, kein Geschenk', 'Über die Chilliki der Woche verfügt Ihr Kind selbst. Niemand sagt ihm, wofür es sie ausgibt.'],
         ['Zuerst das Zimmer', 'Ein kleiner, symbolischer Betrag für das eigene Zimmer. Ohne Schulden und ohne Strafen: Es ist Übung, kein Druck.'],
-        ['Eine Steuer für die Familie', 'Ein Zehntel geht an etwas, das die ganze Familie teilt. Wofür, entscheiden Sie gemeinsam.'],
-        ['Taschengeld, wenn Sie möchten', 'Chilliki lassen sich in Taschengeld tauschen. Kurs und Entscheidung liegen bei Ihnen.'],
+        ['Eine Steuer für die Familie', 'Ein Zehntel geht an etwas Gemeinsames für die ganze Familie. Wofür, entscheiden Sie zusammen.'],
+        ['Taschengeld, wenn Sie möchten', 'Chilliki lassen sich gegen Taschengeld tauschen. Kurs und Entscheidung liegen bei Ihnen.'],
       ],
       note: 'Sie schalten es selbst für jedes Kind ein. Kinder unter 8 Jahren sehen es nie.',
     },
     give: {
       chip: 'Anteil fürs Gute',
       h: 'Wir bringen Kindern bei, mit denen zu teilen, die Hilfe brauchen',
-      lead: 'Jedes Kind hat von Anfang an einen Anteil fürs Gute: ein Zehntel der Chilliki der Woche, auf Wunsch mehr. Wem geholfen wird, wählt Ihr Kind selbst. Wir haben vier Richtungen gewählt; die erste ist Sport für Kinder, die ihn sich sonst nicht leisten könnten.',
+      lead: 'Jedes Kind hat von Anfang an einen Anteil fürs Gute: ein Zehntel der Chilliki der Woche, auf Wunsch mehr. Wem geholfen wird, wählt Ihr Kind selbst. Wir haben vier Bereiche ausgewählt; der erste ist Sport für Kinder, die ihn sich sonst nicht leisten könnten.',
       causes: [['Kinder: Sport', 'Training, Ausrüstung und Wettkämpfe für Kinder aus kinderreichen Familien mit wenig Geld und aus Kinderheimen.'], ['Tiere', 'Tierheime und Zoos'], ['Ältere Menschen', 'Wer allein nicht zurechtkommt'], ['Sakura-Bäume', 'Wir haben uns für einen Baum entschieden: die Sakura, die japanische Zierkirsche. Dieser Anteil ist nur für ihre Pflanzung gedacht.']],
     },
     pay: {
       chip: 'Entwurf',
       h: 'Aus Chilliki wird echte Hilfe',
-      lead: 'Ihr Kind gibt in der App einen Anteil. Sie tauschen ihn hier auf der Website in Geld, zu einem Kurs, den Sie selbst festlegen, und es geht an den Zweck, den Ihr Kind gewählt hat.',
+      lead: 'Ihr Kind gibt in der App einen Anteil. Sie wandeln ihn hier auf der Website in Geld um, zu einem Kurs, den Sie selbst festlegen, und das Geld geht an den Zweck, den Ihr Kind gewählt hat.',
       steps: ['Ihr Kind gibt in der App einen Anteil', 'Sie zahlen hier auf der Website, per Karte', 'Wir veröffentlichen, wohin das Geld ging'],
       whom: 'Wofür', sum: 'Wie viel', btn: 'Bald',
-      note: 'Das ist ein Entwurf: Die Zahlung ist nicht angeschlossen, es wird nichts abgebucht. Spenden werden nie in der App bezahlt.',
+      note: 'Das ist ein Entwurf: Die Bezahlfunktion ist nicht eingerichtet, es wird nichts abgebucht. Spenden werden nie in der App bezahlt.',
     },
+    soon: 'Bald',
+    faqSoon: 'Beides kommt in einer der nächsten Versionen.',
     faq: [
-      { q: 'Ab welchem Alter gibt es „Leben wie die Großen“?', a: 'Ab 8 Jahren, und Sie schalten es selbst für jedes Kind ein. Den Anteil fürs Gute hat jedes Kind, in jedem Alter. Beides kommt in einer der nächsten Versionen.' },
+      { q: 'Ab welchem Alter gibt es „Leben wie die Großen“?', a: 'Ab 8 Jahren, und Sie schalten es selbst für jedes Kind ein. Den Anteil fürs Gute hat jedes Kind, in jedem Alter.' },
       { q: 'Sammelt die App Spenden?', a: 'Nein. In der App wird nichts für Spenden bezahlt, und ein Kind sieht nie einen Bezahlbildschirm. Über echte Hilfe entscheidet ein Elternteil und bezahlt sie außerhalb der App.' },
     ],
   },
@@ -109,19 +116,20 @@ export const TEXT = {
     mission: {
       kicker: 'Наша місія',
       h: 'Мета більша, ніж екранний час',
-      lead: 'Наше завдання — допомогти вам виростити самостійну дитину: вона сама ухвалює рішення, розставляє пріоритети й готується до дорослого життя. У Chill Move вона тренує це щотижня, і починає з екранного часу.',
+      lead: 'Наше завдання — допомогти вам виростити самостійну дитину: вона сама ухвалює рішення, розставляє пріоритети й готується до дорослого життя. У Chill Move вона тренує це щотижня, починаючи з екранного часу.',
       valuesH: 'Що ми вирощуємо',
       values: [
         ['Самодисципліна', 'Власний час і власні чіліки. Коли й на що їх витратити, дитина вирішує сама, без щоденних умовлянь.'],
         ['Дисципліна', 'Правила однакові щодня. Час вийшов — отже, вийшов: про це спокійно каже застосунок.'],
-        ['Порядок', 'Хатні справи без торгу: ви один раз даєте завдання, дитина виконує й відмічає.'],
+        ['Порядок', 'Хатні справи без торгу: ви один раз даєте завдання, дитина виконує й позначає, що зробила.'],
         ['Доброта', 'Добрі справи всією родиною. Скоро: частка чіліків тим, кому потрібна допомога.'],
       ],
+      kindLive: 'Добрі справи всією родиною і частка чіліків тим, кому потрібна допомога.',
     },
     life: {
-      chip: 'Скоро · з 8 років',
+      chip: 'Скоро · з 8 років', chipLive: 'З 8 років',
       h: 'Доросле життя в чіліках',
-      lead: 'З 8 років чіліки за тиждень стають зарплатою. Спочатку обов’язкове, потім бажання: як у дорослих.',
+      lead: 'З 8 років чіліки за тиждень стають зарплатою. Спочатку обов’язкове, потім бажання: як у дорослих. Це перші уроки поводження із заробленим.',
       week: 'Мій тиждень', salary: 'Зарплата за тиждень', room: 'Моя кімната', tax: 'Податок сім’ї', share: 'Частка добра', paid: 'Сплачено', given: 'Віддано', left: 'На бажання лишається:',
       points: [
         ['Зарплата, а не подарунок', 'Чіліками за тиждень дитина розпоряджається сама. Ніхто не каже, на що їх витрачати.'],
@@ -145,9 +153,11 @@ export const TEXT = {
       whom: 'Кому допомогти', sum: 'Скільки', btn: 'Скоро',
       note: 'Це начерк: оплату не підключено, нічого не списується. У застосунку пожертви не оплачуються.',
     },
+    soon: 'Скоро',
+    faqSoon: 'І те, і те з’явиться в одній із наступних версій.',
     faq: [
-      { q: 'З якого віку «Доросле життя»?', a: 'З 8 років, і вмикаєте його ви самі для кожної дитини. Частка добра є в кожної дитини, у будь-якому віці. І те, і те з’явиться в одній із наступних версій.' },
-      { q: 'Застосунок збирає пожертви?', a: 'Ні. У застосунку немає оплати пожертв, і дитина не бачить екранів оплати. Справжню допомогу вирішує й оплачує хтось із батьків, поза застосунком.' },
+      { q: 'З якого віку «Доросле життя»?', a: 'З 8 років, і вмикаєте його ви самі для кожної дитини. Частка добра є в кожної дитини, у будь-якому віці.' },
+      { q: 'Застосунок збирає пожертви?', a: 'Ні. У застосунку немає оплати пожертв, і дитина не бачить екранів оплати. Рішення про справжню допомогу ухвалює хтось із батьків; він і платить, поза застосунком.' },
     ],
   },
   fr: {
@@ -162,16 +172,17 @@ export const TEXT = {
         ['Ordre', `Les tâches de la maison sans marchandage${NB}: vous donnez une tâche une fois, votre enfant la fait et la coche.`],
         ['Gentillesse', `De bonnes actions faites en famille. Bientôt${NB}: une part des Chilliki pour ceux qui ont besoin d’aide.`],
       ],
+      kindLive: 'De bonnes actions faites en famille, et une part des Chilliki pour ceux qui ont besoin d’aide.',
     },
     life: {
-      chip: 'Bientôt · dès 8 ans',
+      chip: 'Bientôt · dès 8 ans', chipLive: 'Dès 8 ans',
       h: 'La vie de grand, en Chilliki',
-      lead: `Dès 8 ans, les Chilliki de la semaine deviennent une paie. D’abord ce qu’il faut payer, ensuite les envies${NB}: comme chez les grands.`,
+      lead: `Dès 8 ans, les Chilliki de la semaine deviennent une paie. D’abord ce qu’il faut payer, ensuite les envies${NB}: comme chez les grands. Ce sont les premières leçons pour gérer ce que l’on a gagné.`,
       week: 'Ma semaine', salary: 'Paie de la semaine', room: 'Ma chambre', tax: 'Impôt de la famille', share: 'Part solidaire', paid: 'Payé', given: 'Donné', left: `Reste pour les envies${NB}:`,
       points: [
         ['Une paie, pas un cadeau', 'Votre enfant gère seul les Chilliki de la semaine. Personne ne lui dit à quoi les dépenser.'],
         ['La chambre d’abord', `Un petit paiement symbolique pour sa chambre. Sans dette ni punition${NB}: c’est un entraînement, pas une pression.`],
-        ['Un impôt pour la famille', 'Un dixième va à un projet commun de la famille. À quoi, vous le décidez ensemble.'],
+        ['Un impôt pour la famille', 'Un dixième va à un projet commun de la famille. À quoi il sert, vous le décidez ensemble.'],
         ['De l’argent de poche, si vous le souhaitez', 'Les Chilliki peuvent s’échanger contre de l’argent de poche. Le taux et la décision vous appartiennent.'],
       ],
       note: 'Vous l’activez vous-même pour chaque enfant. Les enfants de moins de 8 ans ne le voient jamais.',
@@ -179,7 +190,7 @@ export const TEXT = {
     give: {
       chip: 'Part solidaire',
       h: 'Nous apprenons aux enfants à partager avec ceux qui ont besoin d’aide',
-      lead: `Chaque enfant a une part solidaire dès le début${NB}: un dixième des Chilliki de la semaine, ou plus si vous le souhaitez. Votre enfant choisit qui aider. Nous avons retenu quatre directions${NB}; la première${NB}: le sport pour les enfants qui n’y auraient pas accès autrement.`,
+      lead: `Chaque enfant a une part solidaire dès le début${NB}: un dixième des Chilliki de la semaine, ou plus si vous le souhaitez. Votre enfant choisit qui aider. Nous avons retenu quatre causes${NB}; la première${NB}: le sport pour les enfants qui n’y auraient pas accès autrement.`,
       causes: [[`Les enfants${NB}: le sport`, 'Entraînements, équipement et compétitions pour les enfants de familles nombreuses à revenus modestes et de foyers d’enfants.'], ['Les animaux', 'Refuges et zoos'], ['Les personnes âgées', 'Celles qui ont besoin d’aide'], ['Les sakuras', `Nous avons choisi un seul arbre${NB}: le sakura, le cerisier du Japon. Cette part servira uniquement à en planter.`]],
     },
     pay: {
@@ -188,10 +199,12 @@ export const TEXT = {
       lead: 'Votre enfant donne une part dans l’appli. Vous l’échangez contre de l’argent ici, sur le site, au taux que vous fixez vous-même, et il va à la cause choisie par votre enfant.',
       steps: ['Votre enfant donne une part dans l’appli', 'Vous payez ici, sur le site, par carte', 'Nous publions où l’argent est allé'],
       whom: 'Qui aider', sum: 'Combien', btn: 'Bientôt',
-      note: `Ceci est une ébauche${NB}: le paiement n’est pas branché, rien n’est débité. Les dons ne sont jamais payés dans l’appli.`,
+      note: `Ceci est une ébauche${NB}: le paiement n’est pas activé, rien n’est débité. Les dons ne sont jamais payés dans l’appli.`,
     },
+    soon: 'Bientôt',
+    faqSoon: 'Les deux arrivent dans l’une des prochaines versions.',
     faq: [
-      { q: `À partir de quel âge, «${NB}La vie de grand${NB}»${NB}?`, a: 'Dès 8 ans, et vous l’activez vous-même pour chaque enfant. La part solidaire est pour chaque enfant, à tout âge. Les deux arrivent dans l’une des prochaines versions.' },
+      { q: `À partir de quel âge, «${NB}La vie de grand${NB}»${NB}?`, a: 'Dès 8 ans, et vous l’activez vous-même pour chaque enfant. La part solidaire est pour chaque enfant, à tout âge.' },
       { q: `L’appli collecte-t-elle des dons${NB}?`, a: 'Non. Rien n’est payé pour des dons dans l’appli, et un enfant ne voit jamais d’écran de paiement. L’aide réelle est décidée et payée par un parent, en dehors de l’appli.' },
     ],
   },
@@ -199,7 +212,7 @@ export const TEXT = {
     mission: {
       kicker: 'Наша миссия',
       h: 'Цель больше, чем экранное время',
-      lead: 'Наша задача — помочь вам вырастить самостоятельного ребёнка: он сам принимает решения, расставляет приоритеты и готовится к взрослой жизни. В Chill Move он тренирует это каждую неделю, и начинает с экранного времени.',
+      lead: 'Наша задача — помочь вам вырастить самостоятельного ребёнка: он сам принимает решения, расставляет приоритеты и готовится к взрослой жизни. В Chill Move он тренирует это каждую неделю, начиная с экранного времени.',
       valuesH: 'Что мы выращиваем',
       values: [
         ['Самодисциплина', 'Своё время и свои чилики. Когда и на что их потратить, ребёнок решает сам, без ежедневных уговоров.'],
@@ -207,11 +220,12 @@ export const TEXT = {
         ['Порядок', 'Дела по дому без торга: вы один раз даёте задание, ребёнок делает и отмечает.'],
         ['Доброта', 'Добрые дела всей семьёй. Скоро: доля чиликов тем, кому нужна помощь.'],
       ],
+      kindLive: 'Добрые дела всей семьёй и доля чиликов тем, кому нужна помощь.',
     },
     life: {
-      chip: 'Скоро · с 8 лет',
+      chip: 'Скоро · с 8 лет', chipLive: 'С 8 лет',
       h: 'Взрослая жизнь в чиликах',
-      lead: 'С 8 лет чилики за неделю становятся зарплатой. Сначала обязательное, потом желания: как у взрослых.',
+      lead: 'С 8 лет чилики за неделю становятся зарплатой. Сначала обязательное, потом желания: как у взрослых. Это первые уроки обращения с заработанным.',
       week: 'Моя неделя', salary: 'Зарплата за неделю', room: 'Моя комната', tax: 'Налог семьи', share: 'Доля добра', paid: 'Оплачено', given: 'Отдано', left: 'На желания остаётся:',
       points: [
         ['Зарплата, а не подарок', 'Чиликами за неделю ребёнок распоряжается сам. Никто не говорит, на что их тратить.'],
@@ -235,9 +249,11 @@ export const TEXT = {
       whom: 'Кому помочь', sum: 'Сколько', btn: 'Скоро',
       note: 'Это набросок: оплата не подключена, ничего не списывается. В приложении пожертвования не оплачиваются.',
     },
+    soon: 'Скоро',
+    faqSoon: 'И то, и другое появится в одной из следующих версий.',
     faq: [
-      { q: 'С какого возраста «Взрослая жизнь»?', a: 'С 8 лет, и включаете её вы сами для каждого ребёнка. Доля добра есть у каждого ребёнка, в любом возрасте. И то, и другое появится в одной из следующих версий.' },
-      { q: 'Приложение собирает пожертвования?', a: 'Нет. В приложении нет оплаты пожертвований, и ребёнок не видит экранов оплаты. Настоящую помощь решает и оплачивает родитель, вне приложения.' },
+      { q: 'С какого возраста «Взрослая жизнь»?', a: 'С 8 лет, и включаете её вы сами для каждого ребёнка. Доля добра есть у каждого ребёнка, в любом возрасте.' },
+      { q: 'Приложение собирает пожертвования?', a: 'Нет. В приложении нет оплаты пожертвований, и ребёнок не видит экранов оплаты. Решение о настоящей помощи принимает родитель; он же и платит, вне приложения.' },
     ],
   },
 };
@@ -308,7 +324,7 @@ export const CSS = `
 }`;
 
 // The blocks, built with the home page's own helpers (el, rv, coin, svg) and numbers (vars).
-export function blocks({ el, rv, coin, svg, vars, lang }) {
+export function blocks({ el, rv, coin, svg, vars, lang, live = false }) {
   const M = TEXT[lang] || TEXT.en;
   document.head.append(Object.assign(document.createElement('style'), { textContent: CSS }));
   const head = (chip, t) => [
@@ -323,7 +339,7 @@ export function blocks({ el, rv, coin, svg, vars, lang }) {
   const mission = el('section', { cls: 'sec ms', id: 'mission' },
     head(el('span', { cls: 'eyebrow' }, M.mission.kicker), M.mission),
     rv(el('h3', { cls: 'ms-sub' }, M.mission.valuesH)),
-    cards(M.mission.values, VALUE_ICONS));
+    cards(live ? [...M.mission.values.slice(0, 3), [M.mission.values[3][0], M.mission.kindLive]] : M.mission.values, VALUE_ICONS));
 
   // «My week» as the child sees it in the app: the pay, the room, the tax, the share, what is left.
   const pay0 = Number(vars.allowance), share = shareOf(pay0), tax = taxOf(pay0);
@@ -340,14 +356,14 @@ export function blocks({ el, rv, coin, svg, vars, lang }) {
     row(CAUSE_ICONS[0], M.life.share, share, done(M.life.given)),
     el('div', { cls: 'ms-left' }, M.life.left + ' ' + (pay0 - RENT - tax - share), coin()));
   const life = el('section', { cls: 'sec ms', id: 'life' },
-    head(chip('soon', M.life.chip), M.life),
+    head(chip('soon', live ? M.life.chipLive : M.life.chip), M.life),
     el('div', { cls: 'ms-life' },
       rv(week),
       rv(el('div', { cls: 'ms-pts' }, M.life.points.map(([t, d]) => el('div', { cls: 'ms-pt' }, el('b', {}, t), el('p', {}, d)))))),
     rv(el('p', { cls: 'small' }, M.life.note)));
 
   const give = el('section', { cls: 'sec ms', id: 'give' },
-    head(chip('plan', M.give.chip), M.give),
+    head(chip('plan', live ? M.give.chip : M.soon + ' · ' + M.give.chip), M.give),
     cards(M.give.causes, CAUSE_ICONS, ' ms-first'));
 
   // A sketch of the payment on the website: the choices can be tapped, the button does nothing.
@@ -369,5 +385,7 @@ export function blocks({ el, rv, coin, svg, vars, lang }) {
       el('button', { cls: 'btn', type: 'button', disabled: '' }, M.pay.btn),
       el('p', { cls: 'small' }, M.pay.note))));
 
-  return { mission, life, give, pay, faq: M.faq };
+  // The answer about the age says «in one of the next versions» only until the stores have both.
+  const faq = live ? M.faq : [{ q: M.faq[0].q, a: M.faq[0].a + ' ' + M.faqSoon }, ...M.faq.slice(1)];
+  return { mission, life, give, pay, faq };
 }
