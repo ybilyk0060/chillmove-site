@@ -84,8 +84,9 @@ function buttons(via) {
 
 // ---- pieces ----
 const here = (file, extra = {}) => { const q = passOn(marks, { lang, ...extra }); return file + (q ? '?' + q : ''); };
-const brand = () => el('header', { class: 'top' },
-  el('div', { class: 'brand' }, el('img', { src: img('icon.png'), alt: '', width: 28, height: 28 }), CONFIG.name),
+// Away from the home page the logo is the way back to it (owner 17.12.2026).
+const brand = (home = false) => el('header', { class: 'top' },
+  el(home ? 'a' : 'div', { class: 'brand', ...(home ? { href: here('./') } : {}) }, el('img', { src: img('icon.png'), alt: '', width: 28, height: 28 }), CONFIG.name),
   el('nav', {}, CONFIG.langs.filter((x) => x !== lang).map((x) =>
     el('a', { href: '?' + passOn(marks, { lang: x, pick: '1' }), lang: x }, x === 'uk' ? 'UA' : x.toUpperCase()))));
 
@@ -193,7 +194,7 @@ function keep() {
 function question(i) {
   const t = T.quiz.q[i];
   let locked = false;
-  const main = el('main', { class: 'lp quiz' }, brand(),
+  const main = el('main', { class: 'lp quiz' }, brand(true),
     el('p', { class: 'eyebrow' }, T.quiz.label),
     el('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': QUIZ.length, 'aria-valuenow': i }, el('i', { style: `width:${((i + 1) / QUIZ.length) * 100}%` })),
     el('h1', { class: 'q' }, t.t),
@@ -229,7 +230,7 @@ function result() {
   // At most five short lines; the device line is small print under them.
   const lines = [Q.rStop[timesup], Q.rContent[content], Q.rActive[active], Q.rTried[tried], kids > 0 && Q.rKids].filter(Boolean);
   const rest = below(); // how, sees, plans, faq, end, footer
-  const main = el('main', { class: 'lp' }, brand(),
+  const main = el('main', { class: 'lp' }, brand(true),
     el('section', { class: 'res' },
       el('h1', {}, Q.head[goal]),
       el('div', { class: 'tiles' },
