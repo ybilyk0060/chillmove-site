@@ -117,8 +117,8 @@ function dock(main) {
 // ---- pieces ----
 const here = (file, extra = {}) => { const q = passOn(marks, { lang, ...extra }); return file + (q ? '?' + q : ''); };
 const brand = () => el('header', { class: 'top' },
-  // The logo is the way back to the page the quiz was opened from (owner 17.12.2026).
-  el('a', { class: 'brand', href: here('mission.html'), onclick: () => track('mquiz_home_click') }, el('img', { src: img('icon.png'), alt: '', width: 28, height: 28 }), CONFIG.name),
+  // The logo is the way back to the home page of the site (owner 17.12.2026).
+  el('a', { class: 'brand', href: here('./'), onclick: () => track('mquiz_home_click') }, el('img', { src: img('icon.png'), alt: '', width: 28, height: 28 }), CONFIG.name),
   el('nav', {}, CONFIG.langs.filter((x) => x !== lang).map((x) =>
     el('a', { href: '?' + passOn(marks, { lang: x, pick: '1' }), lang: x }, x === 'uk' ? 'UA' : x.toUpperCase()))));
 const check = () => { const i = el('i', { 'aria-hidden': 'true' }); i.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'; return i; };
