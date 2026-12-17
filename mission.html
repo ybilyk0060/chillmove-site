@@ -390,7 +390,7 @@ const vars = {
 // The campaign tags of the ad travel on to the short quiz (11 questions; the long one stays at /test/)
 // and to the store links. The ad network's click identifier goes into the store link only after consent.
 const marks = readMarks(params);
-const test = 'quiz.html?' + passOn(marks, { lang });
+const test = 'quiz-mission.html?' + passOn(marks, { lang });
 const longTest = 'test/?' + passOn(marks, { lang });
 const storeHref = (s) => storeLink(s, CONFIG, { ...marks, page: 'home', consent: consentGiven(needsConsent, lang) });
 const play = storeHref('android');
@@ -455,7 +455,7 @@ function plansBox() {
     if (!c) { box.append(el('p', { cls: 'small' }, fmt(O.noCode, { t: trialText(vars.monthDays) }))); return; }
     // Owner 13.12.2026: the code itself is given only after the quiz; the quiz reads the plan.
     box.append(el('p', { cls: 'big' }, fmt(O.codeH, { d: c.days })),
-      el('div', { cls: 'acts' }, el('a', { cls: 'btn', href: 'quiz.html?' + passOn(marks, { lang, plan }), onclick: () => track('home_cta_click', { via: 'plan_' + plan }) }, O.cta + ' · ' + O.time)),
+      el('div', { cls: 'acts' }, el('a', { cls: 'btn', href: 'quiz-mission.html?' + passOn(marks, { lang, plan }), onclick: () => track('home_cta_click', { via: 'plan_' + plan }) }, O.cta + ' · ' + O.time)),
       el('p', { cls: 'small' }, fmt(O.codeNote, { t: trialText(vars.days) })));
   }
   cards[0].setAttribute('aria-pressed', 'true');
