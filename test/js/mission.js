@@ -6,10 +6,10 @@
 //   Ukraine, said once in the lead (owner 18.12.2026); the children's cause is sport for children from
 //   low-income families and children who suffered from the war. Once the exchange is out (js/features.js:
 //   FEATURES.giving, on the owner's word) the same cards carry the money collected: the block asks the giving
-//   function (js/give-api.js, action «public») and, when the four causes together have collected more than
-//   nothing, every card shows «collected $…» with a bar (js/give-bars.js) and, where the owner entered it,
-//   «passed on» with its report; one date stands under the cards. Nothing collected, or no answer: the cards
-//   stay as they are, with no number, no bar, no date and no error line. One closing line says how the
+//   function (js/give-api.js, action «public») and, as soon as it answers, every card shows «collected $…»
+//   with a bar (js/give-bars.js; «$0» with an empty track while nothing is collected, owner 18.12.2026) and,
+//   where the owner entered it, «passed on» with its report; one date stands under the cards. No answer: the
+//   cards stay as they are, with no number, no bar, no date and no error line. One closing line says how the
 //   Chilliki turn into money (a parent, from the app, paying on a monobank page) and that Chill Move directs
 //   what is collected itself and publishes the reports: no organisation in between is named or promised, and
 //   nothing is said as already handed over. With the switch off: the cards and the lead only, no closing
@@ -396,11 +396,11 @@ export function blocks({ el, rv, coin, svg, vars, lang, live = false, page = 'ho
         el('p', { cls: 'small' }, M.life.note)))));
 
   // The giving share: the four causes, one card each (icon, name, one line). With the exchange out the block
-  // asks the server once; when the four causes together have collected more than nothing, every card gets
+  // asks the server once; as soon as it answers (zeros too), every card gets
   // «collected $…» (with a goal: «$186.50 of $500»), a bar in the cause's colour (js/give-bars.js: the cause's
   // part of all the money, or of its goal) and, where the owner entered it, «passed on» with its report; one
-  // date goes under the cards. Nothing collected or no answer: the cards stay as they are, with no number, no
-  // bar, no date and no error line.
+  // date goes under the cards. No answer: the cards stay as they are, with no number, no bar, no date and no
+  // error line.
   const cells = M.give.causes.map(([t, d], i) => {
     const sum = el('div', { cls: 'ms-sum' });
     return { sum, card: el('div', { cls: 'ms-cause glass' },
@@ -412,7 +412,9 @@ export function blocks({ el, rv, coin, svg, vars, lang, live = false, page = 'ho
   const load = on && (loadStats || api.publicStats);
   if (load) Promise.resolve().then(load).then((data) => {
     const rows = statRows(data);
-    if (!rows || !rows.some((r) => r.receivedCents > 0)) return;
+    // Owner 18.12.2026: «почему там нет полосы… у каждого направления сколько собрано»: the sums and the bars
+    // show as soon as the server answers, «$0» with an empty track too. No answer: no rows.
+    if (!rows) return;
     const title = (c) => M.give.causes[CAUSE_IDS.indexOf(c)][0];
     const bs = bars(Object.fromEntries(rows.map((r) => [r.id, r.receivedCents])), lang, title, goals || goalsFor(api.demo));
     rows.forEach((r, i) => {
