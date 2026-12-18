@@ -197,6 +197,8 @@ function show() {
   const id = next(ans);
   if (id) return question(id);
   track('mquiz_complete', { answers: encode(ans) }, { once: true });
+  // The home page leads here since 18.12.2026: the same Lead for the ads as the old quiz gave.
+  track('quiz_complete', { answers: encode(ans), quiz: 'mission' }, { once: true });
   result();
   track('mquiz_result', {}, { once: true });
 }

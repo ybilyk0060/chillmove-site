@@ -12,7 +12,7 @@
 export const PAGE_PLAN = {
   home: {
     blocks: ['hero', 'helper', 'how', 'inside', 'choice', 'give', 'life', 'safe', 'price', 'faq', 'missionLink', 'end'],
-    site: 'chill-move-home', quiz: 'quiz.html',
+    site: 'chill-move-home', quiz: 'quiz-mission.html',
   },
   mission: {
     blocks: ['mission', 'give', 'end'],
