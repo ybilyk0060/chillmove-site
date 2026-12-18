@@ -1,0 +1,484 @@
+// The words and the small rules of give.html (owner 17.12.2026, changed 18.12.2026): a parent turns the
+// Chilliki a child gave to a good cause into money. Five languages; Russian is in no list and comes only
+// from a device set to Russian (js/lang.js). The names of the four causes are those of js/mission.js
+// (TEXT[lang].give.causes).
+//
+// House rules of these lines: few words, calm, no pressure (no countdowns, no «only N left», nothing about
+// a child waiting); no percentages; nothing about anybody's money but the parent's own payment. Who takes
+// the payment is NOT named on the page (owner 18.12.2026; monobank's own page shows its merchant); what is
+// collected Chill Move directs itself, first of all in Ukraine: no organisation in between is named
+// or promised, and nothing is said as already handed over. Sums are in US dollars; monobank's page shows
+// hryvnias at the National Bank of Ukraine's official rate, and the page says so before the pay button.
+// German: without the word the owner banned from visible texts. French: a narrow no-break space before
+// : ; ! ? and inside « », the typographic apostrophe.
+
+const NB = '\u202f'; // French
+const SP = '\u00a0'; // between a number and its unit
+
+// How often the page asks the server about a payment, when the «I have paid» link appears, when it stops asking.
+export const POLL_MS = 5000;
+export const LATE_MS = 2 * 60 * 1000;
+export const MAX_MS = 15 * 60 * 1000;
+
+// The signs of the causes are the app's own (app/lib/features/life/domain/life.dart), as in js/mission.js.
+export const ICONS = { kids: '🤸', animals: '🐶', elderly: '👵', trees: '🌸' };
+export const LANG_LABEL = { en: 'EN', de: 'DE', uk: 'UA', fr: 'FR' };
+
+// ---- numbers ----
+const SEP = { en: ',', de: '.', uk: SP, ru: SP, fr: NB };
+const DEC = { en: '.', de: ',', uk: ',', ru: ',', fr: ',' };
+const UNIT = { en: 'UAH', de: 'UAH', fr: 'UAH', uk: 'грн', ru: 'грн' };
+export const fmtInt = (n, lang) => String(Math.floor(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, SEP[lang] ?? SEP.en);
+// A sum from its hundredths; the hundredths are shown only when there are some: «120», «120,50».
+const parts = (minor, lang) => {
+  const k = Math.max(0, Math.round(Number(minor) || 0)), rest = k % 100;
+  return fmtInt((k - rest) / 100, lang) + (rest ? (DEC[lang] ?? DEC.en) + String(rest).padStart(2, '0') : '');
+};
+// Dollars from cents: “$3”, “$3.50”, «$1 240»; German and French put the sign after the number: „3,50 $“.
+// Nothing collected yet reads «$0».
+export const usd = (cents, lang) => (lang === 'de' || lang === 'fr' ? parts(cents, lang) + SP + '$' : '$' + parts(cents, lang));
+// Hryvnias from kopecks, with the unit: «135,77 грн», “135.77 UAH”.
+export const uahText = (kop, lang) => parts(kop, lang) + SP + (UNIT[lang] || UNIT.en);
+const slav = (n, one, few, many) => (n % 10 === 1 && n % 100 !== 11 ? one : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? few : many);
+
+// ---- the small rules ----
+// A code from the app: 8 letters or digits; case, spaces and dashes typed along do not matter.
+export function normCode(raw) {
+  const c = String(raw || '').toUpperCase().replace(/[\s\-–—_.]/g, '');
+  return /^[A-Z0-9]{8}$/.test(c) ? c : null;
+}
+// The one-time token of the link from the app: give.html#t=<token>. Only from the part after '#'.
+export function tokenFromHash(hash) {
+  const m = /(?:^|[#&])t=([^&]+)/.exec(String(hash || ''));
+  if (!m) return null;
+  let t; try { t = decodeURIComponent(m[1]); } catch { return null; }
+  return /^[A-Za-z0-9._~+/=-]{8,2048}$/.test(t) ? t : null;
+}
+// The parent's own amount, in dollars, to the cent («3», «3.5», «3,50»); the answer is in cents.
+export function parseAmount(raw) {
+  const m = /^(\d{1,5})(?:[.,](\d{1,2}))?$/.exec(String(raw ?? '').replace(/[\s\u00a0\u202f$]/g, ''));
+  return m ? Number(m[1]) * 100 + (m[2] ? Number(m[2].padEnd(2, '0')) : 0) : null;
+}
+export const amountOk = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
+// The hints come from the server as sums in cents (5, 10, 25 cents for one of the Chilliki, held inside the
+// limits of a payment). Each gets the rate it stands for; a sum that was held at a limit stands for no rate
+// and says so.
+export const hintRates = (left, amounts, rates, min, max) => amounts.map((sum) => {
+  const rate = rates.find((r) => left * r === sum);
+  return { sum, rate: rate ?? null, edge: rate != null ? null : sum <= min ? 'least' : sum >= max ? 'most' : null };
+});
+// What goes to the server with «I have paid, but there is no confirmation»: plain words for a person to read.
+export function claimNote({ time, amount, comment }) {
+  const clean = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+  // The server keeps 300 characters of a note: the time and the sum come first and always fit.
+  return [`time: ${clean(time, 20) || '?'}`, `amount: ${clean(amount, 30) || '?'}`, clean(comment, 230)].filter(Boolean).join('; ');
+}
+
+// ---- the words ----
+export const TEXT = {
+  en: {
+    title: 'Chill Move: turn the giving share into real help',
+    h: 'Turn the giving share into real help',
+    chiliki: (n) => `${n} Chilliki`,
+    forCause: { kids: 'for children’s sport', animals: 'for helping animals', elderly: 'for helping older people', trees: 'for planting sakura trees' },
+    enter: {
+      lead: 'Your child gives Chilliki to a good cause in the app. Here you can exchange them for money for that cause.',
+      where: 'The app shows an 8-character code: “Chilliki → Giving share”.',
+      label: 'Code from the app', btn: 'Continue',
+      short: 'The code has 8 characters.',
+      bad: 'This code did not work. Check it in the app and type it again.',
+      many: 'Too many attempts. Please wait a minute and try again.',
+      lost: 'If you have paid, the payment will be counted: a line will appear in the history in the app. To continue here, open the link from the app again or type a new code.',
+    },
+    list: {
+      h: 'Chilliki your child gave',
+      lead: 'Choose one cause: one payment goes to one cause.',
+      none: 'There is nothing to exchange right now. When your child gives Chilliki to a good cause, they will show up here.',
+      collected: (sum) => `Collected: ${sum}`,
+    },
+    pick: {
+      h: 'How much to send',
+      rate: (r) => `${r} per Chilliki`,
+      least: 'the smallest sum', most: 'the largest sum',
+      own: 'Your own amount, $',
+      range: (min, max) => `From ${min} to ${max}.`,
+      about: (uah) => `On monobank’s page this is about ${uah}.`,
+      mono: 'You pay on a monobank page: a card from any country, Apple Pay or Google Pay.',
+      where: 'What is collected we direct to this cause ourselves, first of all in Ukraine.',
+      stats: 'How much has been collected',
+      btn: 'Continue',
+    },
+    pay: {
+      h: 'Payment',
+      uah: (sum, rate, one) => `monobank’s page shows the sum in hryvnias: ${sum} (rate of the National Bank of Ukraine: ${rate} for ${one}).`,
+      uahPlain: 'monobank’s page shows the sum in hryvnias, at the official rate of the National Bank of Ukraine.',
+      usd: 'monobank’s page shows the sum in US dollars.',
+      card: 'Your card’s bank converts it into your currency, so the charge may differ slightly.',
+      btn: 'Go to payment',
+      sameTab: 'After paying you return here.',
+      wait: 'Waiting for the bank’s confirmation',
+      waitNote: 'This page updates by itself.',
+      resume: 'Return to the payment page',
+      late: 'I have paid, but there is no confirmation',
+      stopped: 'No confirmation has come yet.',
+      again: 'Check again',
+      gone: 'No confirmation came, and this payment is no longer active. The Chilliki are still here.',
+      failed: 'The bank reports that the payment did not go through. The Chilliki are still here: you can try again.',
+      returned: 'The bank reports that the payment was returned to the card. The Chilliki are still here.',
+      back: 'Back to the causes',
+    },
+    claim: {
+      h: 'We will check by hand',
+      lead: 'Tell us when you paid and how much.',
+      time: 'Time of payment', sum: 'Amount', note: 'Note (optional)', btn: 'Send',
+      ok: 'Thank you. We will check by hand within 2 working days.',
+      okNote: 'If the payment went through, it will be counted, and a line will appear in the history in the app.',
+    },
+    done: {
+      text: (n, sum, cause) => `${n} Chilliki became ${sum} ${cause}. Thank you!`,
+      hist: 'A line will appear in the history in the app.',
+      more: 'Exchange more',
+      close: 'You can close this page.',
+    },
+    err: {
+      expiredH: 'This link has expired',
+      expired: 'In the app, open “Chilliki → Giving share” and tap “Turn into real help” again. Or type a new code here.',
+      expiredPaid: 'If you have already paid, there is no need to pay again.',
+      offH: 'The exchange is switched off for now',
+      off: 'The Chilliki stay where they are. Please look in later.',
+      notReady: 'Payments are not open yet, so nothing can be exchanged for now. The Chilliki stay where they are.',
+      payOff: 'The payment page is not available right now. Please try again a little later. The Chilliki stay where they are.',
+      net: 'We could not reach the server. Check your connection and try again.',
+      intent: 'The payment could not be started. Please try again.',
+      slow: 'Too many attempts. Please try again later.',
+      retry: 'Try again',
+    },
+    loading: 'One moment…',
+    contact: 'Questions',
+    noDemoPay: 'Demo: the bank’s page is not opened.',
+  },
+  de: {
+    title: 'Chill Move: Aus dem Anteil fürs Gute wird echte Hilfe',
+    h: 'Aus dem Anteil fürs Gute wird echte Hilfe',
+    chiliki: (n) => `${n} Chilliki`,
+    forCause: { kids: 'für den Kindersport', animals: 'für Tiere', elderly: 'für ältere Menschen', trees: 'für Sakura-Bäume' },
+    enter: {
+      lead: 'Ihr Kind gibt in der App Chilliki für einen guten Zweck. Hier können Sie daraus Geld für diesen Zweck machen.',
+      where: 'Den Code mit 8 Zeichen zeigt die App: „Chilliki → Anteil fürs Gute“.',
+      label: 'Code aus der App', btn: 'Weiter',
+      short: 'Der Code hat 8 Zeichen.',
+      bad: 'Der Code passt nicht. Bitte prüfen Sie ihn in der App und geben Sie ihn noch einmal ein.',
+      many: 'Zu viele Versuche. Bitte warten Sie eine Minute und versuchen Sie es noch einmal.',
+      lost: 'Wenn Sie bezahlt haben, wird die Zahlung berücksichtigt: Im Verlauf in der App erscheint ein Eintrag. Um hier weiterzumachen, öffnen Sie den Link aus der App noch einmal oder geben Sie einen neuen Code ein.',
+    },
+    list: {
+      h: 'Chilliki, die Ihr Kind gegeben hat',
+      lead: 'Wählen Sie einen Zweck: Eine Zahlung geht an einen Zweck.',
+      none: 'Im Moment gibt es nichts umzuwandeln. Wenn Ihr Kind Chilliki für einen guten Zweck gibt, erscheinen sie hier.',
+      collected: (sum) => `Gesammelt: ${sum}`,
+    },
+    pick: {
+      h: 'Wie viel überweisen',
+      rate: (r) => `${r} pro Chilliki`,
+      least: 'kleinster Betrag', most: 'größter Betrag',
+      own: 'Eigener Betrag, $',
+      range: (min, max) => `Von ${min} bis ${max}.`,
+      about: (uah) => `Auf der Seite von monobank sind das etwa ${uah}.`,
+      mono: 'Sie zahlen auf einer Seite von monobank: Karte aus jedem Land, Apple Pay oder Google Pay.',
+      where: 'Was zusammenkommt, leiten wir selbst an diesen Zweck weiter, in erster Linie in der Ukraine.',
+      stats: 'Wie viel schon gesammelt wurde',
+      btn: 'Weiter',
+    },
+    pay: {
+      h: 'Zahlung',
+      uah: (sum, rate, one) => `Die Seite von monobank zeigt den Betrag in Hrywnja: ${sum} (Kurs der Nationalbank der Ukraine: ${rate} für ${one}).`,
+      uahPlain: 'Die Seite von monobank zeigt den Betrag in Hrywnja, zum offiziellen Kurs der Nationalbank der Ukraine.',
+      usd: 'Die Seite von monobank zeigt den Betrag in US-Dollar.',
+      card: 'Die Bank Ihrer Karte rechnet ihn in Ihre Währung um, die Abbuchung kann etwas abweichen.',
+      btn: 'Zur Zahlung',
+      sameTab: 'Nach der Zahlung kommen Sie hierher zurück.',
+      wait: 'Wir warten auf die Bestätigung der Bank',
+      waitNote: 'Diese Seite aktualisiert sich von selbst.',
+      resume: 'Zurück zur Zahlungsseite',
+      late: 'Ich habe bezahlt, aber es kommt keine Bestätigung',
+      stopped: 'Die Bestätigung ist noch nicht da.',
+      again: 'Noch einmal prüfen',
+      gone: 'Es kam keine Bestätigung, und diese Zahlung gilt nicht mehr. Die Chilliki sind noch da.',
+      failed: 'Die Bank meldet, dass die Zahlung nicht durchgegangen ist. Die Chilliki sind noch da: Sie können es noch einmal versuchen.',
+      returned: 'Die Bank meldet, dass die Zahlung auf die Karte zurückgebucht wurde. Die Chilliki sind noch da.',
+      back: 'Zurück zur Auswahl',
+    },
+    claim: {
+      h: 'Wir prüfen von Hand',
+      lead: 'Schreiben Sie uns, wann und wie viel Sie bezahlt haben.',
+      time: 'Uhrzeit der Zahlung', sum: 'Betrag', note: 'Anmerkung (optional)', btn: 'Senden',
+      ok: 'Danke. Wir prüfen von Hand innerhalb von 2 Werktagen.',
+      okNote: 'Wenn die Zahlung durchgegangen ist, wird sie berücksichtigt, und im Verlauf in der App erscheint ein Eintrag.',
+    },
+    done: {
+      text: (n, sum, cause) => `Aus ${n} Chilliki wurden ${sum} ${cause}. Danke!`,
+      hist: 'Der Eintrag erscheint im Verlauf in der App.',
+      more: 'Weitere umwandeln',
+      close: 'Sie können diese Seite schließen.',
+    },
+    err: {
+      expiredH: 'Der Link ist abgelaufen',
+      expired: 'Öffnen Sie in der App „Chilliki → Anteil fürs Gute“ und tippen Sie noch einmal auf „In echte Hilfe umwandeln“. Oder geben Sie hier einen neuen Code ein.',
+      expiredPaid: 'Wenn Sie schon bezahlt haben, müssen Sie nicht noch einmal zahlen.',
+      offH: 'Das Umwandeln ist gerade ausgeschaltet',
+      off: 'Die Chilliki bleiben erhalten. Schauen Sie später noch einmal vorbei.',
+      notReady: 'Zahlungen sind noch nicht freigeschaltet, deshalb lässt sich gerade nichts umwandeln. Die Chilliki bleiben erhalten.',
+      payOff: 'Die Zahlungsseite ist gerade nicht erreichbar. Bitte versuchen Sie es etwas später noch einmal. Die Chilliki bleiben erhalten.',
+      net: 'Der Server ist nicht erreichbar. Bitte prüfen Sie die Verbindung und versuchen Sie es noch einmal.',
+      intent: 'Die Zahlung ließ sich nicht starten. Bitte versuchen Sie es noch einmal.',
+      slow: 'Zu viele Versuche. Bitte versuchen Sie es später noch einmal.',
+      retry: 'Noch einmal versuchen',
+    },
+    loading: 'Einen Moment…',
+    contact: 'Fragen',
+    noDemoPay: 'Demo: Die Seite der Bank wird nicht geöffnet.',
+  },
+  uk: {
+    title: 'Chill Move: чіліки добра стають справжньою допомогою',
+    h: 'Перетворити чіліки добра на справжню допомогу',
+    chiliki: (n) => `${n} ${slav(n, 'чілік', 'чіліки', 'чіліків')}`,
+    forCause: { kids: 'для дитячого спорту', animals: 'для допомоги тваринам', elderly: 'для допомоги літнім людям', trees: 'для висаджування сакур' },
+    enter: {
+      lead: 'Дитина віддає чіліки на добру справу в застосунку. Тут ви можете обміняти їх на гроші для цієї справи.',
+      where: 'Код із 8 знаків покаже застосунок: «Чіліки → Частка добра».',
+      label: 'Код із застосунку', btn: 'Продовжити',
+      short: 'У коді 8 знаків.',
+      bad: 'Код не підійшов. Перевірте його в застосунку й введіть ще раз.',
+      many: 'Забагато спроб. Зачекайте хвилину і спробуйте ще раз.',
+      lost: 'Якщо ви оплатили, платіж буде зараховано: в історії в застосунку з’явиться рядок. Щоб продовжити тут, відкрийте посилання із застосунку ще раз або введіть новий код.',
+    },
+    list: {
+      h: 'Чіліки, які віддала дитина',
+      lead: 'Оберіть одну справу: одна оплата йде на одну справу.',
+      none: 'Зараз обмінювати нічого. Коли дитина віддасть чіліки на добру справу, вони з’являться тут.',
+      collected: (sum) => `Зібрано: ${sum}`,
+    },
+    pick: {
+      h: 'Скільки переказати',
+      rate: (r) => `${r} за чілік`,
+      least: 'найменша сума', most: 'найбільша сума',
+      own: 'Своя сума, $',
+      range: (min, max) => `Від ${min} до ${max}.`,
+      about: (uah) => `На сторінці monobank це приблизно ${uah}.`,
+      mono: 'Оплата на сторінці monobank: картка будь-якої країни, Apple Pay або Google Pay.',
+      where: 'Зібране ми самі спрямовуємо на цю добру справу, насамперед в Україні.',
+      stats: 'Скільки вже зібрано',
+      btn: 'Продовжити',
+    },
+    pay: {
+      h: 'Оплата',
+      uah: (sum, rate, one) => `На сторінці monobank сума буде в гривнях: ${sum} (курс Національного банку України: ${rate} за ${one}).`,
+      uahPlain: 'На сторінці monobank сума буде в гривнях, за офіційним курсом Національного банку України.',
+      usd: 'На сторінці monobank сума буде в доларах США.',
+      card: 'Банк картки перерахує її у вашу валюту, списання може трохи відрізнятися.',
+      btn: 'Перейти до оплати',
+      sameTab: 'Після оплати ви повернетеся сюди.',
+      wait: 'Чекаємо підтвердження від банку',
+      waitNote: 'Сторінка оновиться сама.',
+      resume: 'Повернутися до оплати',
+      late: 'Я оплатив(ла), але підтвердження немає',
+      stopped: 'Підтвердження поки не надійшло.',
+      again: 'Перевірити ще раз',
+      gone: 'Підтвердження не надійшло, і ця оплата більше не діє. Чіліки лишилися на місці.',
+      failed: 'Банк повідомляє, що оплата не пройшла. Чіліки лишилися на місці: можна спробувати ще раз.',
+      returned: 'Банк повідомляє, що оплату повернено на картку. Чіліки лишилися на місці.',
+      back: 'Назад до справ',
+    },
+    claim: {
+      h: 'Перевіримо вручну',
+      lead: 'Напишіть, коли і скільки ви оплатили.',
+      time: 'Час оплати', sum: 'Сума', note: 'Примітка (необов’язково)', btn: 'Надіслати',
+      ok: 'Дякуємо. Перевіримо вручну протягом 2 робочих днів.',
+      okNote: 'Якщо оплата пройшла, її буде зараховано, і в історії в застосунку з’явиться рядок.',
+    },
+    done: {
+      text: (n, sum, cause) => `${n} ${slav(n, 'чілік став', 'чіліки стали', 'чіліків стали')} ${sum} ${cause}. Дякуємо!`,
+      hist: 'Рядок з’явиться в історії в застосунку.',
+      more: 'Обміняти ще',
+      close: 'Сторінку можна закрити.',
+    },
+    err: {
+      expiredH: 'Посилання застаріло',
+      expired: 'Відкрийте в застосунку «Чіліки → Частка добра» і натисніть «Перетворити на справжню допомогу» ще раз. Або введіть новий код тут.',
+      expiredPaid: 'Якщо ви вже оплатили, платити вдруге не потрібно.',
+      offH: 'Обмін зараз вимкнено',
+      off: 'Чіліки лишаються на місці. Зазирніть пізніше.',
+      notReady: 'Оплату ще не підключено, тому обміняти поки не можна. Чіліки лишаються на місці.',
+      payOff: 'Сторінка оплати зараз недоступна. Спробуйте трохи пізніше. Чіліки лишаються на місці.',
+      net: 'Не вдалося зв’язатися із сервером. Перевірте інтернет і спробуйте ще раз.',
+      intent: 'Не вдалося почати оплату. Спробуйте ще раз.',
+      slow: 'Забагато спроб. Спробуйте пізніше.',
+      retry: 'Спробувати ще раз',
+    },
+    loading: 'Хвилинку…',
+    contact: 'Запитання',
+    noDemoPay: 'Демо: сторінка банку не відкривається.',
+  },
+  fr: {
+    title: `Chill Move${NB}: la part solidaire devient une aide réelle`,
+    h: 'Transformer la part solidaire en aide réelle',
+    chiliki: (n) => `${n} Chilliki`,
+    forCause: { kids: 'pour le sport des enfants', animals: 'pour l’aide aux animaux', elderly: 'pour l’aide aux personnes âgées', trees: 'pour planter des sakuras' },
+    enter: {
+      lead: 'Votre enfant donne des Chilliki à une bonne cause dans l’appli. Ici, vous pouvez les échanger contre de l’argent pour cette cause.',
+      where: `L’appli affiche un code de 8 caractères${NB}: «${NB}Chilliki → Part solidaire${NB}».`,
+      label: 'Code de l’appli', btn: 'Continuer',
+      short: 'Le code compte 8 caractères.',
+      bad: 'Ce code ne convient pas. Vérifiez-le dans l’appli et saisissez-le de nouveau.',
+      many: 'Trop de tentatives. Patientez une minute, puis réessayez.',
+      lost: `Si vous avez payé, le paiement sera pris en compte${NB}: une ligne apparaîtra dans l’historique de l’appli. Pour continuer ici, ouvrez de nouveau le lien depuis l’appli ou saisissez un nouveau code.`,
+    },
+    list: {
+      h: 'Les Chilliki donnés par votre enfant',
+      lead: `Choisissez une cause${NB}: un paiement va à une seule cause.`,
+      none: 'Il n’y a rien à échanger pour le moment. Quand votre enfant donnera des Chilliki à une bonne cause, ils apparaîtront ici.',
+      collected: (sum) => `Collecté${NB}: ${sum}`,
+    },
+    pick: {
+      h: 'Combien envoyer',
+      rate: (r) => `${r} par Chilliki`,
+      least: 'montant minimum', most: 'montant maximum',
+      own: 'Votre montant, $',
+      range: (min, max) => `De ${min} à ${max}.`,
+      about: (uah) => `Sur la page de monobank, cela fait environ ${uah}.`,
+      mono: `Vous payez sur une page de monobank${NB}: carte de n’importe quel pays, Apple Pay ou Google Pay.`,
+      where: 'Ce qui est collecté, nous le dirigeons nous-mêmes vers cette cause, en premier lieu en Ukraine.',
+      stats: 'Combien a déjà été collecté',
+      btn: 'Continuer',
+    },
+    pay: {
+      h: 'Paiement',
+      uah: (sum, rate, one) => `La page de monobank affiche le montant en hryvnias${NB}: ${sum} (cours de la Banque nationale d’Ukraine${NB}: ${rate} pour ${one}).`,
+      uahPlain: 'La page de monobank affiche le montant en hryvnias, au cours officiel de la Banque nationale d’Ukraine.',
+      usd: 'La page de monobank affiche le montant en dollars américains.',
+      card: 'La banque de votre carte le convertit dans votre devise, le montant débité peut légèrement différer.',
+      btn: 'Aller au paiement',
+      sameTab: 'Après le paiement, vous revenez ici.',
+      wait: 'Nous attendons la confirmation de la banque',
+      waitNote: 'Cette page se met à jour toute seule.',
+      resume: 'Revenir à la page de paiement',
+      late: 'J’ai payé, mais aucune confirmation n’arrive',
+      stopped: 'La confirmation n’est pas encore arrivée.',
+      again: 'Vérifier à nouveau',
+      gone: 'Aucune confirmation n’est arrivée, et ce paiement n’est plus valable. Les Chilliki sont toujours là.',
+      failed: `La banque indique que le paiement n’a pas abouti. Les Chilliki sont toujours là${NB}: vous pouvez réessayer.`,
+      returned: 'La banque indique que le paiement a été reversé sur la carte. Les Chilliki sont toujours là.',
+      back: 'Retour aux causes',
+    },
+    claim: {
+      h: 'Nous vérifierons à la main',
+      lead: 'Indiquez quand et combien vous avez payé.',
+      time: 'Heure du paiement', sum: 'Montant', note: 'Remarque (facultatif)', btn: 'Envoyer',
+      ok: 'Merci. Nous vérifierons à la main sous 2 jours ouvrés.',
+      okNote: 'Si le paiement est passé, il sera pris en compte et une ligne apparaîtra dans l’historique de l’appli.',
+    },
+    done: {
+      text: (n, sum, cause) => `${n} Chilliki ${n === 1 ? 'est devenu' : 'sont devenus'} ${sum} ${cause}. Merci${NB}!`,
+      hist: 'Une ligne apparaîtra dans l’historique de l’appli.',
+      more: 'Échanger encore',
+      close: 'Vous pouvez fermer cette page.',
+    },
+    err: {
+      expiredH: 'Ce lien a expiré',
+      expired: `Dans l’appli, ouvrez «${NB}Chilliki → Part solidaire${NB}» et touchez de nouveau «${NB}Transformer en aide réelle${NB}». Ou saisissez un nouveau code ici.`,
+      expiredPaid: 'Si vous avez déjà payé, inutile de payer une seconde fois.',
+      offH: 'L’échange est désactivé pour le moment',
+      off: 'Les Chilliki restent en place. Revenez plus tard.',
+      notReady: 'Les paiements ne sont pas encore ouverts, il n’est donc pas possible d’échanger pour le moment. Les Chilliki restent en place.',
+      payOff: 'La page de paiement n’est pas disponible pour le moment. Réessayez un peu plus tard. Les Chilliki restent en place.',
+      net: 'Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.',
+      intent: 'Le paiement n’a pas pu démarrer. Réessayez.',
+      slow: 'Trop de tentatives. Réessayez plus tard.',
+      retry: 'Réessayer',
+    },
+    loading: 'Un instant…',
+    contact: 'Questions',
+    noDemoPay: `Démo${NB}: la page de la banque ne s’ouvre pas.`,
+  },
+  ru: {
+    title: 'Chill Move: чилики добра становятся настоящей помощью',
+    h: 'Превратить чилики добра в настоящую помощь',
+    chiliki: (n) => `${n} ${slav(n, 'чилик', 'чилика', 'чиликов')}`,
+    forCause: { kids: 'для детского спорта', animals: 'для помощи животным', elderly: 'для помощи пожилым людям', trees: 'для посадки сакур' },
+    enter: {
+      lead: 'Ребёнок отдаёт чилики на доброе дело в приложении. Здесь вы можете обменять их на деньги для этого дела.',
+      where: 'Код из 8 знаков покажет приложение: «Чилики → Доля добра».',
+      label: 'Код из приложения', btn: 'Продолжить',
+      short: 'В коде 8 знаков.',
+      bad: 'Код не подошёл. Проверьте его в приложении и введите ещё раз.',
+      many: 'Слишком много попыток. Подождите минуту и попробуйте ещё раз.',
+      lost: 'Если вы оплатили, платёж будет учтён: в истории в приложении появится строка. Чтобы продолжить здесь, откройте ссылку из приложения ещё раз или введите новый код.',
+    },
+    list: {
+      h: 'Чилики, которые отдал ребёнок',
+      lead: 'Выберите одно дело: одна оплата идёт на одно дело.',
+      none: 'Сейчас обменивать нечего. Когда ребёнок отдаст чилики на доброе дело, они появятся здесь.',
+      collected: (sum) => `Собрано: ${sum}`,
+    },
+    pick: {
+      h: 'Сколько перевести',
+      rate: (r) => `${r} за чилик`,
+      least: 'наименьшая сумма', most: 'наибольшая сумма',
+      own: 'Своя сумма, $',
+      range: (min, max) => `От ${min} до ${max}.`,
+      about: (uah) => `На странице monobank это примерно ${uah}.`,
+      mono: 'Оплата на странице monobank: карта любой страны, Apple Pay или Google Pay.',
+      where: 'Собранное мы сами направляем на это доброе дело, в первую очередь в Украине.',
+      stats: 'Сколько уже собрано',
+      btn: 'Продолжить',
+    },
+    pay: {
+      h: 'Оплата',
+      uah: (sum, rate, one) => `На странице monobank сумма будет в гривнах: ${sum} (курс Национального банка Украины: ${rate} за ${one}).`,
+      uahPlain: 'На странице monobank сумма будет в гривнах, по официальному курсу Национального банка Украины.',
+      usd: 'На странице monobank сумма будет в долларах США.',
+      card: 'Банк карты пересчитает её в вашу валюту, списание может немного отличаться.',
+      btn: 'Перейти к оплате',
+      sameTab: 'После оплаты вы вернётесь сюда.',
+      wait: 'Ждём подтверждение от банка',
+      waitNote: 'Страница обновится сама.',
+      resume: 'Вернуться к оплате',
+      late: 'Я оплатил(а), но подтверждения нет',
+      stopped: 'Подтверждение пока не пришло.',
+      again: 'Проверить ещё раз',
+      gone: 'Подтверждение не пришло, и эта оплата больше не действует. Чилики остались на месте.',
+      failed: 'Банк сообщает, что оплата не прошла. Чилики остались на месте: можно попробовать ещё раз.',
+      returned: 'Банк сообщает, что оплата возвращена на карту. Чилики остались на месте.',
+      back: 'Назад к делам',
+    },
+    claim: {
+      h: 'Проверим вручную',
+      lead: 'Напишите, когда и сколько вы оплатили.',
+      time: 'Время оплаты', sum: 'Сумма', note: 'Примечание (необязательно)', btn: 'Отправить',
+      ok: 'Спасибо. Проверим вручную в течение 2 рабочих дней.',
+      okNote: 'Если оплата прошла, она будет учтена, и в истории в приложении появится строка.',
+    },
+    done: {
+      text: (n, sum, cause) => `${n} ${slav(n, 'чилик стал', 'чилика стали', 'чиликов стали')} ${sum} ${cause}. Спасибо!`,
+      hist: 'Строка появится в истории в приложении.',
+      more: 'Обменять ещё',
+      close: 'Страницу можно закрыть.',
+    },
+    err: {
+      expiredH: 'Ссылка устарела',
+      expired: 'Откройте в приложении «Чилики → Доля добра» и нажмите «Превратить в настоящую помощь» ещё раз. Или введите новый код здесь.',
+      expiredPaid: 'Если вы уже оплатили, платить второй раз не нужно.',
+      offH: 'Обмен сейчас выключен',
+      off: 'Чилики остаются на месте. Загляните позже.',
+      notReady: 'Оплата ещё не подключена, поэтому обменять пока нельзя. Чилики остаются на месте.',
+      payOff: 'Страница оплаты сейчас недоступна. Попробуйте немного позже. Чилики остаются на месте.',
+      net: 'Не получилось связаться с сервером. Проверьте интернет и попробуйте ещё раз.',
+      intent: 'Не получилось начать оплату. Попробуйте ещё раз.',
+      slow: 'Слишком много попыток. Попробуйте позже.',
+      retry: 'Попробовать ещё раз',
+    },
+    loading: 'Секунду…',
+    contact: 'Вопросы',
+    noDemoPay: 'Демо: страница банка не открывается.',
+  },
+};

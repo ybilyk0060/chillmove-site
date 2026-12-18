@@ -5,13 +5,28 @@
 //   share and says nothing about anybody else's money,
 //   the «grown-up life» mode (from 8; so far only in test builds of the app): the week's Chilliki as
 //   pay, the room and a tax for something the whole family shares (owner 17.12.2026),
-//   a sketch of turning a child's share into money on the website (nothing is connected).
+//   a sketch of turning a child's share into money on the website (nothing is connected). It stands until
+//   the exchange is out (js/features.js: FEATURES.giving, on the owner's word). Then its place is taken by
+//   «How much has been collected» (owner 17.12.2026, changed 18.12.2026): the public counter of the giving
+//   share. For each cause: the money collected, in dollars («$0» while it is nothing), the Chilliki that
+//   became help, and what was passed on with its report once the owner enters it. The numbers come from the
+//   giving function (js/give-api.js, action «public»); when it does not answer the four causes stand
+//   without numbers and without an error line. A parent pays on give.html. The answer about donations
+//   changes with the same switch (stats.faq). Until the switch the sketch and that answer stay as they were.
+//   The four causes (owner 18.12.2026): the help goes first of all to Ukraine; the children's cause is sport
+//   for children from low-income families and children who suffered from the war. What is collected Chill
+//   Move directs itself, straight to those who need help: no organisation in between is named or promised,
+//   and nothing is said as already handed over.
 // home/mission.build.mjs makes mission.html out of home/index.html and this file, so the page follows
 // the home page by itself. A preview: not linked from anywhere, not indexed.
 // Until the stores have the share and the mode (js/features.js: FEATURES.life) nothing here is said as
 // already there: the «Coming soon» and «Sketch» chips say what each block is. Since 17.12.2026 the home page
-// shows the share and the mode too (blocks().give and .life); the mission and the sketch stay here. The names of the mode are the app's own (app/lib/l10n: lifeParTitle, lifeSalary, …).
+// shows the share and the mode too (blocks().give and .life); the mission and the sketch (later the counter) stay here. The names of the mode are the app's own (app/lib/l10n: lifeParTitle, lifeSalary, …).
 // Russian (owner 17.12.2026, as in the app): in no list; a device set to Russian gets it by itself.
+
+import { FEATURES } from './features.js';
+import { createApi, CAUSES as CAUSE_IDS } from './give-api.js';
+import { usd, fmtInt } from './give-text.js';
 
 const NB = ' '; // French: before : ; ? ! and inside « »
 
@@ -47,7 +62,7 @@ export const TEXT = {
       chip: 'Giving share',
       h: 'We teach children to share with those who need help',
       lead: 'Every child has a giving share from the start: a tenth of the week’s Chilliki, or more if you wish. Whom to help is your child’s choice. We picked four causes; the first is sport for children who could not take it up otherwise.',
-      causes: [['Children: sport', 'Training, equipment and competitions for children from low-income large families and children’s homes.'], ['Animals', 'Shelters and zoos'], ['Older people', 'Those who need a hand'], ['Sakura trees', 'We chose one tree: the sakura, the Japanese cherry. This share will go only to planting them.']],
+      causes: [['Children: sport', 'Training and equipment for children from low-income families and children who suffered from the war. First of all in Ukraine.'], ['Animals', 'Animal shelters. First of all in Ukraine.'], ['Older people', 'Those who need a hand. First of all in Ukraine.'], ['Sakura trees', 'We chose one tree: the sakura, the Japanese cherry. This share will go only to planting them. First of all in Ukraine.']],
     },
     pay: {
       chip: 'Sketch',
@@ -56,6 +71,15 @@ export const TEXT = {
       steps: ['Your child gives a share in the app', 'You pay here on the website, by card', 'We publish where the money went'],
       whom: 'Whom to help', sum: 'How much', btn: 'Soon',
       note: 'This is a sketch: payment is not connected and nothing is charged. Donations are never paid inside the app.',
+    },
+    stats: {
+      h: 'How much has been collected',
+      lead: 'Children give Chilliki, parents turn them into money. Here you can see how much has been collected for each cause.',
+      steps: ['Your child gives a share in the app', 'A parent pays on a monobank page', 'We publish the reports here'],
+      money: 'collected', given: 'Chilliki turned into help', passed: 'passed on', report: 'Report',
+      note: 'What is collected we direct to these good deeds ourselves: straight to those who need help, first of all in Ukraine. We publish the reports here.',
+      updated: 'Updated {d}',
+      faq: 'No. No donations are paid inside the app, and a child never sees a payment screen. A parent who wishes to can turn the giving share into money on the website: the payment is made on a monobank page, outside the app.',
     },
     soon: 'Coming soon',
     faqSoon: 'Both are coming in one of the next versions.',
@@ -95,7 +119,7 @@ export const TEXT = {
       chip: 'Anteil fürs Gute',
       h: 'Wir bringen Kindern bei, mit denen zu teilen, die Hilfe brauchen',
       lead: 'Jedes Kind hat von Anfang an einen Anteil fürs Gute: ein Zehntel der Chilliki der Woche, auf Wunsch mehr. Wem geholfen wird, wählt Ihr Kind selbst. Wir haben vier Bereiche ausgewählt; der erste ist Sport für Kinder, die ihn sich sonst nicht leisten könnten.',
-      causes: [['Kinder: Sport', 'Training, Ausrüstung und Wettkämpfe für Kinder aus kinderreichen Familien mit wenig Geld und aus Kinderheimen.'], ['Tiere', 'Tierheime und Zoos'], ['Ältere Menschen', 'Wer allein nicht zurechtkommt'], ['Sakura-Bäume', 'Wir haben uns für einen Baum entschieden: die Sakura, die japanische Zierkirsche. Dieser Anteil ist nur für ihre Pflanzung gedacht.']],
+      causes: [['Kinder: Sport', 'Training und Ausrüstung für Kinder aus Familien mit wenig Geld und für Kinder, die unter dem Krieg gelitten haben. In erster Linie in der Ukraine.'], ['Tiere', 'Tierheime. In erster Linie in der Ukraine.'], ['Ältere Menschen', 'Wer allein nicht zurechtkommt. In erster Linie in der Ukraine.'], ['Sakura-Bäume', 'Wir haben uns für einen Baum entschieden: die Sakura, die japanische Zierkirsche. Dieser Anteil ist nur für ihre Pflanzung gedacht. In erster Linie in der Ukraine.']],
     },
     pay: {
       chip: 'Entwurf',
@@ -104,6 +128,15 @@ export const TEXT = {
       steps: ['Ihr Kind gibt in der App einen Anteil', 'Sie zahlen hier auf der Website, per Karte', 'Wir veröffentlichen, wohin das Geld ging'],
       whom: 'Wofür', sum: 'Wie viel', btn: 'Bald',
       note: 'Das ist ein Entwurf: Die Bezahlfunktion ist nicht eingerichtet, es wird nichts abgebucht. Spenden werden nie in der App bezahlt.',
+    },
+    stats: {
+      h: 'Wie viel schon gesammelt wurde',
+      lead: 'Kinder geben Chilliki, Eltern machen daraus Geld. Hier sehen Sie, wie viel für jeden Zweck zusammengekommen ist.',
+      steps: ['Ihr Kind gibt in der App einen Anteil', 'Ein Elternteil zahlt auf einer Seite von monobank', 'Wir veröffentlichen die Berichte hier'],
+      money: 'gesammelt', given: 'Chilliki, die zu Hilfe wurden', passed: 'weitergegeben', report: 'Bericht',
+      note: 'Was zusammenkommt, leiten wir selbst an diese guten Zwecke weiter: direkt an die, die Hilfe brauchen, in erster Linie in der Ukraine. Die Berichte veröffentlichen wir hier.',
+      updated: 'Stand vom {d}',
+      faq: 'Nein. In der App wird nichts für Spenden bezahlt, und ein Kind sieht nie einen Bezahlbildschirm. Wer als Elternteil möchte, wandelt den Anteil fürs Gute auf der Website in Geld um: Bezahlt wird auf einer Seite von monobank, außerhalb der App.',
     },
     soon: 'Bald',
     faqSoon: 'Beides kommt in einer der nächsten Versionen.',
@@ -143,7 +176,7 @@ export const TEXT = {
       chip: 'Частка добра',
       h: 'Вчимо дітей ділитися з тими, кому потрібна допомога',
       lead: 'Частка добра є в кожної дитини від початку: десята частина чіліків тижня, а якщо захочете, більше. Кому допомогти, дитина обирає сама. Ми обрали чотири напрями; перший — спорт для дітей, які інакше не могли б ним займатися.',
-      causes: [['Дітям: спорт', 'Тренування, інвентар і змагання для дітей із малозабезпечених багатодітних родин і дитячих будинків.'], ['Тваринам', 'Притулки й зоопарки'], ['Літнім людям', 'Тим, кому важко самим'], ['На сакури', 'Ми обрали одне дерево: сакуру. Ця частка піде лише на висаджування сакур.']],
+      causes: [['Дітям: спорт', 'Тренування та інвентар для дітей із малозабезпечених родин і дітей, які постраждали від війни. Насамперед в Україні.'], ['Тваринам', 'Притулки для тварин. Насамперед в Україні.'], ['Літнім людям', 'Тим, кому важко самим. Насамперед в Україні.'], ['На сакури', 'Ми обрали одне дерево: сакуру. Ця частка піде лише на висаджування сакур. Насамперед в Україні.']],
     },
     pay: {
       chip: 'Начерк',
@@ -152,6 +185,15 @@ export const TEXT = {
       steps: ['Дитина віддає частку в застосунку', 'Ви платите тут, на сайті, карткою', 'Ми публікуємо, куди пішли гроші'],
       whom: 'Кому допомогти', sum: 'Скільки', btn: 'Скоро',
       note: 'Це начерк: оплату не підключено, нічого не списується. У застосунку пожертви не оплачуються.',
+    },
+    stats: {
+      h: 'Скільки вже зібрано',
+      lead: 'Діти віддають чіліки, батьки перетворюють їх на гроші. Тут видно, скільки зібрано на кожну справу.',
+      steps: ['Дитина віддає частку в застосунку', 'Хтось із батьків платить на сторінці monobank', 'Ми публікуємо звіти тут'],
+      money: 'зібрано', given: 'чіліків стало допомогою', passed: 'передано', report: 'Звіт',
+      note: 'Зібране ми самі спрямовуємо на ці добрі справи: напряму тим, кому потрібна допомога, насамперед в Україні. Звіти публікуємо тут.',
+      updated: 'Оновлено {d}',
+      faq: 'Ні. У застосунку немає оплати пожертв, і дитина не бачить екранів оплати. Хтось із батьків, якщо захоче, перетворює частку добра на гроші на сайті: оплата проходить на сторінці monobank, поза застосунком.',
     },
     soon: 'Скоро',
     faqSoon: 'І те, і те з’явиться в одній із наступних версій.',
@@ -191,7 +233,7 @@ export const TEXT = {
       chip: 'Part solidaire',
       h: 'Nous apprenons aux enfants à partager avec ceux qui ont besoin d’aide',
       lead: `Chaque enfant a une part solidaire dès le début${NB}: un dixième des Chilliki de la semaine, ou plus si vous le souhaitez. Votre enfant choisit qui aider. Nous avons retenu quatre causes${NB}; la première${NB}: le sport pour les enfants qui n’y auraient pas accès autrement.`,
-      causes: [[`Les enfants${NB}: le sport`, 'Entraînements, équipement et compétitions pour les enfants de familles nombreuses à revenus modestes et de foyers d’enfants.'], ['Les animaux', 'Refuges et zoos'], ['Les personnes âgées', 'Celles qui ont besoin d’aide'], ['Les sakuras', `Nous avons choisi un seul arbre${NB}: le sakura, le cerisier du Japon. Cette part servira uniquement à en planter.`]],
+      causes: [[`Les enfants${NB}: le sport`, 'Entraînements et équipement pour les enfants de familles à revenus modestes et les enfants qui ont souffert de la guerre. En premier lieu en Ukraine.'], ['Les animaux', 'Refuges pour animaux. En premier lieu en Ukraine.'], ['Les personnes âgées', 'Celles qui ont besoin d’aide. En premier lieu en Ukraine.'], ['Les sakuras', `Nous avons choisi un seul arbre${NB}: le sakura, le cerisier du Japon. Cette part servira uniquement à en planter. En premier lieu en Ukraine.`]],
     },
     pay: {
       chip: 'Ébauche',
@@ -200,6 +242,15 @@ export const TEXT = {
       steps: ['Votre enfant donne une part dans l’appli', 'Vous payez ici, sur le site, par carte', 'Nous publions où l’argent est allé'],
       whom: 'Qui aider', sum: 'Combien', btn: 'Bientôt',
       note: `Ceci est une ébauche${NB}: le paiement n’est pas activé, rien n’est débité. Les dons ne sont jamais payés dans l’appli.`,
+    },
+    stats: {
+      h: 'Combien a déjà été collecté',
+      lead: 'Les enfants donnent des Chilliki, les parents les transforment en argent. Ici, on voit combien a été collecté pour chaque cause.',
+      steps: ['Votre enfant donne une part dans l’appli', 'Un parent paie sur une page de monobank', 'Nous publions les rapports ici'],
+      money: 'collecté', given: 'Chilliki devenus une aide', passed: 'transmis', report: 'Rapport',
+      note: `Ce qui est collecté, nous le dirigeons nous-mêmes vers ces bonnes causes${NB}: directement à ceux qui ont besoin d’aide, en premier lieu en Ukraine. Nous publions les rapports ici.`,
+      updated: 'Mis à jour le {d}',
+      faq: `Non. Rien n’est payé pour des dons dans l’appli, et un enfant ne voit jamais d’écran de paiement. Un parent qui le souhaite transforme la part solidaire en argent sur le site${NB}: le paiement se fait sur une page de monobank, en dehors de l’appli.`,
     },
     soon: 'Bientôt',
     faqSoon: 'Les deux arrivent dans l’une des prochaines versions.',
@@ -239,7 +290,7 @@ export const TEXT = {
       chip: 'Доля добра',
       h: 'Учим детей делиться с теми, кому нужна помощь',
       lead: 'Доля добра есть у каждого ребёнка с самого начала: десятая часть чиликов недели, а если захотите, больше. Кому помочь, ребёнок выбирает сам. Мы выбрали четыре направления; первое — спорт для детей, которые иначе не смогли бы им заниматься.',
-      causes: [['Детям: спорт', 'Тренировки, инвентарь и соревнования для детей из малообеспеченных многодетных семей и детских домов.'], ['Животным', 'Приюты и зоопарки'], ['Пожилым людям', 'Тем, кому трудно одним'], ['На сакуры', 'Мы выбрали одно дерево: сакуру. Эта доля пойдёт только на посадку сакур.']],
+      causes: [['Детям: спорт', 'Тренировки и инвентарь для детей из малообеспеченных семей и детей, пострадавших от войны. В первую очередь в Украине.'], ['Животным', 'Приюты для животных. В первую очередь в Украине.'], ['Пожилым людям', 'Тем, кому трудно одним. В первую очередь в Украине.'], ['На сакуры', 'Мы выбрали одно дерево: сакуру. Эта доля пойдёт только на посадку сакур. В первую очередь в Украине.']],
     },
     pay: {
       chip: 'Набросок',
@@ -248,6 +299,15 @@ export const TEXT = {
       steps: ['Ребёнок отдаёт долю в приложении', 'Вы платите здесь, на сайте, картой', 'Мы публикуем, куда ушли деньги'],
       whom: 'Кому помочь', sum: 'Сколько', btn: 'Скоро',
       note: 'Это набросок: оплата не подключена, ничего не списывается. В приложении пожертвования не оплачиваются.',
+    },
+    stats: {
+      h: 'Сколько уже собрано',
+      lead: 'Дети отдают чилики, родители превращают их в деньги. Здесь видно, сколько собрано на каждое дело.',
+      steps: ['Ребёнок отдаёт долю в приложении', 'Родитель платит на странице monobank', 'Мы публикуем отчёты здесь'],
+      money: 'собрано', given: 'чиликов стало помощью', passed: 'передано', report: 'Отчёт',
+      note: 'Собранное мы сами направляем на эти добрые дела: напрямую тем, кому нужна помощь, в первую очередь в Украине. Отчёты публикуем здесь.',
+      updated: 'Обновлено {d}',
+      faq: 'Нет. В приложении нет оплаты пожертвований, и ребёнок не видит экранов оплаты. Родитель, если захочет, превращает долю добра в деньги на сайте: оплата проходит на странице monobank, вне приложения.',
     },
     soon: 'Скоро',
     faqSoon: 'И то, и другое появится в одной из следующих версий.',
@@ -263,9 +323,10 @@ export const TEXT = {
 export { default as OWN_RU } from './i18n/home-ru.js';
 
 const VALUE_ICONS = ['🧭', '⏱️', '🧹', '💚'];
-// Owner 16.12.2026, late: the site leans on sport, so the children's cause is sport for children from
-// low-income large families and children's homes (training, equipment, competitions), and it comes first.
-// The trees are one tree, the sakura: the share goes only to planting them (owner, the same night).
+// Owner 16.12.2026, late: the site leans on sport, so the children's cause is sport and it comes first.
+// Owner 18.12.2026: it is for children from low-income families and children who suffered from the war
+// (training, equipment), and every cause helps first of all in Ukraine.
+// The trees are one tree, the sakura: the share goes only to planting them (owner 16.12.2026).
 // The other signs are the app's own (app/lib/features/life/domain/life.dart).
 const CAUSE_ICONS = ['🤸', '🐶', '👵', '🌸'];
 // The app's own defaults: the room is 10, the tax and the share are a tenth of the week's Chilliki each.
@@ -314,18 +375,56 @@ export const CSS = `
 .ms-pay .btn{margin-top:16px;width:100%}
 .ms-pay .btn[disabled]{opacity:.55;cursor:default;box-shadow:none}
 .ms-pay .btn[disabled]:after{display:none}
+.ms-sum{margin-top:16px}
+.ms-stats{display:grid;gap:12px}
+.ms-stat{padding:16px 16px 6px}
+.ms-nums:empty,.ms-upd:empty{display:none}
+.ms-stat:has(.ms-nums:empty){padding-bottom:16px}
+.ms-stat h3{display:flex;align-items:center;gap:10px;font-size:17px;line-height:1.2;font-weight:700}
+.ms-stat h3 span{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:12px;font-size:20px;background:rgba(255,255,255,.07)}
+.ms-nums{margin-top:12px}
+.ms-nums>div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-top:1px solid rgba(255,255,255,.08)}
+.ms-nums span{color:var(--cm-body);font-size:14.5px;line-height:1.3}
+.ms-nums b{flex:none;display:flex;align-items:center;gap:6px;font-size:17px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ms-nums .c{width:18px;height:18px}
+.ms-nums a{display:inline-block;margin:-14px 0;padding:14px 4px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ms-upd{margin-top:10px;color:var(--cm-gray);font-size:12.5px}
 @media (min-width:760px){
   .ms-grid{grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
   .ms-grid.ms-first{grid-template-columns:2fr 1fr 1fr 1fr}
   .ms-life{grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:28px}
   .ms-week{padding:24px}
   .ms-pay{max-width:560px}
+  .ms-stats{grid-template-columns:1fr 1fr;gap:16px}
   .ms-steps{grid-template-columns:repeat(3,1fr);gap:16px}
 }`;
 
 // The blocks, built with the home page's own helpers (el, rv, coin, svg) and numbers (vars).
-export function blocks({ el, rv, coin, svg, vars, lang, live = false }) {
+// The counter's rows: the four causes in the app's order, with what the server said about each. Zeros are
+// rows too (nothing collected yet reads «$0»); with no answer there are no rows at all.
+export function statRows(data) {
+  if (!data || !data.causes) return null;
+  return CAUSE_IDS.map((id) => {
+    const c = data.causes[id] || {};
+    return { id, chiliki: c.chiliki || 0, receivedCents: c.receivedCents || 0, passedCents: c.passedCents || 0, reportUrl: c.reportUrl || null };
+  });
+}
+// «17.12.2026» from the server's time stamp; nothing when it is not a date.
+export function statDate(iso) {
+  const d = new Date(iso || NaN);
+  if (Number.isNaN(d.getTime())) return '';
+  const two = (n) => String(n).padStart(2, '0');
+  return two(d.getDate()) + '.' + two(d.getMonth() + 1) + '.' + d.getFullYear();
+}
+
+// loadStats and giving: only for tests, in place of the call to the server and of the switch.
+export function blocks({ el, rv, coin, svg, vars, lang, live = false, loadStats, giving }) {
   const M = TEXT[lang] || TEXT.en;
+  // The switch of the exchange (owner 17.12.2026): until FEATURES.giving is true, nothing a visitor sees
+  // changes: mission.html keeps the sketch of a payment, both pages keep the old answer about donations,
+  // and the server is not asked. (On a developer's machine ?demo=… shows the counter without the switch.)
+  const api = createApi();
+  const on = giving ?? (FEATURES.giving === true || !!api.demo);
   document.head.append(Object.assign(document.createElement('style'), { textContent: CSS }));
   const head = (chip, t) => [
     rv(el('div', {}, chip)),
@@ -385,7 +484,45 @@ export function blocks({ el, rv, coin, svg, vars, lang, live = false }) {
       el('button', { cls: 'btn', type: 'button', disabled: '' }, M.pay.btn),
       el('p', { cls: 'small' }, M.pay.note))));
 
-  // The answer about the age says «in one of the next versions» only until the stores have both.
-  const faq = live ? M.faq : [{ q: M.faq[0].q, a: M.faq[0].a + ' ' + M.faqSoon }, ...M.faq.slice(1)];
-  return { mission, life, give, pay, faq };
+  // «How much has been collected»: built only when the page asks for it (blocks().pay is read by mission.html
+  // alone, so the home page never calls the server). The four causes stand at once; under each, when the
+  // server answers: the money collected (also when it is nothing: «$0»), the Chilliki that became help, and,
+  // once the owner has entered it, what was passed on with its report. With no answer the causes stay as
+  // they are: no numbers and no error line.
+  const stats = () => {
+    const cells = M.give.causes.map(([t], i) => {
+      const nums = el('div', { cls: 'ms-nums' });
+      return { nums, card: el('div', { cls: 'ms-stat glass' }, el('h3', {}, el('span', { 'aria-hidden': 'true' }, CAUSE_ICONS[i]), t), nums) };
+    });
+    const upd = el('p', { cls: 'ms-upd' });
+    const load = loadStats || api.publicStats;
+    if (load) Promise.resolve().then(load).then((data) => {
+      const rows = statRows(data);
+      if (!rows) return;
+      const num = (v, label, more) => el('div', {}, el('span', {}, label, more && [' · ', more]), el('b', {}, v));
+      rows.forEach((r, i) => {
+        const report = r.reportUrl && el('a', { href: r.reportUrl, rel: 'noopener' }, M.stats.report);
+        cells[i].nums.replaceChildren(...[
+          num(usd(r.receivedCents, lang), M.stats.money),
+          num([coin(), fmtInt(r.chiliki, lang)], M.stats.given),
+          r.passedCents ? num(usd(r.passedCents, lang), M.stats.passed, report) : report && el('div', {}, el('span', {}, report)),
+        ].filter(Boolean));
+      });
+      const date = statDate(data.updatedAt);
+      if (date) upd.replaceChildren(M.stats.updated.replace('{d}', date));
+    }).catch(() => { /* the causes stay without numbers */ });
+    return el('section', { cls: 'sec ms', id: 'collected' },
+      head(chip('plan', M.give.chip), M.stats),
+      rv(el('ol', { cls: 'ms-steps' }, M.stats.steps.map((t) => el('li', {}, t)))),
+      rv(el('div', { cls: 'ms-sum' }, el('div', { cls: 'ms-stats' }, cells.map((c) => c.card)), upd)),
+      rv(el('p', { cls: 'small' }, M.stats.note)));
+  };
+
+  // The answer about the age says «in one of the next versions» only until the stores have both. The answer
+  // about donations names the website and monobank only once the exchange is out.
+  const list = on ? M.faq.map((f, i) => (i === 1 ? { q: f.q, a: M.stats.faq } : f)) : M.faq;
+  const faq = live ? list : [{ q: list[0].q, a: list[0].a + ' ' + M.faqSoon }, ...list.slice(1)];
+  // mission.html shows `pay` after the giving share: the sketch until the exchange is out, the counter after.
+  let made;
+  return { mission, life, give, faq, get pay() { return on ? (made ||= stats()) : pay; } };
 }

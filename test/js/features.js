@@ -12,6 +12,14 @@
 // Owner 17.12.2026 (evening): «we publish without "Coming soon", as what we already do; the app is being
 // finished, the site shall have it already». So it is true from now on, ahead of the store version with
 // both. The sketch of paying on the website (mission.html) keeps its own «Sketch» chip: that is not built.
+//
+// `giving` (owner 17.12.2026: «turn the Chilliki of the giving share into real help»): whether the exchange is
+// out. It needs three things at once: the server function «giving» deployed with monobank's merchant token set
+// (payments go through invoices of the owner's terminal, changed 18.12.2026), and the app version with the card
+// «Чилики → Доля добра». While it is false publish.sh leaves give.html out, mission.html keeps the sketch of a
+// payment, and no page asks the server (no counter of the money collected anywhere). Set it to true only on the
+// owner's word.
 export const FEATURES = {
   life: true,
+  giving: true, // owner 18.12.2026: «Выкладывай» (the function is deployed; the merchant token is the owner's to enter)
 };
