@@ -106,7 +106,7 @@ export const TEXT = {
       mono: 'You pay on a monobank page: a card from any country, Apple Pay or Google Pay.',
       where: 'What is collected we direct to this cause ourselves, first of all in Ukraine.',
       stats: 'How much has been collected',
-      btn: 'Continue',
+      btn: 'Pay',
     },
     pay: {
       h: 'Payment',
@@ -187,7 +187,7 @@ export const TEXT = {
       mono: 'Sie zahlen auf einer Seite von monobank: Karte aus jedem Land, Apple Pay oder Google Pay.',
       where: 'Was zusammenkommt, leiten wir selbst an diesen Zweck weiter, in erster Linie in der Ukraine.',
       stats: 'Wie viel schon gesammelt wurde',
-      btn: 'Weiter',
+      btn: 'Bezahlen',
     },
     pay: {
       h: 'Zahlung',
@@ -268,7 +268,7 @@ export const TEXT = {
       mono: 'Оплата на сторінці monobank: картка будь-якої країни, Apple Pay або Google Pay.',
       where: 'Зібране ми самі спрямовуємо на цю добру справу, насамперед в Україні.',
       stats: 'Скільки вже зібрано',
-      btn: 'Продовжити',
+      btn: 'Оплатити',
     },
     pay: {
       h: 'Оплата',
@@ -349,7 +349,7 @@ export const TEXT = {
       mono: `Vous payez sur une page de monobank${NB}: carte de n’importe quel pays, Apple Pay ou Google Pay.`,
       where: 'Ce qui est collecté, nous le dirigeons nous-mêmes vers cette cause, en premier lieu en Ukraine.',
       stats: 'Combien a déjà été collecté',
-      btn: 'Continuer',
+      btn: 'Payer',
     },
     pay: {
       h: 'Paiement',
@@ -430,7 +430,7 @@ export const TEXT = {
       mono: 'Оплата на странице monobank: карта любой страны, Apple Pay или Google Pay.',
       where: 'Собранное мы сами направляем на это доброе дело, в первую очередь в Украине.',
       stats: 'Сколько уже собрано',
-      btn: 'Продолжить',
+      btn: 'Оплатить',
     },
     pay: {
       h: 'Оплата',

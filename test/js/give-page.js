@@ -109,7 +109,12 @@ async function load(token) {
   show('load');
   try {
     const fam = await api.open(token);
-    show('causes', { token, fam, ...FRESH });
+    // Owner 18.12.2026: payment in a couple of taps. A child gives to one cause, so most often only one cause
+    // can be paid: it is chosen already, with the sum the app counts for its Chilliki, and one tap on «Pay»
+    // goes to monobank's page. With several causes the parent picks one first.
+    const ready = CAUSES.filter((c) => fam.causes[c].ready && fam.causes[c].left > 0);
+    const one = ready.length === 1 ? ready[0] : null;
+    show('causes', { token, fam, ...FRESH, cause: one, hint: one ? firstSum(fam, one) : null });
   } catch (e) { fail(e, () => load(token)); }
 }
 function fail(e, retry) {
@@ -148,6 +153,11 @@ function codeForm() {
 }
 
 // ---- the Chilliki by cause, then one cause and a sum ----
+// The sum offered first: the one that matches the app's rate for these Chilliki, else the first one.
+function firstSum(fam, c) {
+  const h = hintRates(fam.causes[c].left, fam.causes[c].amounts, fam.rates, fam.minCents, fam.maxCents);
+  return (h.find((x) => x.rate != null) || h[0])?.sum ?? null;
+}
 const left = (c) => S.fam.causes[c].left;
 const open = (c) => S.fam.causes[c].ready && left(c) > 0;
 const amount = () => (S.hint != null ? S.hint : parseAmount(S.own));
@@ -173,12 +183,15 @@ function causesView() {
       ? el('button', { class: 'cause', type: 'button', disabled: !open(c), 'aria-pressed': String(S.cause === c), onclick: () => choose(c) }, inside)
       : el('div', { class: 'cause' + (n === 0 ? ' zero' : '') }, inside);
   }));
+  const pick = can && S.cause && open(S.cause) && pickView();
+  const single = CAUSES.filter(open).length === 1;
+  if (pick && single) return [pick, el('h2', {}, T.list.h), list];
   return [
     el('h2', {}, T.list.h),
     !any ? el('p', { class: 'lead' }, T.list.none) : can ? el('p', { class: 'lead' }, T.list.lead) : null,
     list,
     any && !can && el('p', { class: 'note' }, T.err.notReady),
-    can && S.cause && open(S.cause) && pickView(),
+    pick,
   ];
 }
 function choose(c) {
@@ -229,6 +242,13 @@ async function start() {
   try {
     const intent = await api.intent(S.token, S.cause, a);
     run += 1;
+    // Straight to monobank's page (Apple Pay, Google Pay, a card): no second «Go to payment» (owner 18.12.2026).
+    if (intent.payUrl && !api.demo) {
+      Object.assign(S, { ...FRESH, cause: S.cause, intent, sum: intent.amountCents || a, chiliki: intent.chiliki || left(S.cause), went: true });
+      kept.set({ token: S.token, id: intent.id, lang });
+      location.assign(intent.payUrl);
+      return;
+    }
     show('pay', { ...FRESH, cause: S.cause, intent, sum: intent.amountCents || a, chiliki: intent.chiliki || left(S.cause) });
   } catch (e) {
     if (e?.code === 'expired' || e?.code === 'off') return fail(e);
