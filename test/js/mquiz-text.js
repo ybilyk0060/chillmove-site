@@ -64,7 +64,7 @@ export const TEXT = {
     soonNote: 'The giving share and “Grown-up life” are coming in one of the next versions of the app. The allowance, rewards, missions and tasks are already in it.',
     noPay: 'Chilliki are not money: nothing is paid for donations inside the app.',
     change: 'You can change every number in the app.',
-    small: 'For ages 4–6, Chilliki are not swapped for minutes.',
+    small: 'Chilliki can be swapped for minutes at any age, if you switch it on.',
     mission: 'More about the mission of Chill Move',
   },
 
@@ -122,7 +122,7 @@ export const TEXT = {
     soonNote: 'Der Anteil fürs Gute und „Leben wie die Großen“ kommen in einer der nächsten Versionen der App. Wochenvorrat, Wünsche, Missionen und Aufgaben sind schon drin.',
     noPay: 'Chilliki sind kein Geld: In der App wird für Spenden nichts bezahlt.',
     change: 'Jede Zahl können Sie in der App ändern.',
-    small: 'Für Kinder von 4 bis 6 Jahren werden Chilliki nicht gegen Minuten getauscht.',
+    small: 'Den Tausch von Chilliki gegen Minuten können Sie in jedem Alter einschalten.',
     mission: 'Mehr über die Mission von Chill Move',
   },
 
@@ -180,7 +180,7 @@ export const TEXT = {
     soonNote: 'Частка добра й «Доросле життя» з’являться в одній із наступних версій застосунку. Запас, нагороди, місії та завдання в ньому вже є.',
     noPay: 'Чіліки — не гроші: пожертви в застосунку не оплачуються.',
     change: 'Кожне число можна змінити в застосунку.',
-    small: 'Для дітей 4–6 років чіліки на хвилини не обмінюються.',
+    small: 'Обмін чіліків на хвилини можна ввімкнути в будь-якому віці.',
     mission: 'Докладніше про місію Chill Move',
   },
 
@@ -238,7 +238,7 @@ export const TEXT = {
     soonNote: `La part solidaire et «${NB}La vie de grand${NB}» arrivent dans l’une des prochaines versions de l’appli. La réserve, les récompenses, les missions et les tâches y sont déjà.`,
     noPay: `Les Chilliki ne sont pas de l’argent${NB}: aucun don n’est payé dans l’appli.`,
     change: 'Vous pouvez changer chaque nombre dans l’appli.',
-    small: 'De 4 à 6 ans, les Chilliki ne s’échangent pas contre des minutes.',
+    small: 'Vous pouvez activer l’échange des Chilliki contre des minutes à tout âge.',
     mission: 'En savoir plus sur la mission de Chill Move',
   },
 
@@ -296,7 +296,7 @@ export const TEXT = {
     soonNote: 'Доля добра и «Взрослая жизнь» появятся в одной из следующих версий приложения. Запас, награды, миссии и задания в нём уже есть.',
     noPay: 'Чилики — не деньги: пожертвования в приложении не оплачиваются.',
     change: 'Каждое число можно изменить в приложении.',
-    small: 'Для детей 4–6 лет чилики на минуты не меняются.',
+    small: 'Обмен чиликов на минуты можно включить в любом возрасте.',
     mission: 'Подробнее о миссии Chill Move',
   },
 };

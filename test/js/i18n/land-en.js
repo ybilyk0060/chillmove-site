@@ -111,7 +111,7 @@ export default {
     ],
     rKids: 'Chill Move Family covers up to two children.',
     note: 'You can change every number in the app.',
-    small: 'For ages 4–6, Chilliki are not swapped for minutes.',
+    small: 'Chilliki can be swapped for minutes at any age, if you switch it on.',
     disclaimer: 'Not a medical assessment.',
     more: 'How it works, plans and questions',
     code: {

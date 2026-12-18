@@ -113,7 +113,7 @@ export default {
     ],
     rKids: 'Chill Move Family gilt für bis zu zwei Kinder.',
     note: 'Jede Zahl können Sie in der App ändern.',
-    small: 'Für Kinder von 4 bis 6 Jahren werden Chilliki nicht gegen Minuten getauscht.',
+    small: 'Den Tausch von Chilliki gegen Minuten können Sie in jedem Alter einschalten.',
     disclaimer: 'Keine medizinische Einschätzung.',
     more: 'So funktioniert es, Preise und Fragen',
     code: {

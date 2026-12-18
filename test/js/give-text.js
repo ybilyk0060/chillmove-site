@@ -39,6 +39,14 @@ const parts = (minor, lang) => {
 export const usd = (cents, lang) => (lang === 'de' || lang === 'fr' ? parts(cents, lang) + SP + '$' : '$' + parts(cents, lang));
 // Hryvnias from kopecks, with the unit: «135,77 грн», “135.77 UAH”.
 export const uahText = (kop, lang) => parts(kop, lang) + SP + (UNIT[lang] || UNIT.en);
+// The National Bank's rate as it publishes it, four digits after the point
+// (audit 97: «45,23 грн (rate 45,22)» looked like a wrong sum; the sum is
+// the rate's own, rounded up to a kopeck). «45,2249 грн».
+export const rateText = (rate, lang) => {
+  const r = Math.max(0, Math.round((Number(rate) || 0) * 10000));
+  const whole = Math.floor(r / 10000);
+  return fmtInt(whole, lang) + (DEC[lang] ?? DEC.en) + String(r % 10000).padStart(4, '0') + SP + (UNIT[lang] || UNIT.en);
+};
 const slav = (n, one, few, many) => (n % 10 === 1 && n % 100 !== 11 ? one : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? few : many);
 
 // ---- the small rules ----
@@ -83,7 +91,7 @@ export const TEXT = {
     forCause: { kids: 'for children’s sport', animals: 'for helping animals', elderly: 'for helping older people', trees: 'for planting sakura trees' },
     enter: {
       lead: 'Your child gives Chilliki to a good cause in the app. Here you can exchange them for money for that cause.',
-      where: 'The app shows an 8-character code: “Chilliki → Giving share”.',
+      where: 'The app shows an 8-character code: “Chilliki → Good deeds”.',
       label: 'Code from the app', btn: 'Continue',
       short: 'The code has 8 characters.',
       bad: 'This code did not work. Check it in the app and type it again.',
@@ -142,7 +150,7 @@ export const TEXT = {
     },
     err: {
       expiredH: 'This link has expired',
-      expired: 'In the app, open “Chilliki → Giving share” and tap “Turn into real help” again. Or type a new code here.',
+      expired: 'In the app, open “Chilliki → Good deeds” and tap “Turn into real help” again. Or type a new code here.',
       expiredPaid: 'If you have already paid, there is no need to pay again.',
       offH: 'The exchange is switched off for now',
       off: 'The Chilliki stay where they are. Please look in later.',
@@ -164,7 +172,7 @@ export const TEXT = {
     forCause: { kids: 'für den Kindersport', animals: 'für Tiere', elderly: 'für ältere Menschen', trees: 'für Sakura-Bäume' },
     enter: {
       lead: 'Ihr Kind gibt in der App Chilliki für einen guten Zweck. Hier können Sie daraus Geld für diesen Zweck machen.',
-      where: 'Den Code mit 8 Zeichen zeigt die App: „Chilliki → Anteil fürs Gute“.',
+      where: 'Den Code mit 8 Zeichen zeigt die App: „Chilliki → Gute Taten“.',
       label: 'Code aus der App', btn: 'Weiter',
       short: 'Der Code hat 8 Zeichen.',
       bad: 'Der Code passt nicht. Bitte prüfen Sie ihn in der App und geben Sie ihn noch einmal ein.',
@@ -223,7 +231,7 @@ export const TEXT = {
     },
     err: {
       expiredH: 'Der Link ist abgelaufen',
-      expired: 'Öffnen Sie in der App „Chilliki → Anteil fürs Gute“ und tippen Sie noch einmal auf „In echte Hilfe umwandeln“. Oder geben Sie hier einen neuen Code ein.',
+      expired: 'Öffnen Sie in der App „Chilliki → Gute Taten“ und tippen Sie noch einmal auf „In echte Hilfe umwandeln“. Oder geben Sie hier einen neuen Code ein.',
       expiredPaid: 'Wenn Sie schon bezahlt haben, müssen Sie nicht noch einmal zahlen.',
       offH: 'Das Umwandeln ist gerade ausgeschaltet',
       off: 'Die Chilliki bleiben erhalten. Schauen Sie später noch einmal vorbei.',
@@ -245,7 +253,7 @@ export const TEXT = {
     forCause: { kids: 'для дитячого спорту', animals: 'для допомоги тваринам', elderly: 'для допомоги літнім людям', trees: 'для висаджування сакур' },
     enter: {
       lead: 'Дитина віддає чіліки на добру справу в застосунку. Тут ви можете обміняти їх на гроші для цієї справи.',
-      where: 'Код із 8 знаків покаже застосунок: «Чіліки → Частка добра».',
+      where: 'Код із 8 знаків покаже застосунок: «Чіліки → Добрі справи».',
       label: 'Код із застосунку', btn: 'Продовжити',
       short: 'У коді 8 знаків.',
       bad: 'Код не підійшов. Перевірте його в застосунку й введіть ще раз.',
@@ -304,7 +312,7 @@ export const TEXT = {
     },
     err: {
       expiredH: 'Посилання застаріло',
-      expired: 'Відкрийте в застосунку «Чіліки → Частка добра» і натисніть «Перетворити на справжню допомогу» ще раз. Або введіть новий код тут.',
+      expired: 'Відкрийте в застосунку «Чіліки → Добрі справи» і натисніть «Перетворити на справжню допомогу» ще раз. Або введіть новий код тут.',
       expiredPaid: 'Якщо ви вже оплатили, платити вдруге не потрібно.',
       offH: 'Обмін зараз вимкнено',
       off: 'Чіліки лишаються на місці. Зазирніть пізніше.',
@@ -326,7 +334,7 @@ export const TEXT = {
     forCause: { kids: 'pour le sport des enfants', animals: 'pour l’aide aux animaux', elderly: 'pour l’aide aux personnes âgées', trees: 'pour planter des sakuras' },
     enter: {
       lead: 'Votre enfant donne des Chilliki à une bonne cause dans l’appli. Ici, vous pouvez les échanger contre de l’argent pour cette cause.',
-      where: `L’appli affiche un code de 8 caractères${NB}: «${NB}Chilliki → Part solidaire${NB}».`,
+      where: `L’appli affiche un code de 8 caractères${NB}: «${NB}Chilliki → Bonnes actions${NB}».`,
       label: 'Code de l’appli', btn: 'Continuer',
       short: 'Le code compte 8 caractères.',
       bad: 'Ce code ne convient pas. Vérifiez-le dans l’appli et saisissez-le de nouveau.',
@@ -385,7 +393,7 @@ export const TEXT = {
     },
     err: {
       expiredH: 'Ce lien a expiré',
-      expired: `Dans l’appli, ouvrez «${NB}Chilliki → Part solidaire${NB}» et touchez de nouveau «${NB}Transformer en aide réelle${NB}». Ou saisissez un nouveau code ici.`,
+      expired: `Dans l’appli, ouvrez «${NB}Chilliki → Bonnes actions${NB}» et touchez de nouveau «${NB}Transformer en aide réelle${NB}». Ou saisissez un nouveau code ici.`,
       expiredPaid: 'Si vous avez déjà payé, inutile de payer une seconde fois.',
       offH: 'L’échange est désactivé pour le moment',
       off: 'Les Chilliki restent en place. Revenez plus tard.',
@@ -407,7 +415,7 @@ export const TEXT = {
     forCause: { kids: 'для детского спорта', animals: 'для помощи животным', elderly: 'для помощи пожилым людям', trees: 'для посадки сакур' },
     enter: {
       lead: 'Ребёнок отдаёт чилики на доброе дело в приложении. Здесь вы можете обменять их на деньги для этого дела.',
-      where: 'Код из 8 знаков покажет приложение: «Чилики → Доля добра».',
+      where: 'Код из 8 знаков покажет приложение: «Чилики → Добрые дела».',
       label: 'Код из приложения', btn: 'Продолжить',
       short: 'В коде 8 знаков.',
       bad: 'Код не подошёл. Проверьте его в приложении и введите ещё раз.',
@@ -466,7 +474,7 @@ export const TEXT = {
     },
     err: {
       expiredH: 'Ссылка устарела',
-      expired: 'Откройте в приложении «Чилики → Доля добра» и нажмите «Превратить в настоящую помощь» ещё раз. Или введите новый код здесь.',
+      expired: 'Откройте в приложении «Чилики → Добрые дела» и нажмите «Превратить в настоящую помощь» ещё раз. Или введите новый код здесь.',
       expiredPaid: 'Если вы уже оплатили, платить второй раз не нужно.',
       offH: 'Обмен сейчас выключен',
       off: 'Чилики остаются на месте. Загляните позже.',

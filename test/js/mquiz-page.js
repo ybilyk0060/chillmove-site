@@ -14,6 +14,7 @@ import { offerVars } from './offer.js';
 import { storeLink, readMarks, passOn, consentGiven } from './storelink.js';
 import { QUESTIONS, flow, next, back, encode, decode, plan } from './mquiz.js';
 import { TEXT, SHARED_RU } from './mquiz-text.js';
+import { FEATURES } from './features.js';
 
 const PAGE = 'quizm';
 const ASSETS = new URL('..', import.meta.url); // the folder that holds js/, img/, css/
@@ -123,7 +124,10 @@ const brand = () => el('header', { class: 'top' },
   el('nav', {}, CONFIG.langs.filter((x) => x !== lang).map((x) =>
     el('a', { href: '?' + passOn(marks, { lang: x, pick: '1' }), lang: x }, x === 'uk' ? 'UA' : x.toUpperCase()))));
 const check = () => { const i = el('i', { 'aria-hidden': 'true' }); i.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'; return i; };
-const chip = () => el('span', { class: 'chip' }, T.soon);
+// «Soon» only while the stores do not carry the share and «grown-up life» (js/features.js; owner
+// 18.12.2026: «we have built all of it, remove the word»).
+const soon = !FEATURES.life;
+const chip = () => soon && el('span', { class: 'chip' }, T.soon);
 
 function question(id) {
   const Q = QUESTIONS.find((q) => q.id === id), t = T.q[id];
@@ -177,7 +181,7 @@ function result() {
       el('h1', {}, T.head[P.goal]),
       week(P),
       el('ul', { class: 'list' }, lines.map((t) => el('li', {}, check(), t))),
-      el('p', { class: 'fine' }, chip(), T.soonNote, ' ', T.noPay),
+      el('p', { class: 'fine' }, soon && [chip(), T.soonNote, ' '], T.noPay),
       el('p', { class: 'fine' }, T.change, !P.minutes && [' ', T.small])),
     el('section', { class: 'hero' },
       el('div', { class: 'acts', id: 'acts' }, buttons('result')),

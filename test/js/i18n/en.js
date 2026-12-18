@@ -46,7 +46,7 @@ export default {
       { t: 'The rest is earned', d: 'The mission of the day with the camera, or a task from you, earns +{perAction} Chilliki, up to {perDay} times a day.' },
       { t: 'Spend or save', d: 'A reward from your list, one goal for the whole family, or extra time on top of main time, {block} min at a time. You can turn off swapping Chilliki for minutes.' },
     ],
-    spendSmall: 'A reward from your list, or one goal for the whole family. For ages 4–6, Chilliki cannot be swapped for minutes.',
+    spendSmall: 'A reward from your list, or one goal for the whole family. Chilliki can be swapped for minutes at any age, if you switch it on.',
     note: 'The price is known in advance and the choice is your child’s. You don’t have to decide and explain every time.',
   },
   load: 'Putting your family’s plan together…',

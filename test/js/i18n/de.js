@@ -46,7 +46,7 @@ export default {
       { t: 'Den Rest verdient Ihr Kind', d: 'Eine Mission des Tages mit der Kamera oder eine Aufgabe von Ihnen bringt +{perAction} Chilliki. Höchstens {perDay}-mal am Tag.' },
       { t: 'Tauschen oder sparen', d: 'Ein Wunsch von Ihrer Liste, ein Ziel für die ganze Familie oder Extrazeit zur Grundzeit, immer {block} Min. auf einmal. Den Tausch gegen Minuten können Sie ausschalten.' },
     ],
-    spendSmall: 'Ein Wunsch von Ihrer Liste oder ein Ziel für die ganze Familie. Für Kinder von 4 bis 6 Jahren werden Chilliki nicht gegen Minuten getauscht.',
+    spendSmall: 'Ein Wunsch von Ihrer Liste oder ein Ziel für die ganze Familie. Den Tausch von Chilliki gegen Minuten können Sie in jedem Alter einschalten.',
     note: 'Der Preis steht vorher fest, die Wahl hat Ihr Kind. Sie müssen nicht jedes Mal entscheiden und erklären.',
   },
   load: 'Wir stellen den Plan für Ihre Familie zusammen …',

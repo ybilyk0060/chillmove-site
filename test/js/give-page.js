@@ -15,7 +15,7 @@ import { pickLang } from './lang.js';
 import { FEATURES } from './features.js';
 import { TEXT as MISSION } from './mission.js';
 import { createApi, CAUSES, CODE_ALPHABET, kopAtRate } from './give-api.js';
-import { TEXT, ICONS, LANG_LABEL, POLL_MS, LATE_MS, MAX_MS, normCode, tokenFromHash, parseAmount, amountOk, hintRates, usd, uahText, fmtInt, claimNote } from './give-text.js';
+import { TEXT, ICONS, LANG_LABEL, POLL_MS, LATE_MS, MAX_MS, normCode, tokenFromHash, parseAmount, amountOk, hintRates, usd, uahText, rateText, fmtInt, claimNote } from './give-text.js';
 import { bars, barAttrs, fillStyle, goalsFor } from './give-bars.js';
 
 const SAVED_KEY = 'cm_lang2'; // the same key as the other pages; set only by the language switcher
@@ -354,7 +354,7 @@ function leave() { stopPolling(); kept.clear(); S.paidBefore = S.waiting || S.st
 function payNote() {
   const inv = S.intent.invoice;
   if (inv.currency === 'USD') return T.pay.usd;
-  const first = inv.amount && inv.rate ? T.pay.uah(uahText(inv.amount, lang), uahText(Math.round(inv.rate * 100), lang), usd(100, lang)) : T.pay.uahPlain;
+  const first = inv.amount && inv.rate ? T.pay.uah(uahText(inv.amount, lang), rateText(inv.rate, lang), usd(100, lang)) : T.pay.uahPlain;
   return first + ' ' + T.pay.card;
 }
 function payView() {

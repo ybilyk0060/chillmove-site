@@ -46,7 +46,7 @@ export default {
       { t: 'Le reste se gagne', d: 'La mission du jour avec la caméra, ou une tâche de votre part, rapporte +{perAction} Chilliki, jusqu’à {perDay} fois par jour.' },
       { t: 'Dépenser ou économiser', d: 'Une récompense de votre liste, un objectif pour toute la famille, ou du temps en plus du temps de base, {block} min à la fois. Vous pouvez désactiver l’échange contre des minutes.' },
     ],
-    spendSmall: 'Une récompense de votre liste, ou un objectif pour toute la famille. De 4 à 6 ans, les Chilliki ne s’échangent pas contre des minutes.',
+    spendSmall: 'Une récompense de votre liste, ou un objectif pour toute la famille. Vous pouvez activer l’échange des Chilliki contre des minutes à tout âge.',
     note: 'Le prix est connu à l’avance et le choix revient à votre enfant. Vous n’avez pas à décider et à expliquer à chaque fois.',
   },
   load: 'Nous préparons le plan de votre famille…',
