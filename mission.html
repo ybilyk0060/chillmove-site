@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chill Move: a parent’s helper for calmer screen time</title>
-<meta name="description" content="Chill Move is a parent’s helper: you set the screen rules once and the app says “time’s up”. Your child moves in front of the camera, earns Chilliki and decides what to spend them on.">
+<title>Chill Move · Our mission</title>
+<meta name="description" content="Our task is to help you raise an independent child: one who makes their own decisions, sets priorities and gets ready for grown-up life. With Chill Move they practise it every week, starting with screen time.">
 <meta property="og:title" content="Chill Move: less arguing about screens, a calmer home">
 <meta property="og:description" content="A parent’s helper: you set the rules once, the app says “time’s up”. Your child moves, earns Chilliki and decides what to spend them on.">
 <meta property="og:image" content="https://chill-move.com/test/img/store-en-01-limit.jpg">
@@ -80,8 +80,11 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .coin.p1{left:0;bottom:50%}.coin.p2{right:0;bottom:62%;animation-delay:1.2s}.coin.p3{right:2%;bottom:6%;animation-delay:2.4s}
 @keyframes rise{0%{opacity:0;transform:translateY(14px) scale(.8)}18%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}
 
-.sec{margin-top:72px}
-.sec>h2{font-size:clamp(26px,7.4vw,36px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0;text-wrap:balance}
+.sec{margin-top:56px}
+.sec>h1,.sec>h2{font-size:clamp(26px,7.4vw,36px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0;text-wrap:balance}
+/* mission.html: the page starts with a block, and its name in the bar leads home */
+.top+.sec{margin-top:28px}
+.top a.brand{color:var(--cm-text);text-decoration:none}
 .glass{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.09);border-radius:24px}
 /* three steps, each with a moving picture */
 .steps3{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -20px 0;padding:0 20px 14px;scroll-padding:0 20px;scrollbar-width:none}
@@ -196,7 +199,8 @@ button.plan{display:block;width:100%;text-align:left;font:inherit;color:inherit;
   .spot{width:440px;height:330px;margin-top:-10px}.spot:before{width:440px;height:440px}
   .hero2 .mascot{width:330px;height:330px;margin-left:-165px}
   .sec{margin-top:120px}
-  .sec>h2{font-size:46px}
+  .sec>h1,.sec>h2{font-size:46px}
+  .top+.sec{margin-top:64px}
   .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;overflow:visible;margin:28px 0 0;padding:0}.step{width:auto;max-width:none}
   .step .pic{height:180px}
   .nums{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 0;margin-top:18px}.num{flex-direction:column;text-align:center;padding:22px 16px;gap:10px}.num+.num{border-top:0;border-left:1px solid rgba(255,255,255,.08)}.num b{font-size:52px;min-width:0}
@@ -243,7 +247,13 @@ import { storeLink, readMarks, passOn, consentGiven } from './test/js/storelink.
 // stores already have (js/features.js). The share and the mode are the blocks of the mission page (js/mission.js).
 import { NEW, sections as homeSections } from './test/js/home-new.js';
 import { FEATURES } from './test/js/features.js';
-import { blocks as missionBlocks } from './test/js/mission.js';
+import { blocks as missionBlocks, TEXT as MISSION_TEXT } from './test/js/mission.js';
+// Owner 18.12.2026: shorter pages. js/pages.js says which blocks a page shows; home/mission.build.mjs makes
+// mission.html out of this file by turning the name below into 'mission'.
+import { PAGE_PLAN, BACK_HOME, PRICE_NOTE, MISSION_END } from './test/js/pages.js';
+const PAGE = 'mission';
+const PLAN = PAGE_PLAN[PAGE];
+const has = (name) => PLAN.blocks.includes(name);
 
 // The lines the home page had before 17.12.2026 and still uses (buttons, plans, what is free, what the app sees).
 // The first screen and the new blocks: js/home-new.js.
@@ -261,7 +271,7 @@ const OWN = {
     withCode: (d) => `${d} days free after the quiz`, pick: 'Tap a plan to see how to get more free days', codeH: 'Take the quiz and get a code for {d} free days', copy: 'Copy', copied: 'Copied', redeemIos: 'Redeem in the App Store', redeemPlay: 'Redeem in Google Play', codeNote: 'Redeem the code before you subscribe. Without a code: {t}.', noCode: 'This plan has no code: {t}.',
     sees: 'What Chill Move sees',
     seesText: 'Only which apps are open and for how long.',
-    nos: ['No location', 'No messages', 'No browser history', 'Camera video is not saved'],
+    nos: ['No location', 'No messages', 'No browser history'],
     principles: 'Our principles and your family’s privacy',
     endH: 'Start with 11 questions', endH2: 'Ready to try?', endSub2: 'Install the app, or answer 11 questions first and get a plan for the first week.',
     endSub: '11 questions. You get a plan for the first week.',
@@ -281,7 +291,7 @@ const OWN = {
     withCode: (d) => `${d} Tage kostenlos nach dem Quiz`, pick: 'Tippen Sie auf einen Tarif und sehen Sie, wie Sie mehr kostenlose Tage bekommen', codeH: 'Machen Sie das Quiz und erhalten Sie einen Code für {d} kostenlose Tage', copy: 'Kopieren', copied: 'Kopiert', redeemIos: 'Im App Store einlösen', redeemPlay: 'Bei Google Play einlösen', codeNote: 'Lösen Sie den Code ein, bevor Sie das Abo abschließen. Ohne Code: {t}.', noCode: 'Für diesen Tarif gibt es keinen Code: {t}.',
     sees: 'Was Chill Move sieht',
     seesText: 'Nur, welche Apps geöffnet sind und wie lange.',
-    nos: ['Kein Standort', 'Keine Nachrichten', 'Kein Browserverlauf', 'Kamera-Videos werden nicht gespeichert'],
+    nos: ['Kein Standort', 'Keine Nachrichten', 'Kein Browserverlauf'],
     principles: 'Unsere Prinzipien und die Privatsphäre Ihrer Familie',
     endH: 'Beginnen Sie mit 11 Fragen', endH2: 'Bereit zum Ausprobieren?', endSub2: 'Installieren Sie die App oder beantworten Sie zuerst 11 Fragen: Sie bekommen einen Startplan für die erste Woche.',
     endSub: '11 Fragen. Sie bekommen einen Startplan für die erste Woche.',
@@ -301,7 +311,7 @@ const OWN = {
     withCode: (d) => `${d} ${d % 10 === 1 && d % 100 !== 11 ? 'день' : [2, 3, 4].includes(d % 10) && ![12, 13, 14].includes(d % 100) ? 'дні' : 'днів'} безкоштовно після квізу`, pick: 'Натисніть на план, щоб дізнатися, як отримати більше безкоштовних днів', codeH: 'Пройдіть квіз і отримайте код на {d} безкоштовних днів', copy: 'Скопіювати', copied: 'Скопійовано', redeemIos: 'Активувати в App Store', redeemPlay: 'Активувати в Google Play', codeNote: 'Активуйте код до оформлення підписки. Без коду: {t}.', noCode: 'Для цього плану коду немає: {t}.',
     sees: 'Що бачить Chill Move',
     seesText: 'Лише які застосунки відкриті й скільки часу.',
-    nos: ['Без геолокації', 'Без листування', 'Без історії браузера', 'Відео з камери не зберігається'],
+    nos: ['Без геолокації', 'Без листування', 'Без історії браузера'],
     principles: 'Наші принципи і приватність родини',
     endH: 'Почніть із 11 запитань', endH2: 'Готові спробувати?', endSub2: 'Встановіть застосунок або спершу дайте відповідь на 11 запитань і отримайте план на перший тиждень.',
     endSub: '11 запитань. Ви отримаєте план на перший тиждень.',
@@ -321,7 +331,7 @@ const OWN = {
     withCode: (d) => `${d} jours gratuits après le quiz`, pick: 'Touchez une formule pour savoir comment obtenir plus de jours gratuits', codeH: 'Faites le quiz et recevez un code pour {d} jours gratuits', copy: 'Copier', copied: 'Copié', redeemIos: 'Utiliser dans l’App Store', redeemPlay: 'Utiliser sur Google Play', codeNote: 'Utilisez le code avant de vous abonner. Sans code\u202f: {t}.', noCode: 'Cette formule n’a pas de code\u202f: {t}.',
     sees: 'Ce que voit Chill Move',
     seesText: 'Seulement quelles applis sont ouvertes et pendant combien de temps.',
-    nos: ['Pas de localisation', 'Pas de messages', 'Pas d’historique de navigation', 'La vidéo de la caméra n’est pas enregistrée'],
+    nos: ['Pas de localisation', 'Pas de messages', 'Pas d’historique de navigation'],
     principles: 'Nos principes et la confidentialité de votre famille',
     endH: 'Commencez par 11 questions', endH2: 'Envie d’essayer ?', endSub2: 'Installez l’appli, ou répondez d’abord à 11 questions et recevez un plan de départ pour la première semaine.',
     endSub: '11 questions. Vous recevez un plan de départ pour la première semaine.',
@@ -342,8 +352,9 @@ if (lang === 'ru') { DICT.ru = (await import('./test/js/i18n/ru.js')).default; O
 const T = DICT[lang], O = OWN[lang];
 const N = NEW[lang] || NEW.en;
 document.documentElement.lang = lang;
-document.title = N.title;
-document.querySelector('meta[name="description"]')?.setAttribute('content', N.desc);
+const M = MISSION_TEXT[lang] || MISSION_TEXT.en;
+document.title = PAGE === 'mission' ? CONFIG.name + ' · ' + M.mission.kicker : N.title;
+document.querySelector('meta[name="description"]')?.setAttribute('content', PAGE === 'mission' ? M.mission.lead : N.desc);
 
 function el(tag, attrs = {}, ...kids) {
   const n = document.createElement(tag);
@@ -367,7 +378,7 @@ const vars = {
 // The campaign tags of the ad travel on to the short quiz (11 questions; the long one stays at /test/)
 // and to the store links. The ad network's click identifier goes into the store link only after consent.
 const marks = readMarks(params);
-const test = 'quiz-mission.html?' + passOn(marks, { lang });
+const test = PLAN.quiz + '?' + passOn(marks, { lang });
 const longTest = 'test/?' + passOn(marks, { lang });
 const storeHref = (s) => storeLink(s, CONFIG, { ...marks, page: 'home', consent: consentGiven(needsConsent, lang) });
 const play = storeHref('android');
@@ -432,7 +443,7 @@ function plansBox() {
     if (!c) { box.append(el('p', { cls: 'small' }, fmt(O.noCode, { t: trialText(vars.monthDays) }))); return; }
     // Owner 13.12.2026: the code itself is given only after the quiz; the quiz reads the plan.
     box.append(el('p', { cls: 'big' }, fmt(O.codeH, { d: c.days })),
-      el('div', { cls: 'acts' }, el('a', { cls: 'btn', href: 'quiz-mission.html?' + passOn(marks, { lang, plan }), onclick: () => track('home_cta_click', { via: 'plan_' + plan }) }, O.cta + ' · ' + O.time)),
+      el('div', { cls: 'acts' }, el('a', { cls: 'btn', href: PLAN.quiz + '?' + passOn(marks, { lang, plan }), onclick: () => track('home_cta_click', { via: 'plan_' + plan }) }, O.cta + ' · ' + O.time)),
       el('p', { cls: 'small' }, fmt(O.codeNote, { t: trialText(vars.days) })));
   }
   cards[0].setAttribute('aria-pressed', 'true');
@@ -476,36 +487,36 @@ const legal = [
   ...(PAGES.principles?.live ? [' · ', el('a', { href: PAGES.principles.url + '?lang=' + lang }, O.principles)] : []),
   ' · ', el('a', { href: longTest }, O.longQuiz),
 ];
-const shots = el('div', { cls: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `test/img/store-${(CONFIG.shotLangs || ['en', 'de', 'uk']).includes(lang) ? lang : 'en'}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 })));
+// The pieces the motion below needs (the swipe rows, the first buttons, the fixed button) are made only on a
+// page that shows their block.
+const shots = has('inside') && el('div', { cls: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `test/img/store-${(CONFIG.shotLangs || ['en', 'de', 'uk']).includes(lang) ? lang : 'en'}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 })));
 const dots = el('div', { cls: 'dots', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => el('i', i ? {} : { cls: 'on' })));
-const dock = el('div', { cls: 'dock' }, canInstall ? store('dock', 'btn', O.install) : cta('dock'));
-const steps = el('div', { cls: 'steps3' }, N.how.steps.map(([t, d], i) => el('div', { cls: 'step glass' },
+// The fixed button belongs to the page with the first screen; a short page has its buttons at the end.
+const dock = has('hero') && el('div', { cls: 'dock' }, canInstall ? store('dock', 'btn', O.install) : cta('dock'));
+const steps = has('how') && el('div', { cls: 'steps3' }, N.how.steps.map(([t, d], i) => el('div', { cls: 'step glass' },
   el('div', { cls: 'pic', 'aria-hidden': 'true' }, pics[i]()),
   el('span', { cls: 'no' }, '0' + (i + 1)),
   el('b', {}, t),
   el('p', {}, fmt(d, vars)))));
 const stepDots = el('div', { cls: 'dots', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => el('i', i ? {} : { cls: 'on' })));
-const heroActs = buy('hero');
+const heroActs = has('hero') && buy('hero');
+const homeHref = './?' + passOn(marks, { lang });
 const end = el('section', { cls: 'sec end' },
   el('div', { cls: 'spot', 'aria-hidden': 'true' }, el('div', { cls: 'mascot', id: 'cheer' })),
-  el('h2', {}, canInstall ? O.endH2 : O.endH),
-  el('p', { cls: 'lead' }, fmt(canInstall ? O.endSub2 : O.endSub, vars)),
-  buy('end'));
+  // mission.html: its own quiz has no «11 questions» (js/pages.js MISSION_END).
+  el('h2', {}, canInstall || PAGE !== 'home' ? O.endH2 : O.endH),
+  el('p', { cls: 'lead' }, PAGE !== 'home' ? MISSION_END[lang] || MISSION_END.en : fmt(canInstall ? O.endSub2 : O.endSub, vars)),
+  buy('end'),
+  // mission.html: a plain way back to the home page.
+  PAGE !== 'home' && el('p', { cls: 'under' }, el('a', { href: homeHref }, '← ' + (BACK_HOME[lang] || BACK_HOME.en))));
 
 // The blocks of js/home-new.js and of js/mission.js, built with this page's helpers and numbers.
 const NS = homeSections({ el, rv, fmt, vars, lang, missionHref: 'mission.html?' + passOn(marks, { lang }) });
-const MS = missionBlocks({ el, rv, coin, svg, vars, lang, live: FEATURES.life });
+const MS = missionBlocks({ el, rv, coin, svg, vars, lang, live: FEATURES.life, page: PAGE });
 
-document.getElementById('app').replaceChildren(
-  el('div', { cls: 'sky', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')),
-  el('main', { cls: 'lp' },
-  el('header', { cls: 'top' },
-    el('div', { cls: 'brand' }, el('img', { src: 'test/img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name),
-    el('nav', {},
-      CONFIG.langs.filter((x) => x !== lang).map((x) => el('a', { href: '?lang=' + x + '&pick=1', lang: x }, OWN[x].lang)),
-      el('a', { cls: 'btn navcta', href: test, onclick: () => track('home_cta_click', { via: 'top' }) }, O.navCta))),
-
-  el('section', { cls: 'hero2' },
+// Every block a page may show, by its name in js/pages.js. A page builds only its own.
+const BLOCK = {
+  hero: () => el('section', { cls: 'hero2' },
     el('div', {}, el('span', { cls: 'eyebrow' }, N.tag)),
     el('h1', {}, h1b.length ? [h1a + '. ', el('em', {}, h1b.join('. '))] : N.h1),
     el('p', { cls: 'lead' }, N.sub),
@@ -513,38 +524,36 @@ document.getElementById('app').replaceChildren(
     stage(),
     heroActs),
 
-  NS.helper,
+  helper: () => NS.helper,
 
-  MS.mission,
-
-  el('section', { cls: 'sec', id: 'how' },
+  how: () => el('section', { cls: 'sec', id: 'how' },
     rv(el('h2', {}, N.how.h)),
     rv(steps), stepDots,
     rv(el('div', { cls: 'nums glass' },
       [[CHILLIKI.allowance, ''], [CHILLIKI.perAction, '+'], [CHILLIKI.perDay, '']].map(([n, pre, post = ''], i) =>
         el('div', { cls: 'num' }, coin(), el('b', { 'data-n': n, 'data-pre': pre, 'data-post': post }, pre + n + post), el('span', {}, N.how.nums[i])))))),
 
-  el('section', { cls: 'sec' },
+  inside: () => el('section', { cls: 'sec' },
     rv(el('h2', {}, T.res.insideH)),
     rv(shots), dots),
 
-  NS.choice,
+  choice: () => NS.choice,
 
-  // What every child has comes first, then the mode from 8 (owner 17.12.2026).
-  MS.give,
+  // What every child has comes first, then the mode from 8 (owner 17.12.2026). The giving share carries the
+  // money collected for each of the four causes (owner 18.12.2026); the same block stands on mission.html.
+  give: () => MS.give,
 
-  MS.pay,
+  life: () => MS.life,
 
-  MS.life,
-
-  el('section', { cls: 'sec', id: 'safe' },
+  safe: () => el('section', { cls: 'sec', id: 'safe' },
     NS.safe,
     rv(el('h3', { cls: 'hn-sub' }, O.sees)),
     rv(el('p', { cls: 'lead2' }, O.seesText)),
     rv(el('div', { cls: 'nos' }, O.nos.map((t) => el('span', { cls: 'no1' }, svg('check', 'span'), t)))),
     PAGES.principles?.live && rv(el('p', { cls: 'under', style: 'text-align:left' }, el('a', { href: PAGES.principles.url + '?lang=' + lang }, O.principles)))),
 
-  el('section', { cls: 'sec pay' },
+  // The plans, the quiz with its code (one quiz button: the one of the chosen plan), the store, the conditions.
+  price: () => el('section', { cls: 'sec pay' },
     rv(el('h2', {}, O.priceH)),
     rv(el('div', { cls: 'price' },
       el('h3', {}, T.fin.family, el('span', { cls: 'chip' }, fmt(T.fin.chip, vars))),
@@ -553,22 +562,39 @@ document.getElementById('app').replaceChildren(
         el('p', { cls: 'big' }, fmt(T.fin.web.title, vars)),
         el('a', { cls: 'btn', href: CONFIG.webPay.url, rel: 'noopener', onclick: () => track('web_pay_click', { via: 'home' }) }, T.fin.web.cta),
         el('p', { cls: 'small' }, fmt(T.fin.web.note, vars))),
-      buy('price'),
-      el('p', { cls: 'small' }, fmt(T.fin.small, vars)))),
+      canInstall ? [el('div', { cls: 'acts buyrow' }, store('price', 'btn', O.install)), under()] : under(),
+      el('p', { cls: 'small' }, PRICE_NOTE[lang] || PRICE_NOTE.en))),
     rv(el('div', { cls: 'freep glass' },
       el('h3', {}, O.freeH),
       el('ul', {}, O.freeList.map((t) => el('li', {}, svg('check', 'span'), fmt(t, vars))))))),
 
-  el('section', { cls: 'sec faqs' },
+  faq: () => el('section', { cls: 'sec faqs' },
     rv(el('h2', {}, T.fin.faqH)),
     [...T.fin.faq, ...MS.faq, ...(CONFIG.stores.ios.live ? [] : [{ q: O.devQ, a: O.devA }])].map((f) => rv(el('details', { cls: 'faq' }, el('summary', {}, f.q), el('p', { cls: 'body' }, fmt(f.a, vars)))))),
 
-  rv(end),
+  missionLink: () => NS.mission,
+
+  // mission.html: the mission with the four values, as the page's own heading.
+  mission: () => MS.mission,
+
+  end: () => rv(end),
+};
+
+document.getElementById('app').replaceChildren(
+  el('div', { cls: 'sky', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')),
+  el('main', { cls: 'lp' },
+  el('header', { cls: 'top' },
+    el(PAGE === 'home' ? 'div' : 'a', { cls: 'brand', ...(PAGE === 'home' ? {} : { href: homeHref }) }, el('img', { src: 'test/img/icon.png', alt: '', width: 32, height: 32 }), CONFIG.name),
+    el('nav', {},
+      CONFIG.langs.filter((x) => x !== lang).map((x) => el('a', { href: '?lang=' + x + '&pick=1', lang: x }, OWN[x].lang)),
+      el('a', { cls: 'btn navcta', href: test, onclick: () => track('home_cta_click', { via: 'top' }) }, O.navCta))),
+
+  PLAN.blocks.map((name) => BLOCK[name]()),
 
   el('footer', { cls: 'links' },
     legal, ' · ', el('a', { href: 'mailto:' + CONFIG.supportEmail }, O.contact + ': ' + CONFIG.supportEmail)),
   ),
-  dock,
+  ...(dock ? [dock] : []),
 );
 
 // Motion: blocks come in on scroll, numbers count up, the hero at the end starts cheering when seen.
@@ -596,9 +622,9 @@ if ('IntersectionObserver' in window) {
   const seen = new Set();
   const dk = new IntersectionObserver((es) => {
     es.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
-    dock.classList.toggle('on', seen.size === 0 && scrollY > 200);
+    if (dock) dock.classList.toggle('on', seen.size === 0 && scrollY > 200);
   });
-  dk.observe(heroActs[0]); dk.observe(end); dk.observe(document.querySelector('.price .acts'));
+  if (dock) [heroActs && heroActs[0], end, document.querySelector('.price .buyrow')].filter(Boolean).forEach((n) => dk.observe(n));
 } else {
   document.querySelectorAll('.rv').forEach((n) => n.classList.add('in'));
   document.getElementById('cheer').classList.add('cheer');
@@ -608,7 +634,8 @@ const follow = (row, dots) => row.addEventListener('scroll', () => {
   const at = kids.reduce((b, k, i) => Math.abs(k.offsetLeft + k.offsetWidth / 2 - mid) < Math.abs(kids[b].offsetLeft + kids[b].offsetWidth / 2 - mid) ? i : b, 0);
   [...dots.children].forEach((d, i) => d.classList.toggle('on', i === at));
 }, { passive: true });
-follow(shots, dots); follow(steps, stepDots);
+if (shots) follow(shots, dots);
+if (steps) follow(steps, stepDots);
 
 function askConsent(done) {
   const bar = el('div', { cls: 'cookie' }, el('p', {}, T.cookie.text),
@@ -616,7 +643,7 @@ function askConsent(done) {
     el('button', { cls: 'ghost', onclick: () => { bar.remove(); done(false); } }, T.cookie.no));
   document.body.append(bar);
 }
-initAnalytics({ site: 'chill-move-mission', ...marks.utm, lang }, lang, askConsent);
+initAnalytics({ site: PLAN.site, ...marks.utm, lang }, lang, askConsent);
 track('home_open', {}, { once: true });
 </script>
 </body>

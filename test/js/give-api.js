@@ -26,8 +26,8 @@
 //
 // For work on the page without the server: on localhost with ?demo=1 the answers below are used instead
 // (demoApi; they are written the way the server answers). Other values of demo= show the other states:
-// off, notready, expired, empty, late, lost, aged, failed, refunded, norate, payoff, usd, nocount, net. On
-// any other host demo= does nothing.
+// off, notready, expired, empty, late, lost, aged, failed, refunded, norate, payoff, usd, nocount, net; goals
+// answers as 1 and the bars use made-up goals (js/give-bars.js). On any other host demo= does nothing.
 
 export const GIVING_URL = 'https://tecjneifjlyarjdyjgqr.supabase.co/functions/v1/giving';
 

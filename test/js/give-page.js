@@ -16,6 +16,7 @@ import { FEATURES } from './features.js';
 import { TEXT as MISSION } from './mission.js';
 import { createApi, CAUSES, CODE_ALPHABET, kopAtRate } from './give-api.js';
 import { TEXT, ICONS, LANG_LABEL, POLL_MS, LATE_MS, MAX_MS, normCode, tokenFromHash, parseAmount, amountOk, hintRates, usd, uahText, fmtInt, claimNote } from './give-text.js';
+import { bars, barAttrs, fillStyle, goalsFor } from './give-bars.js';
 
 const SAVED_KEY = 'cm_lang2'; // the same key as the other pages; set only by the language switcher
 const ASSETS = new URL('..', import.meta.url); // the folder that holds js/, img/, css/
@@ -92,6 +93,7 @@ const FRESH = { cause: null, hint: null, own: '', err: '', intent: null, claim: 
 // How much has been collected for each cause (the public counter, the same numbers as on mission.html): asked
 // once, quietly, and only when the exchange is out. When the answer does not come the causes show no sum.
 let collected = null;
+let drawn = false; // the bars grow once, on the first view with them; later views of the list show them still
 if (FEATURES.giving === true || api.demo) {
   api.publicStats().then((d) => { collected = d.causes; if (S.view === 'causes') render(); }).catch(() => { /* no counter */ });
 }
@@ -154,11 +156,18 @@ const sumLine = (n, sum, c) => [el('span', { class: 'n' }, coin(), T.chiliki(n))
 function causesView() {
   const any = CAUSES.some((c) => left(c) > 0);
   const can = CAUSES.some(open);
+  // The bars (js/give-bars.js): each cause's part of all the money collected, or of its goal once there is one.
+  const bs = collected && bars(Object.fromEntries(CAUSES.map((c) => [c, collected[c].receivedCents])), lang, causeTitle, goalsFor(api.demo));
+  const still = drawn;
+  drawn ||= !!bs;
   const list = el('div', { class: 'causes' }, CAUSES.map((c) => {
     const n = left(c);
-    // Under the name: how much has been collected for this cause by everybody («$0» while it is nothing).
+    // Under the name: how much has been collected for this cause by everybody («$0» while it is nothing; with a
+    // goal «$186.50 из $500»), and the bar. Inside a button the bar is only drawn: the button's name already
+    // says the cause and the sum.
+    const bar = bs && el('span', { class: 'bar' + (still ? ' still' : ''), ...barAttrs(bs[c], can) }, el('i', { style: fillStyle(bs[c]) }));
     const inside = [el('span', { class: 'ico', 'aria-hidden': 'true' }, ICONS[c]),
-      el('b', {}, causeTitle(c), collected && el('small', {}, T.list.collected(usd(collected[c].receivedCents, lang)))),
+      el('b', {}, causeTitle(c), bs && el('small', {}, T.list.collected(bs[c].text)), bar),
       el('span', { class: 'n', 'aria-label': T.chiliki(n) }, coin(), fmtInt(n, lang))];
     return can
       ? el('button', { class: 'cause', type: 'button', disabled: !open(c), 'aria-pressed': String(S.cause === c), onclick: () => choose(c) }, inside)
