@@ -40,8 +40,9 @@ export const usd = (cents, lang) => (lang === 'de' || lang === 'fr' ? parts(cent
 // Hryvnias from kopecks, with the unit: «135,77 грн», “135.77 UAH”.
 export const uahText = (kop, lang) => parts(kop, lang) + SP + (UNIT[lang] || UNIT.en);
 // The National Bank's rate as it publishes it, four digits after the point
-// (audit 97: «45,23 грн (rate 45,22)» looked like a wrong sum; the sum is
-// the rate's own, rounded up to a kopeck). «45,2249 грн».
+// (audit 97: «45,23 грн (rate 45,22)» looked like a wrong sum). The sum is
+// the dollars times this rate, to the nearest kopeck (give-api.js kopAtRate,
+// the server's rule): «45,22 грн (курс 45,2249 грн за $1)».
 export const rateText = (rate, lang) => {
   const r = Math.max(0, Math.round((Number(rate) || 0) * 10000));
   const whole = Math.floor(r / 10000);
@@ -231,7 +232,7 @@ export const TEXT = {
     },
     err: {
       expiredH: 'Der Link ist abgelaufen',
-      expired: 'Öffnen Sie in der App „Chilliki → Gute Taten“ und tippen Sie noch einmal auf „In echte Hilfe umwandeln“. Oder geben Sie hier einen neuen Code ein.',
+      expired: 'Öffnen Sie in der App „Chilliki → Gute Taten“ und tippen Sie noch einmal auf „In echte Hilfe verwandeln“. Oder geben Sie hier einen neuen Code ein.',
       expiredPaid: 'Wenn Sie schon bezahlt haben, müssen Sie nicht noch einmal zahlen.',
       offH: 'Das Umwandeln ist gerade ausgeschaltet',
       off: 'Die Chilliki bleiben erhalten. Schauen Sie später noch einmal vorbei.',
@@ -393,7 +394,7 @@ export const TEXT = {
     },
     err: {
       expiredH: 'Ce lien a expiré',
-      expired: `Dans l’appli, ouvrez «${NB}Chilliki → Bonnes actions${NB}» et touchez de nouveau «${NB}Transformer en aide réelle${NB}». Ou saisissez un nouveau code ici.`,
+      expired: `Dans l’appli, ouvrez «${NB}Chilliki → Bonnes actions${NB}» et touchez de nouveau «${NB}Transformer en vraie aide${NB}». Ou saisissez un nouveau code ici.`,
       expiredPaid: 'Si vous avez déjà payé, inutile de payer une seconde fois.',
       offH: 'L’échange est désactivé pour le moment',
       off: 'Les Chilliki restent en place. Revenez plus tard.',

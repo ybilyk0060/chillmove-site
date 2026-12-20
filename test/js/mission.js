@@ -50,7 +50,7 @@ export const TEXT = {
       chip: 'Coming soon · from age 8', chipLive: 'From age 8',
       h: 'Grown-up life, in Chilliki',
       lead: 'From age 8 the Chilliki of the week become pay. First what has to be paid, then the wishes: the way grown-ups do it. What is left is your child’s to manage alone. These are first lessons in handling what you have earned.',
-      week: 'My week', salary: 'Weekly pay', room: 'My room', tax: 'Family tax', share: 'Giving share', paid: 'Paid', given: 'Given', left: 'Left for wishes:',
+      week: 'My week', salary: 'Chilliki for the week', room: 'My room', tax: 'Family tax', share: 'Giving share', paid: 'Paid', given: 'Given', left: 'Left for wishes:',
       points: [
         ['The room:', 'a small, symbolic payment. No debts and no penalties: it is practice, not pressure.'],
         ['Family tax:', 'a tenth for something the whole family shares. What exactly, you decide together.'],
@@ -95,7 +95,7 @@ export const TEXT = {
       chip: 'Bald · ab 8 Jahren', chipLive: 'Ab 8 Jahren',
       h: 'Leben wie die Großen, in Chilliki',
       lead: 'Ab 8 Jahren werden die Chilliki der Woche zum Wochenlohn. Erst das, was bezahlt werden muss, dann die Wünsche: so wie bei den Großen. Über das, was bleibt, verfügt Ihr Kind selbst. Das sind erste Lektionen im Umgang mit dem, was man verdient hat.',
-      week: 'Meine Woche', salary: 'Wochenlohn', room: 'Mein Zimmer', tax: 'Familiensteuer', share: 'Anteil fürs Gute', paid: 'Bezahlt', given: 'Gegeben', left: 'Bleibt für Wünsche:',
+      week: 'Meine Woche', salary: 'Chilliki für die Woche', room: 'Mein Zimmer', tax: 'Familiensteuer', share: 'Anteil fürs Gute', paid: 'Bezahlt', given: 'Gegeben', left: 'Bleibt für Wünsche:',
       points: [
         ['Das Zimmer:', 'ein kleiner, symbolischer Betrag. Ohne Schulden und ohne Strafen: Übung, kein Druck.'],
         ['Familiensteuer:', 'ein Zehntel für etwas Gemeinsames. Wofür genau, entscheiden Sie zusammen.'],
@@ -140,7 +140,7 @@ export const TEXT = {
       chip: 'Скоро · з 8 років', chipLive: 'З 8 років',
       h: 'Доросле життя в чіліках',
       lead: 'З 8 років чіліки за тиждень стають зарплатою. Спочатку обов’язкове, потім бажання: як у дорослих. Тим, що лишилося, дитина розпоряджається сама. Це перші уроки поводження із заробленим.',
-      week: 'Мій тиждень', salary: 'Зарплата за тиждень', room: 'Моя кімната', tax: 'Податок сім’ї', share: 'Частка добра', paid: 'Сплачено', given: 'Віддано', left: 'На бажання лишається:',
+      week: 'Мій тиждень', salary: 'Чіліки за тиждень', room: 'Моя кімната', tax: 'Податок сім’ї', share: 'Частка добра', paid: 'Сплачено', given: 'Віддано', left: 'На бажання лишається:',
       points: [
         ['Кімната:', 'невелика символічна плата. Без боргів і покарань: це тренування, а не тиск.'],
         ['Податок сім’ї:', 'десята частина на спільну справу. На що саме, вирішуєте разом.'],
@@ -185,7 +185,7 @@ export const TEXT = {
       chip: 'Bientôt · dès 8 ans', chipLive: 'Dès 8 ans',
       h: 'La vie de grand, en Chilliki',
       lead: `Dès 8 ans, les Chilliki de la semaine deviennent une paie. D’abord ce qu’il faut payer, ensuite les envies${NB}: comme chez les grands. Ce qui reste, votre enfant le gère seul. Ce sont les premières leçons pour gérer ce que l’on a gagné.`,
-      week: 'Ma semaine', salary: 'Paie de la semaine', room: 'Ma chambre', tax: 'Impôt de la famille', share: 'Part solidaire', paid: 'Payé', given: 'Donné', left: `Reste pour les envies${NB}:`,
+      week: 'Ma semaine', salary: 'Chilliki de la semaine', room: 'Ma chambre', tax: 'Impôt de la famille', share: 'Part solidaire', paid: 'Payé', given: 'Donné', left: `Reste pour les envies${NB}:`,
       points: [
         [`La chambre${NB}:`, `un petit paiement symbolique. Sans dette ni punition${NB}: un entraînement, pas une pression.`],
         [`L’impôt de la famille${NB}:`, 'un dixième pour un projet commun. À quoi il sert, vous le décidez ensemble.'],
@@ -230,7 +230,7 @@ export const TEXT = {
       chip: 'Скоро · с 8 лет', chipLive: 'С 8 лет',
       h: 'Взрослая жизнь в чиликах',
       lead: 'С 8 лет чилики за неделю становятся зарплатой. Сначала обязательное, потом желания: как у взрослых. Тем, что осталось, ребёнок распоряжается сам. Это первые уроки обращения с заработанным.',
-      week: 'Моя неделя', salary: 'Зарплата за неделю', room: 'Моя комната', tax: 'Налог семьи', share: 'Доля добра', paid: 'Оплачено', given: 'Отдано', left: 'На желания остаётся:',
+      week: 'Моя неделя', salary: 'Чилики за неделю', room: 'Моя комната', tax: 'Налог семьи', share: 'Доля добра', paid: 'Оплачено', given: 'Отдано', left: 'На желания остаётся:',
       points: [
         ['Комната:', 'небольшая символическая плата. Без долгов и наказаний: это тренировка, а не давление.'],
         ['Налог семьи:', 'десятая часть на общее дело. На что именно, решаете вместе.'],

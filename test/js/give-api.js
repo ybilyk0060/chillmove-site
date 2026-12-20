@@ -79,9 +79,11 @@ function invoice(v) {
   return { currency, amount: int(x.amount), rate, rateDate: rate && typeof x.rateDate === 'string' ? x.rateDate : null };
 }
 
-// Kopecks that [cents] are at [rate] (hryvnias for one dollar), rounded up to a whole kopeck: the server's own
-// rule (core.js: kopAtRate), so the «about N» the page shows before an intent is the sum monobank will show.
-export const kopAtRate = (cents, rate) => Math.floor((cents * Math.round(rate * 10000) + 9999) / 10000);
+// Kopecks that [cents] are at [rate] (hryvnias for one dollar), to the nearest kopeck (half a kopeck up): the
+// server's own rule (core.js: kopAtRate, 19.12.2026), so the «about N» the page shows before an intent is the sum
+// monobank will show, and it is the dollars times the rate the page shows (audit 97, 4.4: «45,23 грн (курс
+// 45,2249)» read as a wrong sum while the server rounded up; $1 at 45,2249 is 45,22 now).
+export const kopAtRate = (cents, rate) => Math.floor((cents * Math.round(rate * 10000) + 5000) / 10000);
 
 // What the server said, brought to one shape: the page reads these and nothing else.
 export const shape = {
