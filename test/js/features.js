@@ -19,7 +19,11 @@
 // «Чилики → Доля добра». While it is false publish.sh leaves give.html out, mission.html keeps the sketch of a
 // payment, and no page asks the server (no counter of the money collected anywhere). Set it to true only on the
 // owner's word.
+//
+// `lifeInFamily` (owner 22.12.2026: «grown-up life» is part of the Family plan): the answer about the age says so.
+// The app has it from version 1.0.10; set it to true when that version is out in both stores.
 export const FEATURES = {
   life: true,
+  lifeInFamily: false,
   giving: true, // owner 18.12.2026: «Выкладывай» (the function is deployed; the merchant token is the owner's to enter)
 };

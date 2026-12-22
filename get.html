@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Chill Move: install on your child's phone</title>
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="test/img/icon.png">
+<link rel="stylesheet" href="test/css/land.css">
+<style>
+  .get { max-width: 480px; margin: 0 auto; padding: 32px 20px; text-align: center; }
+  .get .btn { display: block; margin: 14px auto; }
+  .get ol { text-align: left; line-height: 1.6; }
+</style>
+</head>
+<body>
+<!-- 22.12.2026: the QR and the link in the parent's app («First install Chill Move») lead here. A phone goes
+     straight to its own store; a computer, or a phone we do not recognise, sees both. No cookies, no trackers. -->
+<main class="get">
+  <header class="top"><div class="brand"><img src="test/img/icon.png" alt="" width="28" height="28">Chill Move</div></header>
+  <h1 id="h">Install Chill Move on your child's phone</h1>
+  <a class="btn" id="ios" href="https://apps.apple.com/app/id6835860395?pt=122165152&amp;ct=child-phone&amp;mt=8">App Store</a>
+  <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=com.chillmove.app&amp;referrer=utm_source%3Dapp%26utm_medium%3Dchild-phone">Google Play</a>
+  <ol id="steps"></ol>
+</main>
+<script>
+(function () {
+  var T = {
+    en: { h: "Install Chill Move on your child's phone",
+      steps: ["Install the app from the store.", "Open it and tap “This is my child's phone”.", "Scan the code on it from your own phone."] },
+    uk: { h: "Встановіть Chill Move на телефон дитини",
+      steps: ["Встановіть застосунок з магазину.", "Відкрийте його й натисніть «Це телефон дитини».", "Відскануйте код на ньому зі свого телефону."] },
+    de: { h: "Installiere Chill Move auf dem Handy deines Kindes",
+      steps: ["Installiere die App aus dem Store.", "Öffne sie und tippe auf „Das ist das Handy meines Kindes“.", "Scanne den Code darauf mit deinem eigenen Handy."] },
+    ru: { h: "Установите Chill Move на телефон ребёнка",
+      steps: ["Установите приложение из магазина.", "Откройте его и нажмите «Это телефон ребёнка».", "Отсканируйте код на нём со своего телефона."] },
+    fr: { h: "Installez Chill Move sur le téléphone de votre enfant",
+      steps: ["Installez l’application depuis le store.", "Ouvrez-la et touchez « C’est le téléphone de l’enfant ».", "Scannez le code affiché avec votre propre téléphone."] }
+  };
+  var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+  var t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : "en";
+  document.getElementById("h").textContent = t.h;
+  var ol = document.getElementById("steps");
+  t.steps.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ol.appendChild(li); });
+  var ua = navigator.userAgent;
+  // An iPad calls itself a Mac, but a Mac has no touch screen.
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var store = /Android/i.test(ua) ? "android" : ios ? "ios" : null;
+  if (!store) return;
+  document.getElementById(store === "ios" ? "android" : "ios").style.display = "none";
+  location.replace(document.getElementById(store).href);
+})();
+</script>
+</body>
+</html>
