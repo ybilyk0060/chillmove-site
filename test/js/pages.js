@@ -26,6 +26,7 @@ export const BACK_HOME = {
   de: 'Zur Startseite',
   uk: 'На головну',
   fr: 'Vers la page d’accueil',
+  ar: 'إلى الصفحة الرئيسية',
   ru: 'На главную',
 };
 
@@ -36,6 +37,7 @@ export const MISSION_END = {
   de: 'Installieren Sie die App oder machen Sie zuerst ein kurzes Quiz: Sie bekommen einen Startplan für die erste Woche.',
   uk: 'Встановіть застосунок або спершу пройдіть короткий квіз і отримайте план на перший тиждень.',
   fr: 'Installez l’appli, ou faites d’abord un court quiz et recevez un plan de départ pour la première semaine.',
+  ar: 'ثبّتوا التطبيق، أو أكملوا أولًا اختبارًا قصيرًا واحصلوا على خطة للأسبوع الأول.',
   ru: 'Установите приложение или сначала пройдите короткий квиз и получите план на первую неделю.',
 };
 
@@ -51,5 +53,6 @@ export const PRICE_NOTE = {
   de: 'Bei „12 Monate, monatlich bezahlt“ wirkt die Kündigung nach der 12. Zahlung. Kündbar in den Einstellungen von App Store oder Google Play: Wer vor Ende der Probezeit kündigt, zahlt nichts. Wir erinnern Sie 2 Tage vor der ersten Abbuchung. Den genauen Preis und die Pläne für Ihr Land zeigt der Store.',
   uk: 'Скасування плану «12 місяців з оплатою щомісяця» діє після 12-го платежу. Скасувати можна в налаштуваннях App Store чи Google Play: якщо зробити це до кінця пробного періоду, нічого не спишеться. Нагадаємо за 2 дні до першого списання. Точну ціну і плани для вашої країни показує магазин.',
   fr: `Pour «${NB}12 mois, payés mensuellement${NB}», la résiliation prend effet après le 12e paiement. Vous résiliez dans les réglages de l’App Store ou de Google Play${NB}: si vous résiliez avant la fin de l’essai, rien n’est prélevé. Nous vous le rappelons 2 jours avant le premier prélèvement. L’App Store ou Google Play indique le prix exact et les formules pour votre pays.`,
+  ar: 'إلغاء خطة «12 شهرًا بدفعات شهرية» يسري بعد الدفعة رقم 12. يمكنكم الإلغاء من إعدادات App Store أو Google Play: عند الإلغاء قبل نهاية الفترة التجريبية لا يُخصم أي مبلغ. نذكّركم قبل أول خصم بيومين. يعرض المتجر السعر الدقيق والخطط المتاحة لبلدكم.',
   ru: 'Отмена плана «12 месяцев с оплатой помесячно» действует после 12-го платежа. Отменить можно в настройках App Store или Google Play: если сделать это до конца пробного периода, ничего не спишется. Напомним за 2 дня до первого списания. Точную цену и планы для вашей страны показывает магазин.',
 };

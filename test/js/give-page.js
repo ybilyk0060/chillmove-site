@@ -142,7 +142,7 @@ async function submitCode() {
 const codeMsg = () => ({ short: T.enter.short, bad: T.enter.bad, many: T.enter.many, net: T.err.net }[S.codeErr] || '');
 
 function codeForm() {
-  const input = el('input', { class: 'inp code', id: 'code', type: 'text', inputmode: 'text', autocomplete: 'off', autocapitalize: 'characters', autocorrect: 'off',
+  const input = el('input', { class: 'inp code', id: 'code', type: 'text', dir: 'ltr', inputmode: 'text', autocomplete: 'off', autocapitalize: 'characters', autocorrect: 'off',
     spellcheck: 'false', maxlength: '12', value: S.code, 'aria-describedby': 'code-msg', oninput: (e) => { S.code = e.target.value; } });
   return el('form', { class: 'card', novalidate: true, onsubmit: (e) => { e.preventDefault(); submitCode(); } },
     el('label', { class: 'lab', for: 'code' }, T.enter.label),
@@ -161,7 +161,7 @@ function firstSum(fam, c) {
 const left = (c) => S.fam.causes[c].left;
 const open = (c) => S.fam.causes[c].ready && left(c) > 0;
 const amount = () => (S.hint != null ? S.hint : parseAmount(S.own));
-const sumLine = (n, sum, c) => [el('span', { class: 'n' }, coin(), T.chiliki(n)), ' → ', el('b', {}, sum), ' · ', causeTitle(c)];
+const sumLine = (n, sum, c) => [el('span', { class: 'n' }, coin(), T.chiliki(n)), lang === 'ar' ? ' ← ' : ' → ', el('b', {}, sum), ' · ', causeTitle(c)];
 
 function causesView() {
   const any = CAUSES.some((c) => left(c) > 0);
@@ -451,6 +451,7 @@ function body() {
 }
 function render() {
   document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.title = T.title;
   // What is typed stays where the cursor is: the field with the focus is found again after the page is drawn.
   const at = document.activeElement?.id;

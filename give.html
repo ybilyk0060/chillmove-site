@@ -29,8 +29,8 @@
 .gv .fine.bad{color:#FFC9B0}
 .center{text-align:center}
 .pad{padding:40px 0}
-.top nav{display:flex;gap:2px}
-.top nav button{min-width:48px;min-height:48px;color:var(--gray);font-size:13px;font-weight:600}
+.top nav{gap:2px}
+.top nav button{width:48px;min-width:20px;min-height:48px;color:var(--gray);font-size:13px;font-weight:600}
 .card{margin-top:16px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
 .lab{display:block;font-size:13.5px;font-weight:600;color:var(--body)}
 .lab.own{margin-top:16px}
@@ -45,7 +45,7 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.4}
 .msg:empty{display:none}
 .note{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.4;color:var(--text);background:rgba(90,122,247,.14);border:1px solid rgba(143,166,255,.25)}
 .causes{display:grid;gap:10px;margin-top:14px}
-.cause{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;border-radius:16px;text-align:left;background:var(--card);border:2px solid transparent}
+.cause{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;border-radius:16px;text-align:start;background:var(--card);border:2px solid transparent}
 .cause .ico{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;font-size:24px;background:rgba(255,255,255,.07)}
 .cause b{flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.25}
 .cause b small{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:var(--body)}
@@ -89,6 +89,10 @@ a.in{display:inline-block;padding:14px 0;margin:-14px 0;text-decoration:underlin
 .foot{margin-top:36px;font-size:13px;text-align:center}
 .foot a{display:inline-flex;align-items:center;min-height:48px;padding:8px 6px;color:var(--gray)}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+/* Arabic (24.12.2026), right to left: the bars grow from the right; the code from the app keeps its Latin look. */
+.top nav button[lang=ar]{width:auto;min-width:48px}
+[dir=rtl] .cause .bar i{transform-origin:right center}
+:lang(ar) .inp.code{letter-spacing:4px!important;text-transform:uppercase!important}
 </style>
 </head>
 <body>

@@ -21,7 +21,7 @@ export const goalsFor = (demo) => (demo === 'goals' ? DEMO_GOALS : GOALS);
 export const BAR_COLORS = Object.freeze({ kids: '#6FD49A', animals: '#F2C46D', elderly: '#A99BFF', trees: '#FF9FC7' });
 
 // «$186.50 из $500»: the money collected and the goal, in the page's language.
-const OF = { en: 'of', de: 'von', uk: 'з', fr: 'sur', ru: 'из' };
+const OF = { en: 'of', de: 'von', uk: 'з', fr: 'sur', ar: 'من', ru: 'из' };
 export const goalText = (cents, goal, lang) => usd(cents, lang) + ' ' + (OF[lang] || OF.en) + ' ' + usd(goal, lang);
 
 const money = (v) => (Number.isFinite(v) && v > 0 ? Math.round(v) : 0);

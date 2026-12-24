@@ -1,5 +1,5 @@
 // The words and the small rules of give.html (owner 17.12.2026, changed 18.12.2026): a parent turns the
-// Chilliki a child gave to a good cause into money. Five languages; Russian is in no list and comes only
+// Chilliki a child gave to a good cause into money. Six languages; Russian is in no list and comes only
 // from a device set to Russian (js/lang.js). The names of the four causes are those of js/mission.js
 // (TEXT[lang].give.causes).
 //
@@ -10,10 +10,15 @@
 // or promised, and nothing is said as already handed over. Sums are in US dollars; monobank's page shows
 // hryvnias at the National Bank of Ukraine's official rate, and the page says so before the pay button.
 // German: without the word the owner banned from visible texts. French: a narrow no-break space before
-// : ; ! ? and inside « », the typographic apostrophe.
+// : ; ! ? and inside « », the typographic apostrophe. Arabic (24.12.2026; docs/l10n/ar-rules.md of the app): the
+// parent is «you» in the plural, buttons are verbal nouns, digits are 0–9, and Chilliki is تشيليكي, which never
+// changes; so no sentence here needs a plural form. The way in the app is written with ←.
 
 const NB = '\u202f'; // French
 const SP = '\u00a0'; // between a number and its unit
+// Arabic runs right to left: without this unseen mark «$3» after an Arabic word is drawn as «3$».
+const LRM = '\u200e';
+const ltr = (s, lang) => (lang === 'ar' ? LRM + s : s);
 
 // How often the page asks the server about a payment, when the «I have paid» link appears, when it stops asking.
 export const POLL_MS = 5000;
@@ -22,12 +27,12 @@ export const MAX_MS = 15 * 60 * 1000;
 
 // The signs of the causes are the app's own (app/lib/features/life/domain/life.dart), as in js/mission.js.
 export const ICONS = { kids: '🤸', animals: '🐶', elderly: '👵', trees: '🌸' };
-export const LANG_LABEL = { en: 'EN', de: 'DE', uk: 'UA', fr: 'FR' };
+export const LANG_LABEL = { en: 'EN', de: 'DE', uk: 'UA', fr: 'FR', ar: 'العربية' };
 
 // ---- numbers ----
-const SEP = { en: ',', de: '.', uk: SP, ru: SP, fr: NB };
-const DEC = { en: '.', de: ',', uk: ',', ru: ',', fr: ',' };
-const UNIT = { en: 'UAH', de: 'UAH', fr: 'UAH', uk: 'грн', ru: 'грн' };
+const SEP = { en: ',', de: '.', uk: SP, ru: SP, fr: NB, ar: ',' };
+const DEC = { en: '.', de: ',', uk: ',', ru: ',', fr: ',', ar: '.' };
+const UNIT = { en: 'UAH', de: 'UAH', fr: 'UAH', ar: 'UAH', uk: 'грн', ru: 'грн' };
 export const fmtInt = (n, lang) => String(Math.floor(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, SEP[lang] ?? SEP.en);
 // A sum from its hundredths; the hundredths are shown only when there are some: «120», «120,50».
 const parts = (minor, lang) => {
@@ -36,9 +41,9 @@ const parts = (minor, lang) => {
 };
 // Dollars from cents: “$3”, “$3.50”, «$1 240»; German and French put the sign after the number: „3,50 $“.
 // Nothing collected yet reads «$0».
-export const usd = (cents, lang) => (lang === 'de' || lang === 'fr' ? parts(cents, lang) + SP + '$' : '$' + parts(cents, lang));
+export const usd = (cents, lang) => (lang === 'de' || lang === 'fr' ? parts(cents, lang) + SP + '$' : ltr('$' + parts(cents, lang), lang));
 // Hryvnias from kopecks, with the unit: «135,77 грн», “135.77 UAH”.
-export const uahText = (kop, lang) => parts(kop, lang) + SP + (UNIT[lang] || UNIT.en);
+export const uahText = (kop, lang) => ltr(parts(kop, lang) + SP + (UNIT[lang] || UNIT.en), lang);
 // The National Bank's rate as it publishes it, four digits after the point
 // (audit 97: «45,23 грн (rate 45,22)» looked like a wrong sum). The sum is
 // the dollars times this rate, to the nearest kopeck (give-api.js kopAtRate,
@@ -46,14 +51,16 @@ export const uahText = (kop, lang) => parts(kop, lang) + SP + (UNIT[lang] || UNI
 export const rateText = (rate, lang) => {
   const r = Math.max(0, Math.round((Number(rate) || 0) * 10000));
   const whole = Math.floor(r / 10000);
-  return fmtInt(whole, lang) + (DEC[lang] ?? DEC.en) + String(r % 10000).padStart(4, '0') + SP + (UNIT[lang] || UNIT.en);
+  return ltr(fmtInt(whole, lang) + (DEC[lang] ?? DEC.en) + String(r % 10000).padStart(4, '0') + SP + (UNIT[lang] || UNIT.en), lang);
 };
 const slav = (n, one, few, many) => (n % 10 === 1 && n % 100 !== 11 ? one : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? few : many);
 
 // ---- the small rules ----
 // A code from the app: 8 letters or digits; case, spaces and dashes typed along do not matter.
+// An Arabic keyboard may type ٠–٩ or ۰–۹, and «٫» or «،» before the cents: read as 0–9 and a point.
+const latin = (s) => String(s ?? '').replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) & 15)).replace(/[\u066b\u060c]/g, '.').replaceAll(LRM, '');
 export function normCode(raw) {
-  const c = String(raw || '').toUpperCase().replace(/[\s\-–—_.]/g, '');
+  const c = latin(raw).toUpperCase().replace(/[\s\-–—_.]/g, '');
   return /^[A-Z0-9]{8}$/.test(c) ? c : null;
 }
 // The one-time token of the link from the app: give.html#t=<token>. Only from the part after '#'.
@@ -65,7 +72,7 @@ export function tokenFromHash(hash) {
 }
 // The parent's own amount, in dollars, to the cent («3», «3.5», «3,50»); the answer is in cents.
 export function parseAmount(raw) {
-  const m = /^(\d{1,5})(?:[.,](\d{1,2}))?$/.exec(String(raw ?? '').replace(/[\s\u00a0\u202f$]/g, ''));
+  const m = /^(\d{1,5})(?:[.,](\d{1,2}))?$/.exec(latin(raw).replace(/[\s\u00a0\u202f$]/g, ''));
   return m ? Number(m[1]) * 100 + (m[2] ? Number(m[2].padEnd(2, '0')) : 0) : null;
 }
 export const amountOk = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
@@ -78,7 +85,7 @@ export const hintRates = (left, amounts, rates, min, max) => amounts.map((sum) =
 });
 // What goes to the server with «I have paid, but there is no confirmation»: plain words for a person to read.
 export function claimNote({ time, amount, comment }) {
-  const clean = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+  const clean = (s, n) => String(s ?? '').replaceAll(LRM, '').replace(/\s+/g, ' ').trim().slice(0, n);
   // The server keeps 300 characters of a note: the time and the sum come first and always fit.
   return [`time: ${clean(time, 20) || '?'}`, `amount: ${clean(amount, 30) || '?'}`, clean(comment, 230)].filter(Boolean).join('; ');
 }
@@ -408,6 +415,87 @@ export const TEXT = {
     loading: 'Un instant…',
     contact: 'Questions',
     noDemoPay: `Démo${NB}: la page de la banque ne s’ouvre pas.`,
+  },
+  ar: {
+    title: 'Chill Move: حصة الخير تصبح مساعدة حقيقية',
+    h: 'تحويل حصة الخير إلى مساعدة حقيقية',
+    chiliki: (n) => `${n} تشيليكي`,
+    forCause: { kids: 'لرياضة الأطفال', animals: 'لمساعدة الحيوانات', elderly: 'لمساعدة كبار السن', trees: 'لزراعة أشجار الساكورا' },
+    enter: {
+      lead: 'يعطي طفلكم تشيليكي لعمل خير في التطبيق. وهنا يمكنكم تحويلها إلى مبلغ من المال لهذا العمل.',
+      where: 'يعرض التطبيق رمزًا من 8 خانات: «تشيليكي ← أعمال الخير».',
+      label: 'الرمز من التطبيق', btn: 'متابعة',
+      short: 'يتكوّن الرمز من 8 خانات.',
+      bad: 'لم يُقبل هذا الرمز. تحققوا منه في التطبيق واكتبوه مرة أخرى.',
+      many: 'محاولات أكثر من اللازم. انتظروا دقيقة من فضلكم، ثم حاولوا مرة أخرى.',
+      lost: 'إذا كنتم قد دفعتم، فستُحتسب الدفعة: سيظهر سطر في السجل في التطبيق. للمتابعة هنا، افتحوا الرابط من التطبيق مرة أخرى أو اكتبوا رمزًا جديدًا.',
+    },
+    list: {
+      h: 'تشيليكي التي أعطاها طفلكم',
+      lead: 'اختاروا عمل خير واحدًا: كل دفعة تذهب إلى عمل خير واحد.',
+      none: 'لا يوجد ما يمكن تحويله الآن. عندما يعطي طفلكم تشيليكي لعمل خير، ستظهر هنا.',
+      collected: (sum) => `تم جمع ${sum}`,
+    },
+    pick: {
+      h: 'كم تودون أن ترسلوا؟',
+      rate: (r) => `${r} لكل تشيليكي`,
+      least: 'أصغر مبلغ', most: 'أكبر مبلغ',
+      own: 'مبلغ من اختياركم، $',
+      range: (min, max) => `من ${min} إلى ${max}.`,
+      about: (uah) => `على صفحة monobank يساوي هذا نحو ${uah}.`,
+      mono: 'الدفع على صفحة monobank: بطاقة من أي بلد أو Apple Pay أو Google Pay.',
+      where: 'ما يُجمع نوجّهه بأنفسنا إلى عمل الخير هذا، وفي المقام الأول في أوكرانيا.',
+      stats: 'كم تم جمعه حتى الآن',
+      btn: 'دفع',
+    },
+    pay: {
+      h: 'الدفع',
+      uah: (sum, rate, one) => `تعرض صفحة monobank المبلغ بالهريفنيا: ${sum} (سعر الصرف لدى البنك الوطني الأوكراني: ${rate} مقابل ${one}).`,
+      uahPlain: 'تعرض صفحة monobank المبلغ بالهريفنيا، بسعر الصرف الرسمي للبنك الوطني الأوكراني.',
+      usd: 'تعرض صفحة monobank المبلغ بالدولار الأمريكي.',
+      card: 'البنك الذي أصدر بطاقتكم يحوّل المبلغ إلى عملتكم، لذلك قد يختلف المبلغ المخصوم قليلًا.',
+      btn: 'الانتقال إلى الدفع',
+      sameTab: 'بعد الدفع تعودون إلى هنا.',
+      wait: 'في انتظار تأكيد البنك',
+      waitNote: 'يتم تحديث هذه الصفحة تلقائيًا.',
+      resume: 'العودة إلى صفحة الدفع',
+      late: 'دفعتُ، لكن التأكيد لم يصل',
+      stopped: 'لم يصل التأكيد بعد.',
+      again: 'التحقق مرة أخرى',
+      gone: 'لم يصل التأكيد، ولم تعد هذه الدفعة سارية. تشيليكي ما زالت في مكانها.',
+      failed: 'يفيد البنك بأن الدفع لم يتم. تشيليكي ما زالت في مكانها: يمكنكم المحاولة مرة أخرى.',
+      returned: 'يفيد البنك بأن المبلغ أُعيد إلى البطاقة. تشيليكي ما زالت في مكانها.',
+      back: 'العودة إلى أعمال الخير',
+    },
+    claim: {
+      h: 'سنتحقق يدويًا',
+      lead: 'اكتبوا لنا متى دفعتم وكم دفعتم.',
+      time: 'وقت الدفع', sum: 'المبلغ', note: 'ملاحظة (اختياري)', btn: 'إرسال',
+      ok: 'شكرًا لكم. سنتحقق يدويًا خلال يومَي عمل.',
+      okNote: 'إذا تم الدفع، فستُحتسب الدفعة، وسيظهر سطر في السجل في التطبيق.',
+    },
+    done: {
+      text: (n, sum, cause) => `تم تحويل ${n} تشيليكي إلى ${sum} ${cause}. شكرًا لكم!`,
+      hist: 'سيظهر سطر في السجل في التطبيق.',
+      more: 'تحويل المزيد',
+      close: 'يمكنكم إغلاق هذه الصفحة.',
+    },
+    err: {
+      expiredH: 'انتهت صلاحية هذا الرابط',
+      expired: 'افتحوا في التطبيق «تشيليكي ← أعمال الخير» واضغطوا على «تحويل إلى مساعدة حقيقية» مرة أخرى. أو اكتبوا رمزًا جديدًا هنا.',
+      expiredPaid: 'إذا كنتم قد دفعتم بالفعل، فلا حاجة إلى الدفع مرة أخرى.',
+      offH: 'التحويل متوقف الآن',
+      off: 'تشيليكي تبقى في مكانها. عودوا لاحقًا من فضلكم.',
+      notReady: 'الدفع غير متاح بعد، لذلك لا يمكن التحويل الآن. تشيليكي تبقى في مكانها.',
+      payOff: 'صفحة الدفع غير متاحة الآن. حاولوا مرة أخرى بعد قليل. تشيليكي تبقى في مكانها.',
+      net: 'تعذّر الاتصال بالخادم. تحققوا من الإنترنت وحاولوا مرة أخرى.',
+      intent: 'تعذّر بدء الدفع. حاولوا مرة أخرى.',
+      slow: 'محاولات أكثر من اللازم. حاولوا مرة أخرى لاحقًا.',
+      retry: 'المحاولة مرة أخرى',
+    },
+    loading: 'لحظة…',
+    contact: 'للأسئلة',
+    noDemoPay: 'عرض تجريبي: صفحة البنك لا تُفتح.',
   },
   ru: {
     title: 'Chill Move: чилики добра становятся настоящей помощью',

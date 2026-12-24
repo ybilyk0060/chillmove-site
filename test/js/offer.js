@@ -42,7 +42,7 @@ export const PAGES = {
   principles: { live: false, url: 'principles.html' },
   // A short screen recording for the landing page (mp4, portrait, under ~2 MB), per language.
   // Empty: the page shows the three store frames instead.
-  video: { en: '', de: '', uk: '', fr: '' },
+  video: { en: '', de: '', uk: '', fr: '', ar: '' },
 };
 
 const tz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } };

@@ -14,6 +14,7 @@
 <link rel="alternate" hreflang="de" href="https://chill-move.com/?lang=de">
 <link rel="alternate" hreflang="uk" href="https://chill-move.com/?lang=uk">
 <link rel="alternate" hreflang="fr" href="https://chill-move.com/?lang=fr">
+<link rel="alternate" hreflang="ar" href="https://chill-move.com/?lang=ar">
 <link rel="alternate" hreflang="x-default" href="https://chill-move.com/">
 <link rel="icon" href="test/img/icon.png">
 <link rel="preload" href="test/fonts/FixelText-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,9 +34,11 @@ body{background:#0B0D12;overflow-x:hidden}
 .btn svg{width:20px;height:20px;flex:none}.btn span,.alt span{display:flex}
 .top{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -20px;padding:calc(10px + env(safe-area-inset-top)) 20px 10px;background:rgba(11,13,18,.62);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
 .top .brand{font-size:17px;letter-spacing:-.01em;white-space:nowrap}
-.top nav{display:flex;align-items:center;gap:4px;white-space:nowrap;font-weight:600;font-size:13px}
-.top nav a:not(.btn){color:var(--cm-gray);min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-.top .btn{width:auto;min-height:44px;padding:10px 16px;font-size:14px;margin:0 0 0 6px;border-radius:999px}
+.top nav{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap;font-weight:600;font-size:13px}
+/* Four or five languages: 44 px each, a little narrower only where the phone has no room (360 px and less). */
+.top nav a:not(.btn){color:var(--cm-gray);width:44px;min-width:20px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.top nav a[lang=ar]{width:auto;min-width:44px}
+.top .btn{width:auto;min-height:44px;padding:10px 16px;font-size:14px;margin:0;margin-inline-start:6px;border-radius:999px}
 .btn{background:linear-gradient(135deg,#6C8BFF,#4A63F0 55%,#7B5BFF);box-shadow:0 10px 30px -8px rgba(90,122,247,.7),inset 0 1px 0 rgba(255,255,255,.25);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;border-radius:18px}
 .btn:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
 @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
@@ -143,12 +146,12 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8FA6FF;outline-offset:3
 .plan span{display:block;font-size:13px;font-weight:600;color:var(--cm-body)}
 .plan b{display:block;margin-top:6px;font-size:24px;line-height:1.1;letter-spacing:-.02em;font-weight:700;font-variant-numeric:tabular-nums}
 .plan em{display:block;margin-top:4px;font-style:normal;font-size:13px;font-weight:600;color:var(--cm-green-text)}
-button.plan{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+button.plan{display:block;width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer}
 .codebox:empty{display:none}.codebox{margin-top:14px;padding:14px;border-radius:18px;background:rgba(95,217,139,.08);border:1px dashed rgba(95,217,139,.5)}
 .codebox .code{display:flex;align-items:center;gap:12px;margin:8px 0}.codebox .code b{font-size:26px;letter-spacing:.08em}.codebox .big{font-size:18px;line-height:1.3;margin:0}
 .codebox .copy{padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}.pick{margin:0 0 8px}
 .lead2{font-size:15.5px;line-height:1.4;color:var(--cm-body);margin-top:6px;max-width:32em;text-wrap:pretty}
-.price .small{text-align:left;font-size:13px;color:var(--cm-gray)}
+.price .small{text-align:start;font-size:13px;color:var(--cm-gray)}
 .price .acts{margin-top:16px}
 .freep{margin-top:12px;padding:18px 20px}
 .freep h3{font-size:16px;font-weight:600}
@@ -197,7 +200,7 @@ button.plan{display:block;width:100%;text-align:left;font:inherit;color:inherit;
   .lead{font-size:20px}
   .acts{display:flex;gap:12px;max-width:520px;margin-top:22px}
   .acts .btn,.acts .alt{margin-top:0;white-space:nowrap;flex:1 1 auto;width:auto;padding-left:20px;padding-right:20px}
-  .under{text-align:left}
+  .under{text-align:start}
   .stage{grid-column:2;grid-row:1 / span 6;margin:0}
   .stage .bub{font-size:17px;padding:12px 16px}
   .spot{width:440px;height:330px;margin-top:-10px}.spot:before{width:440px;height:440px}
@@ -207,7 +210,7 @@ button.plan{display:block;width:100%;text-align:left;font:inherit;color:inherit;
   .top+.sec{margin-top:64px}
   .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;overflow:visible;margin:28px 0 0;padding:0}.step{width:auto;max-width:none}
   .step .pic{height:180px}
-  .nums{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 0;margin-top:18px}.num{flex-direction:column;text-align:center;padding:22px 16px;gap:10px}.num+.num{border-top:0;border-left:1px solid rgba(255,255,255,.08)}.num b{font-size:52px;min-width:0}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 0;margin-top:18px}.num{flex-direction:column;text-align:center;padding:22px 16px;gap:10px}.num+.num{border-top:0;border-inline-start:1px solid rgba(255,255,255,.08)}.num b{font-size:52px;min-width:0}
   .lp .shots{justify-content:center;overflow:visible;margin:28px 0 0;padding:0;gap:26px}
   .lp .shots img{width:28%}
   .lp .shots img:nth-child(1){transform:rotate(-4deg) translateY(14px)}
@@ -227,6 +230,17 @@ button.plan{display:block;width:100%;text-align:left;font:inherit;color:inherit;
   .rv{opacity:1;transform:none;transition:none}
   .dock{transition:none}
 }
+/* Arabic (24.12.2026), right to left (see the end of css/app.css). «+10» is read from left to right on its own.
+   The sky, the coins around the hero and the running hero are pictures: they stay as they are. */
+[dir=rtl] .num b,[dir=rtl] .earn b,[dir=rtl] .coin{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .num b{text-align:right}
+html:lang(ar) .hero2 h1 em{line-height:1.4;padding-bottom:.08em}
+html:lang(ar) .step b,html:lang(ar) .price .big,html:lang(ar) .plan b{line-height:1.4}
+@media (min-width:760px){
+  [dir=rtl] .num b{text-align:center}
+  [dir=rtl] .lp .shots img:nth-child(1){transform:rotate(4deg) translateY(14px)}
+  [dir=rtl] .lp .shots img:nth-child(3){transform:rotate(-4deg) translateY(14px)}
+}
 </style>
 </head>
 <body>
@@ -237,6 +251,7 @@ import en from './test/js/i18n/en.js';
 import de from './test/js/i18n/de.js';
 import uk from './test/js/i18n/uk.js';
 import fr from './test/js/i18n/fr.js';
+import ar from './test/js/i18n/ar.js';
 import { CONFIG } from './test/js/config.js';
 import { pickLang } from './test/js/lang.js';
 // Not imported: a browser may still hold an older lang.js for a few minutes.
@@ -342,6 +357,26 @@ const OWN = {
     longQuiz: 'Le test détaillé',
     contact: 'Questions',
   },
+  ar: {
+    navCta: 'بدء الاختبار',
+    cta: 'بدء الاختبار', time: 'دقيقتان',
+    soon: 'قريبًا على App Store وGoogle Play',
+    play: 'التنزيل من Google Play', soonIos: 'قريبًا على App Store', pricing: 'الأسعار', refund: 'استرداد الأموال',
+    install: 'تثبيت مجاني', lang: 'العربية',
+    freeH: 'مجاني، بلا تاريخ انتهاء', freeList: ['إغلاق التطبيقات التي تختارونها ووقت أساسي لكل يوم من أيام الأسبوع', 'طفل واحد، والرصيد الأسبوعي، ومكافأة حقيقية واحدة', 'الأسبوع الأول: كل شيء. بعده تبقى الحركة بلا حدود، والمهام التي تضيف تشيليكي: {perDayFree} في اليوم'],
+    devQ: 'على أي هواتف يعمل التطبيق؟', devA: 'Android: متوفر الآن على Google Play. iPhone: قريبًا على App Store، ويتطلب iOS {v} أو أحدث.',
+    priceH: 'البدء مجانًا', perYear: 'سنويًا', perMonth: 'شهريًا', perCommit: '12 شهرًا بدفعات شهرية (iPhone)',
+    aYear: '{year} في السنة', aMonth: '{month} في الشهر', trial: (d) => `${{ one: 'يوم واحد', two: 'يومان', few: `${d} أيام`, many: `${d} يومًا` }[new Intl.PluralRules('ar').select(d)] || `${d} يوم`} مجانًا`,
+    withCode: (d) => `${{ one: 'يوم واحد', two: 'يومان', few: `${d} أيام`, many: `${d} يومًا` }[new Intl.PluralRules('ar').select(d)] || `${d} يوم`} مجانًا بعد الاختبار`, pick: 'اضغطوا على إحدى الخطط لمعرفة طريقة الحصول على أيام مجانية أكثر', codeH: 'أكملوا الاختبار واحصلوا على رمز يمنحكم {d} من الأيام المجانية', copy: 'نسخ', copied: 'تم النسخ', redeemIos: 'استخدام الرمز في App Store', redeemPlay: 'استخدام الرمز في Google Play', codeNote: 'استخدموا الرمز قبل الاشتراك. من دون الرمز: {t}.', noCode: 'لا يوجد رمز لهذه الخطة: {t}.',
+    sees: 'ماذا يرى Chill Move',
+    seesText: 'التطبيقات المفتوحة ومدة استخدامها فقط.',
+    nos: ['لا موقع جغرافي', 'لا رسائل', 'لا سجل تصفح'],
+    principles: 'مبادئنا وخصوصية عائلتكم',
+    endH: 'البداية مع اختبار قصير', endH2: 'مستعدون للتجربة؟', endSub2: 'ثبّتوا التطبيق، أو أكملوا أولًا اختبارًا قصيرًا واحصلوا على خطة للأسبوع الأول.',
+    endSub: 'دقائق قليلة، وتكون لديكم خطة للأسبوع الأول.',
+    longQuiz: 'الاختبار المفصّل',
+    contact: 'للأسئلة',
+  },
 };
 
 const params = new URLSearchParams(location.search);
@@ -350,12 +385,13 @@ let savedLang = null; try { savedLang = localStorage.getItem(SAVED_KEY); } catch
 const picked = pickLang([...CONFIG.langs, ...(CONFIG.autoLangs || [])], params, savedLang);
 if (picked.save) try { localStorage.setItem(SAVED_KEY, picked.lang); } catch { /* private mode */ }
 const lang = picked.lang;
-const DICT = { en, de, uk, fr };
+const DICT = { en, de, uk, fr, ar };
 // The Russian texts load only when they are shown.
 if (lang === 'ru') { DICT.ru = (await import('./test/js/i18n/ru.js')).default; OWN.ru = (await import('./test/js/i18n/home-ru.js')).default; }
 const T = DICT[lang], O = OWN[lang];
 const N = NEW[lang] || NEW.en;
 document.documentElement.lang = lang;
+document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
 const M = MISSION_TEXT[lang] || MISSION_TEXT.en;
 document.title = PAGE === 'mission' ? CONFIG.name + ' · ' + M.mission.kicker : N.title;
 document.querySelector('meta[name="description"]')?.setAttribute('content', PAGE === 'mission' ? M.mission.lead : N.desc);
@@ -512,7 +548,7 @@ const end = el('section', { cls: 'sec end' },
   el('p', { cls: 'lead' }, PAGE !== 'home' ? MISSION_END[lang] || MISSION_END.en : fmt(canInstall ? O.endSub2 : O.endSub, vars)),
   buy('end'),
   // mission.html: a plain way back to the home page.
-  PAGE !== 'home' && el('p', { cls: 'under' }, el('a', { href: homeHref }, '← ' + (BACK_HOME[lang] || BACK_HOME.en))));
+  PAGE !== 'home' && el('p', { cls: 'under' }, el('a', { href: homeHref }, (lang === 'ar' ? '→ ' : '← ') + (BACK_HOME[lang] || BACK_HOME.en))));
 
 // The blocks of js/home-new.js and of js/mission.js, built with this page's helpers and numbers.
 const NS = homeSections({ el, rv, fmt, vars, lang, missionHref: 'mission.html?' + passOn(marks, { lang }) });
@@ -554,7 +590,7 @@ const BLOCK = {
     rv(el('h3', { cls: 'hn-sub' }, O.sees)),
     rv(el('p', { cls: 'lead2' }, O.seesText)),
     rv(el('div', { cls: 'nos' }, O.nos.map((t) => el('span', { cls: 'no1' }, svg('check', 'span'), t)))),
-    PAGES.principles?.live && rv(el('p', { cls: 'under', style: 'text-align:left' }, el('a', { href: PAGES.principles.url + '?lang=' + lang }, O.principles)))),
+    PAGES.principles?.live && rv(el('p', { cls: 'under', style: 'text-align:start' }, el('a', { href: PAGES.principles.url + '?lang=' + lang }, O.principles)))),
 
   // The plans, the quiz with its code (one quiz button: the one of the chosen plan), the store, the conditions.
   price: () => el('section', { cls: 'sec pay' },

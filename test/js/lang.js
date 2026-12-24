@@ -5,6 +5,8 @@
 // have Russian texts (they pass CONFIG.langs plus CONFIG.autoLangs). A page
 // without Russian passes its own languages: there a Russian-language phone in
 // Ukraine gets Ukrainian, elsewhere English.
+// Arabic (24.12.2026) comes from the device's languages or from the switcher, never from the country: many
+// families in the Gulf keep the phone in English on purpose, so no Arabic time zone stands in the list below.
 
 const ZONES = {
   uk: ['Europe/Kyiv', 'Europe/Kiev', 'Europe/Uzhgorod', 'Europe/Zaporozhye', 'Europe/Simferopol'],
@@ -39,13 +41,15 @@ export const SAVED_KEY = 'cm_lang2';
 // country win when they give one of our languages. A lang= without utm_ is
 // shown as asked; it is remembered only when it comes from the language
 // switcher (pick=1), not from our own links such as the home page's quiz link.
+// The switcher's link carries the ad's utm_ tags along: pick=1 says it is the person's own choice, so it wins.
 export function pickLang(langs, params, saved, env) {
   // Russian cannot be asked for by a link either: «lang=ru» counts only on a device set to Russian.
   const asked = params.get('lang');
   const q = asked === 'ru' && deviceLang(langs, env) !== 'ru' ? null : asked;
   const fromAd = [...params.keys()].some((k) => k.startsWith('utm_'));
   // Russian is never remembered: it is not a choice of the switcher.
-  if (langs.includes(q) && !fromAd) return { lang: q, save: params.get('pick') === '1' && q !== 'ru' };
+  const byHand = params.get('pick') === '1';
+  if (langs.includes(q) && (!fromAd || byHand)) return { lang: q, save: byHand && q !== 'ru' };
   if (langs.includes(saved) && saved !== 'ru') return { lang: saved, save: false };
   const dev = deviceLang(langs, env);
   if (langs.includes(q) && fromAd && dev === 'en' && !matchesDevice('en', env)) return { lang: q, save: false };

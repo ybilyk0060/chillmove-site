@@ -36,6 +36,7 @@ const lang = picked.lang;
 const T = TEXT[lang] || TEXT.en;
 let S; // store buttons, the gift and the cookie line: loaded in start()
 document.documentElement.lang = lang;
+document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
 
 const vars = { ...offerVars(lang), v: CONFIG.minIos,
   allowance: CHILLIKI.allowance, small: CHILLIKI.allowanceSmall, perAction: CHILLIKI.perAction };
@@ -122,7 +123,7 @@ const brand = () => el('header', { class: 'top' },
   // The logo is the way back to the home page of the site (owner 17.12.2026).
   el('a', { class: 'brand', href: here('./'), onclick: () => track('mquiz_home_click') }, el('img', { src: img('icon.png'), alt: '', width: 28, height: 28 }), CONFIG.name),
   el('nav', {}, CONFIG.langs.filter((x) => x !== lang).map((x) =>
-    el('a', { href: '?' + passOn(marks, { lang: x, pick: '1' }), lang: x }, x === 'uk' ? 'UA' : x.toUpperCase()))));
+    el('a', { href: '?' + passOn(marks, { lang: x, pick: '1' }), lang: x }, x === 'ar' ? CONFIG.langNames.ar : x === 'uk' ? 'UA' : x.toUpperCase()))));
 const check = () => { const i = el('i', { 'aria-hidden': 'true' }); i.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'; return i; };
 // «Soon» only while the stores do not carry the share and «grown-up life» (js/features.js; owner
 // 18.12.2026: «we have built all of it, remove the word»).
@@ -161,7 +162,7 @@ function question(id) {
 function week(P) {
   const W = T.week;
   const row = (e, t, n, plus) => el('div', { class: 'wk-row' },
-    el('span', { 'aria-hidden': 'true' }, e), el('div', {}, t), el('em', { class: plus ? 'plus' : '' }, (plus ? '+' : '−') + n));
+    el('span', { 'aria-hidden': 'true' }, e), el('div', {}, t), el('em', { class: plus ? 'plus' : '', dir: 'ltr' }, (plus ? '+' : '−') + n));
   return el('div', { class: 'wk' },
     el('b', {}, W.title),
     row('💰', P.life ? W.salary : W.pay, P.pay, true),

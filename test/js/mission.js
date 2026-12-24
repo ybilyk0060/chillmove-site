@@ -216,6 +216,52 @@ export const TEXT = {
       { q: `L’appli collecte-t-elle des dons${NB}?`, a: 'Non. Rien n’est payé pour des dons dans l’appli, et un enfant ne voit jamais d’écran de paiement. L’aide réelle est décidée et payée par un parent, en dehors de l’appli.' },
     ],
   },
+  ar: {
+    mission: {
+      kicker: 'رسالتنا',
+      h: 'هدف أكبر من وقت الشاشة',
+      lead: 'دورنا أن نساعدكم على تربية طفل مستقل: يتخذ قراراته بنفسه، ويرتب أولوياته، ويستعد لحياة الكبار. مع Chill Move يتدرب على ذلك كل أسبوع، بدءًا من وقت الشاشة.',
+      valuesH: 'ما نساعد على تنميته',
+      values: [
+        ['الانضباط الذاتي', 'لطفلكم وقته الخاص وتشيليكي خاصة به. وهو يقرر بنفسه متى يستخدمها وعلى ماذا ينفقها، دون مفاوضات كل يوم.'],
+        ['الانضباط', 'القواعد نفسها كل يوم. إذا انتهى الوقت فقد انتهى: التطبيق يقول ذلك بهدوء.'],
+        ['الترتيب', 'مهام منزلية دون مساومة: تحددون المهمة مرة واحدة، وطفلكم ينجزها ويضع علامة «تم».'],
+        ['الطيبة', 'أعمال خير تقوم بها العائلة كلها معًا. قريبًا: حصة من تشيليكي لمن يحتاج إلى المساعدة.'],
+      ],
+      kindLive: 'أعمال خير تقوم بها العائلة كلها معًا، وحصة من تشيليكي لمن يحتاج إلى المساعدة.',
+    },
+    life: {
+      chip: 'قريبًا · من عمر 8 سنوات', chipLive: 'من عمر 8 سنوات',
+      h: 'حياة الكبار مع تشيليكي',
+      lead: 'من عمر 8 سنوات تصبح تشيليكي الأسبوع مثل الراتب. أولًا ما يجب دفعه، ثم الأمنيات: كما يفعل الكبار. وما يبقى يتصرف به طفلكم بنفسه. هذه هي الدروس الأولى في التعامل مع ما نكسبه.',
+      week: 'أسبوعي', salary: 'تشيليكي الأسبوع', room: 'غرفتي', tax: 'ضريبة العائلة', share: 'حصة الخير', paid: 'تم الدفع', given: 'تم العطاء', left: 'يبقى للأمنيات:',
+      points: [
+        ['الغرفة:', 'دفعة رمزية صغيرة. دون ديون ودون عقوبات: إنه تدريب لا ضغط.'],
+        ['ضريبة العائلة:', 'جزء من عشرة أجزاء لشيء مشترك للعائلة كلها. وما هو بالضبط، تقررونه معًا.'],
+        ['مصروف الجيب، إن أردتم:', 'يمكن مبادلة تشيليكي بمصروف الجيب. معدل المبادلة والقرار لكم.'],
+      ],
+      note: 'تفعّلون هذا الوضع بأنفسكم لكل طفل. والأطفال دون 8 سنوات لا يرونه أبدًا.',
+    },
+    give: {
+      chip: 'حصة الخير',
+      h: 'نعلّم الأطفال المشاركة مع من يحتاج إلى المساعدة',
+      lead: 'لكل طفل حصة خير منذ البداية: جزء من عشرة أجزاء من تشيليكي الأسبوع، أو أكثر إن أردتم. وطفلكم يختار بنفسه لمن يقدّم المساعدة، من بين أربعة مجالات. نساعد أولًا في أوكرانيا.',
+      causes: [['الأطفال: الرياضة', 'تدريبات ومعدات لأطفال من عائلات محدودة الدخل ولأطفال عانوا من الحرب.'], ['الحيوانات', 'ملاجئ للحيوانات.'], ['كبار السن', 'من يصعب عليهم تدبير أمورهم وحدهم.'], ['أشجار الساكورا', 'زراعة الساكورا، أي الكرز الياباني: هذه هي الشجرة التي اخترناها.']],
+    },
+    stats: {
+      money: 'ما جُمع', passed: 'ما سُلّم', report: 'التقرير',
+      close: 'يمكن لأحد الوالدين، عند الرغبة، تحويل تشيليكي المقدَّمة إلى مبلغ من المال: من التطبيق، والدفع على صفحة monobank. وما يُجمع نوجّهه بأنفسنا إلى هذه المجالات، مباشرة إلى من يحتاج إلى المساعدة، وننشر التقارير هنا.',
+      updated: 'آخر تحديث: {d}',
+      faq: 'لا. لا تُدفع أي تبرعات داخل التطبيق، ولا يرى الطفل شاشة دفع أبدًا. ويمكن لأحد الوالدين، عند الرغبة، تحويل حصة الخير إلى مبلغ من المال على الموقع: يتم الدفع على صفحة monobank، خارج التطبيق.',
+    },
+    soon: 'قريبًا',
+    faqFamily: '«حياة الكبار» جزء من خطة Chill Move Family.',
+    faqSoon: 'ستتوفر كلتاهما في أحد الإصدارات القادمة.',
+    faq: [
+      { q: 'من أي عمر تبدأ «حياة الكبار»؟', a: 'من عمر 8 سنوات، وأنتم تفعّلونها بأنفسكم لكل طفل. أما حصة الخير فهي لكل طفل، في أي عمر.' },
+      { q: 'هل يجمع التطبيق تبرعات؟', a: 'لا. لا تُدفع أي تبرعات داخل التطبيق، ولا يرى الطفل شاشة دفع أبدًا. المساعدة الحقيقية يقررها أحد الوالدين، وهو من يدفع، خارج التطبيق.' },
+    ],
+  },
   ru: {
     mission: {
       kicker: 'Наша миссия',
@@ -303,10 +349,10 @@ export const CSS = `
 .ms-week .c{width:18px;height:18px}
 .ms-left{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-weight:700;font-size:16px}
 .ms-list{list-style:none;margin:0;padding:0 2px;display:grid;gap:10px}
-.ms-list li{position:relative;padding-left:18px;color:var(--cm-body);font-size:15px;line-height:1.4;text-wrap:pretty}
-.ms-list li:before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--cm-green)}
+.ms-list li{position:relative;padding-inline-start:18px;color:var(--cm-body);font-size:15px;line-height:1.4;text-wrap:pretty}
+.ms-list li:before{content:"";position:absolute;inset-inline-start:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--cm-green)}
 .ms-list b{color:var(--cm-text);font-weight:700}
-.ms .small{text-align:left;margin-top:14px;text-wrap:pretty}
+.ms .small{text-align:start;margin-top:14px;text-wrap:pretty}
 .ms-close{margin-top:14px;color:var(--cm-body);font-size:14px;line-height:1.45;max-width:46em;text-wrap:pretty}
 .ms-causes{display:grid;gap:10px;margin-top:18px}
 .ms-cause{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:start;padding:14px 16px}
@@ -322,6 +368,8 @@ export const CSS = `
 .ms-track i{display:block;height:100%;border-radius:inherit;transform-origin:left center}
 .rv.in .ms-track i{animation:ms-grow .9s cubic-bezier(.2,.7,.2,1) .15s both}
 @keyframes ms-grow{from{transform:scaleX(0)}}
+[dir=rtl] .ms-track i{transform-origin:right center}
+html:lang(ar) .ms-card b,html:lang(ar) .ms-t b{line-height:1.4}
 @media (prefers-reduced-motion:reduce){.rv.in .ms-track i{animation:none}}
 .ms-upd{margin-top:10px;color:var(--cm-gray);font-size:13px}
 .ms-upd:empty{display:none}
@@ -387,7 +435,7 @@ export function blocks({ el, rv, coin, svg, vars, lang, live = false, page = 'ho
   const done = (t) => el('span', { cls: 'ms-v ms-ok' }, svg('check', 'span'), t);
   const week = el('div', { cls: 'ms-week glass' },
     el('b', {}, M.life.week),
-    row('💰', M.life.salary, null, el('span', { cls: 'ms-v' }, '+' + pay0, coin())),
+    row('💰', M.life.salary, null, el('span', { cls: 'ms-v' }, (lang === 'ar' ? '\u200e' : '') + '+' + pay0, coin())),
     row('🏠', M.life.room, RENT, done(M.life.paid)),
     row('🤝', M.life.tax, tax, done(M.life.paid)),
     row(CAUSE_ICONS[0], M.life.share, share, done(M.life.given)),

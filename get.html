@@ -12,7 +12,7 @@
 <style>
   .get { max-width: 480px; margin: 0 auto; padding: 32px 20px; text-align: center; }
   .get .btn { display: block; margin: 14px auto; }
-  .get ol { text-align: left; line-height: 1.6; }
+  .get ol { text-align: start; padding-inline-start: 1.5em; line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -37,11 +37,14 @@
     ru: { h: "Установите Chill Move на телефон ребёнка",
       steps: ["Установите приложение из магазина.", "Откройте его и нажмите «Это телефон ребёнка».", "Отсканируйте код на нём со своего телефона."] },
     fr: { h: "Installez Chill Move sur le téléphone de votre enfant",
-      steps: ["Installez l’application depuis le store.", "Ouvrez-la et touchez « C’est le téléphone de l’enfant ».", "Scannez le code affiché avec votre propre téléphone."] }
+      steps: ["Installez l’application depuis le store.", "Ouvrez-la et touchez « C’est le téléphone de l’enfant ».", "Scannez le code affiché avec votre propre téléphone."] },
+    ar: { h: "تثبيت Chill Move على هاتف طفلكم",
+      steps: ["ثبّتوا التطبيق من المتجر.", "افتحوه واضغطوا على «هذا هاتف الطفل».", "امسحوا الرمز الظاهر على شاشته بهاتفكم."] }
   };
   var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
   var t = T[lang] || T.en;
   document.documentElement.lang = T[lang] ? lang : "en";
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.getElementById("h").textContent = t.h;
   var ol = document.getElementById("steps");
   t.steps.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ol.appendChild(li); });

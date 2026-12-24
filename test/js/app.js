@@ -12,8 +12,9 @@ import de from './i18n/de.js';
 import uk from './i18n/uk.js';
 import ru from './i18n/ru.js';
 import fr from './i18n/fr.js';
+import ar from './i18n/ar.js';
 
-const DICT = { en, de, uk, ru, fr };
+const DICT = { en, de, uk, ru, fr, ar };
 // Russian (owner 17.12.2026, as in the app): not in the switcher, never saved; a device set to Russian gets it.
 const root = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -33,6 +34,9 @@ const lang = pickLang();
 const T = DICT[lang];
 const pubLang = (CONFIG.shotLangs || ['en', 'de', 'uk']).includes(lang) ? lang : 'en'; // store screenshots exist only in public languages
 document.documentElement.lang = lang;
+document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+// The unseen left-to-right mark keeps a sign on its side of the number in a right-to-left line (+10, not 10+).
+const LRM = lang === 'ar' ? '\u200e' : '';
 document.title = T.title;
 
 const fmt = (s, v = {}) => s.replace(/\{(\w+)\}/g, (_, k) => (v[k] ?? ''));
@@ -256,7 +260,7 @@ function result() {
   const plan = el('div', { class: 'tiles' },
     tile('⏱️', mainTime(p.mainMin), T.res.tMain),
     tile('🪙', String(p.allowance), T.res.tAllow),
-    tile('🏃', '+' + n, T.res.tEarn),
+    tile('🏃', LRM + '+' + n, T.res.tEarn),
     tile('🎁', String(p.price), fmt(T.res.tReward, { name: reward })));
 
   const part = (num, label) => el('div', {}, el('b', {}, String(num)), el('span', {}, label));

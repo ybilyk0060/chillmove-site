@@ -9,10 +9,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue2);outline-offset:3px;border-radius:10px}
 .lp{max-width:560px;margin:0 auto;padding:0 18px calc(96px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 0 6px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;white-space:nowrap}
 .brand img{border-radius:7px}
 a.brand{color:inherit;min-height:44px}
-.top nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--gray);font-size:13px;font-weight:600}
+/* Four or five languages: 44 px each, a little narrower only where the phone has no room (360 px and less). */
+.top nav{display:flex;min-width:0}
+.top nav a{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:20px;min-height:44px;color:var(--gray);font-size:13px;font-weight:600}
+.top nav a[lang=ar]{width:auto;min-width:44px}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--blue2);margin-top:6px}
 h1{font-size:clamp(29px,8.4vw,40px);line-height:1.06;letter-spacing:-.03em;font-weight:700;margin-top:8px;text-wrap:balance}
 h1.q{font-size:clamp(24px,6.6vw,30px);line-height:1.15;margin-top:16px}
@@ -29,7 +32,7 @@ h1.q{font-size:clamp(24px,6.6vw,30px);line-height:1.15;margin-top:16px}
 .ico{display:flex}.ico svg{width:20px;height:20px}
 .two{display:grid;gap:10px}
 .under{font-size:14px;color:var(--gray);text-align:center;margin-top:6px}
-.under.left{text-align:left}
+.under.left{text-align:start}
 .plain{display:inline-block;padding:12px 6px;color:var(--blue2);text-decoration:underline;text-underline-offset:3px}
 .terms{font-size:13px;line-height:1.45;color:var(--body);margin-top:10px}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -47,7 +50,7 @@ h1.q{font-size:clamp(24px,6.6vw,30px);line-height:1.15;margin-top:16px}
 .plan{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .plan.main{border-color:rgba(143,166,255,.6);background:rgba(90,122,247,.16)}
 .plan span{font-size:14px;color:var(--body);font-weight:600}
-.plan b{font-size:16px;font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plan b{font-size:16px;font-weight:700;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 .plan em{grid-column:1 / -1;font-style:normal;font-size:13px;color:var(--green);font-weight:600}
 .fine{font-size:12.5px;line-height:1.5;color:var(--gray);margin-top:10px}
 .center{text-align:center}
@@ -70,7 +73,7 @@ h1.q{font-size:clamp(24px,6.6vw,30px);line-height:1.15;margin-top:16px}
 .bar{height:6px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--blue);border-radius:3px}
 .opts{margin-top:14px}
-.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin-top:10px;padding:14px 16px;border-radius:16px;text-align:left;font-weight:600;background:var(--card);border:2px solid transparent}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin-top:10px;padding:14px 16px;border-radius:16px;text-align:start;font-weight:600;background:var(--card);border:2px solid transparent}
 .opt.on,.opt:active{border-color:var(--blue);background:rgba(90,122,247,.16)}
 .back{display:block;width:100%;padding:16px;margin-top:6px;color:var(--blue2);font-weight:600;text-align:center}
 .res{margin-top:8px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
@@ -106,3 +109,9 @@ body{display:flex;flex-direction:column}
 .more>summary::-webkit-details-marker{display:none}
 .more>summary:after{content:"";width:8px;height:8px;border-right:2px solid var(--gray);border-bottom:2px solid var(--gray);transform:rotate(45deg);margin-top:-4px}
 .more[open]>summary:after{transform:rotate(-135deg);margin-top:4px}
+/* Arabic (24.12.2026), right to left: the sides above are start and end. The letters are joined, so no spacing and
+   no capitals (a store code keeps its own); their marks need taller lines. The font is the phone's own already. */
+:lang(ar){letter-spacing:normal!important;text-transform:none!important}
+:lang(ar) .code b{letter-spacing:3px!important}
+html:lang(ar) h1,html:lang(ar) h2{line-height:1.3}
+html:lang(ar) h3,html:lang(ar) .btn,html:lang(ar) .tile b,html:lang(ar) .tile span{line-height:1.4}

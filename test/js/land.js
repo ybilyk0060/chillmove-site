@@ -32,7 +32,6 @@ const picked = pickLang([...CONFIG.langs, ...(CONFIG.autoLangs || [])], params, 
 if (picked.save) ls.set(SAVED_KEY, picked.lang);
 const lang = picked.lang;
 let T; // the dictionary of this language, loaded in start() (no top-level await: older in-app browsers)
-document.documentElement.lang = lang;
 const shot = (CONFIG.shotLangs || ['en', 'de', 'uk']).includes(lang) ? lang : 'en'; // store screenshots exist in these
 
 const vars = { ...offerVars(lang), v: CONFIG.minIos, allowance: CHILLIKI.allowance, perAction: CHILLIKI.perAction };
@@ -89,7 +88,7 @@ const here = (file, extra = {}) => { const q = passOn(marks, { lang, ...extra })
 const brand = (home = false) => el('header', { class: 'top' },
   el(home ? 'a' : 'div', { class: 'brand', ...(home ? { href: here('./') } : {}) }, el('img', { src: img('icon.png'), alt: '', width: 28, height: 28 }), CONFIG.name),
   el('nav', {}, CONFIG.langs.filter((x) => x !== lang).map((x) =>
-    el('a', { href: '?' + passOn(marks, { lang: x, pick: '1' }), lang: x }, x === 'uk' ? 'UA' : x.toUpperCase()))));
+    el('a', { href: '?' + passOn(marks, { lang: x, pick: '1' }), lang: x }, x === 'ar' ? CONFIG.langNames.ar : x === 'uk' ? 'UA' : x.toUpperCase()))));
 
 // Three frames from the store page; a short video takes the first place when there is one.
 function frames() {
@@ -237,7 +236,7 @@ function result() {
       el('div', { class: 'tiles' },
         tile(mainTime(MAIN_TIME[age]), Q.tMain),
         tile(String(age === 0 ? CHILLIKI.allowanceSmall : CHILLIKI.allowance), Q.tAllow),
-        tile('+' + CHILLIKI.perAction, Q.tEarn)),
+        tile((lang === 'ar' ? '\u200e' : '') + '+' + CHILLIKI.perAction, Q.tEarn)),
       el('ul', { class: 'list' }, lines.map((t) => el('li', {}, check(), t))),
       el('p', { class: 'fine' }, fmt(Q.rDevice[device]), ' ', Q.note, age === 0 && [' ', Q.small])),
     el('section', { class: 'hero' },
@@ -289,6 +288,9 @@ function askConsent(done) {
 
 async function start() {
   T = (await import(`./i18n/land-${lang}.js`)).default;
+  // Only now: go.html shows its English lines until this moment, and they must not turn round before they are replaced.
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.title = PAGE === 'quiz3' ? T.quiz.title : T.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', T.desc);
   const device = E.ios ? 'ios' : E.android ? 'android' : 'desktop';

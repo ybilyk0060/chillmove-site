@@ -20,7 +20,7 @@ h1{font-size:30px;line-height:1.06;font-weight:600;margin-top:18px}
 h2{font-size:24px;line-height:1.1;font-weight:600;margin-top:18px}
 h3{font-size:18px;line-height:1.14;font-weight:600}
 .body{color:var(--cm-body);margin-top:10px}
-.center{text-align:center}.left{text-align:left!important}
+.center{text-align:center}.left{text-align:start!important}
 .label{font-size:13px;font-weight:600;color:var(--cm-blue-strong);margin-top:18px}
 .label+h1{margin-top:4px}
 .small{font-size:13px;line-height:1.55;color:var(--cm-body);text-align:center;margin-top:8px}
@@ -38,22 +38,22 @@ h3{font-size:18px;line-height:1.14;font-weight:600}
 .hero{margin-top:14px;border-radius:16px;background:#F6F7F9;border:1px solid var(--cm-stroke);color:#1A1B1C;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 0 10px;flex:1;min-height:200px;max-height:300px}
 .hero img{width:56%;max-width:240px;height:auto}
 .reps{display:flex;align-items:baseline;gap:8px;font-weight:600;font-size:20px}
-.count{font-size:72px;line-height:1;color:var(--cm-green);font-weight:700;min-width:1.2em;text-align:right;font-variant-numeric:tabular-nums}
+.count{font-size:72px;line-height:1;color:var(--cm-green);font-weight:700;min-width:1.2em;text-align:end;font-variant-numeric:tabular-nums}
 .bar{height:6px;background:var(--cm-stroke);border-radius:3px;margin-top:14px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--cm-blue);border-radius:3px;transition:width .2s}
 .opts{margin-top:8px}
-.opt{width:100%;text-align:left;background:var(--cm-surface);border:2px solid transparent;border-radius:16px;padding:16px;margin-top:10px;font-weight:600;display:flex;gap:12px;align-items:center;min-height:60px}
+.opt{width:100%;text-align:start;background:var(--cm-surface);border:2px solid transparent;border-radius:16px;padding:16px;margin-top:10px;font-weight:600;display:flex;gap:12px;align-items:center;min-height:60px}
 .opt span{font-size:22px;line-height:1}
 .opt.on,.opt:active{border-color:var(--cm-blue);background:var(--cm-blue-tint)}
 .card{background:var(--cm-surface);border-radius:16px;padding:16px;margin-top:12px}
 .card.tint{background:var(--cm-blue-tint)}
 .card ul{padding:0;list-style:none}
-.card li{position:relative;padding-left:22px;color:var(--cm-body);margin-top:8px}
-.card li:before{content:"";position:absolute;left:4px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--cm-blue)}
-.checks li{padding-left:28px}
-.checks li:before{left:4px;top:5px;width:12px;height:6px;border-radius:0;background:none;border-left:2px solid var(--cm-green);border-bottom:2px solid var(--cm-green);transform:rotate(-45deg)}
+.card li{position:relative;padding-inline-start:22px;color:var(--cm-body);margin-top:8px}
+.card li:before{content:"";position:absolute;inset-inline-start:4px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--cm-blue)}
+.checks li{padding-inline-start:28px}
+.checks li:before{inset-inline-start:4px;top:5px;width:12px;height:6px;border-radius:0;background:none;border-left:2px solid var(--cm-green);border-bottom:2px solid var(--cm-green);transform:rotate(-45deg)}
 .rule{display:flex;justify-content:space-between;gap:12px;color:var(--cm-body);margin-top:8px}
-.rule b{color:var(--cm-text);font-weight:600;text-align:right}
+.rule b{color:var(--cm-text);font-weight:600;text-align:end}
 .chip{display:inline-block;background:var(--cm-green-tint);color:var(--cm-green-text);font-size:11px;font-weight:600;padding:3px 8px;border-radius:8px;vertical-align:middle;white-space:nowrap}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .two .label{margin-top:0}
@@ -111,8 +111,8 @@ h3{font-size:18px;line-height:1.14;font-weight:600}
 .hero img{width:40%;max-width:180px;flex:none}
 .bubs{flex:1;display:flex;flex-direction:column;gap:8px;align-self:center}
 .bub{border-radius:16px;padding:10px 13px;font-weight:600;font-size:15px;line-height:1.3;max-width:100%;opacity:0}
-.bub.kid{background:#fff;border:1px solid #DFE6EC;align-self:flex-start;border-bottom-left-radius:4px}
-.bub.app{background:var(--cm-blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bub.kid{background:#fff;border:1px solid #DFE6EC;align-self:flex-start;border-end-start-radius:4px}
+.bub.app{background:var(--cm-blue);color:#fff;align-self:flex-end;border-end-end-radius:4px}
 .bubs.go .bub{animation:pop .35s ease-out forwards}
 .bubs.go .app{animation-delay:.9s}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -135,8 +135,8 @@ h3{font-size:18px;line-height:1.14;font-weight:600}
 .final h2{margin-top:16px}
 .trial{font-weight:600;margin-top:10px}
 .checks.plain{list-style:none;padding:0;margin-top:6px}
-.checks.plain li{position:relative;padding-left:28px;margin-top:8px}
-.checks.plain li:before{content:"";position:absolute;left:4px;top:5px;width:12px;height:6px;border-left:2px solid var(--cm-green);border-bottom:2px solid var(--cm-green);transform:rotate(-45deg)}
+.checks.plain li{position:relative;padding-inline-start:28px;margin-top:8px}
+.checks.plain li:before{content:"";position:absolute;inset-inline-start:4px;top:5px;width:12px;height:6px;border-left:2px solid var(--cm-green);border-bottom:2px solid var(--cm-green);transform:rotate(-45deg)}
 .final .btn{margin-top:16px}
 .final .terms{margin-top:10px}
 @media (max-height:700px){.hero{min-height:118px;max-height:128px;padding:8px 10px 6px}.hero img{width:30%}.bub{font-size:13px;padding:6px 10px}.bubs{gap:5px}.gets li{margin-top:5px}.gets span{width:28px;height:28px;font-size:15px}.land h1{margin-top:12px}.land .tiny{display:none}}
@@ -266,3 +266,16 @@ details.card>.body{margin-top:0}
 .promo .body{margin-top:8px}
 .promo .btn{margin-top:12px}
 .promo .small{margin-top:10px}
+
+/* Arabic (24.12.2026), right to left. Where a side means «start» or «end», the rules above say so and turn by
+   themselves; here is what cannot: the gradient of the progress bar, and the type. Arabic letters are joined, so
+   no letter-spacing and no capitals (a code from the store keeps its own); their marks need taller lines, most of
+   all where the letters are cut out of a gradient. Fixel has no Arabic: the page takes the phone's own font.
+   :lang(ar) is also the word «العربية» in the language lists of the other pages. */
+:lang(ar){letter-spacing:normal!important;text-transform:none!important}
+:lang(ar) .code b{letter-spacing:3px!important}
+html:lang(ar) body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",system-ui,sans-serif}
+html:lang(ar) h1,html:lang(ar) h2{line-height:1.3}
+html:lang(ar) h3,html:lang(ar) .btn,html:lang(ar) .steps b{line-height:1.4}
+html:lang(ar) .bub,html:lang(ar) .tile b,html:lang(ar) .tile p{line-height:1.45}
+[dir=rtl] .bar i{background:linear-gradient(270deg,#6C8BFF,#5FD98B)}
