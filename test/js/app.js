@@ -82,7 +82,7 @@ function footer() {
     return [' · ', el('a', { href: '?' + p.toString(), lang: x }, CONFIG.langNames[x])];
   });
   return el('footer', { class: 'links' },
-    l(CONFIG.legal.privacy, T.foot.privacy), ' · ', l(CONFIG.legal.terms, T.foot.terms),
+    l(CONFIG.legal.privacy + '?lang=' + lang, T.foot.privacy), ' · ', l(CONFIG.legal.terms + '?lang=' + lang, T.foot.terms),
     CONFIG.legal.impressum && [' · ', l(CONFIG.legal.impressum, T.foot.impressum)],
     ...others.flat());
 }

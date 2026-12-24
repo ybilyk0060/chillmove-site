@@ -132,7 +132,7 @@ function below() {
       T.faq.map((f, i) => el('details', { class: 'faq', ontoggle: (e) => e.target.open && track('faq_open', { n: i + 1 }) }, el('summary', {}, f.q), el('p', {}, fmt(f.a))))),
     el('section', { class: 'sec end' }, el('h2', {}, T.endH), el('p', { class: 'body' }, T.endSub), el('div', { class: 'acts' }, buttons('end'))),
     el('footer', { class: 'links' },
-      el('a', { href: CONFIG.legal.privacy }, T.foot.privacy), ' · ', el('a', { href: CONFIG.legal.terms }, T.foot.terms),
+      el('a', { href: CONFIG.legal.privacy + '?lang=' + lang }, T.foot.privacy), ' · ', el('a', { href: CONFIG.legal.terms + '?lang=' + lang }, T.foot.terms),
       CONFIG.legal.impressum && [' · ', el('a', { href: CONFIG.legal.impressum }, T.foot.impressum)],
       ' · ', el('a', { href: here('./') }, T.home), ' · ', el('a', { href: here('test/') }, T.longQuiz),
       el('br'), el('a', { href: 'mailto:' + CONFIG.supportEmail }, CONFIG.supportEmail)),

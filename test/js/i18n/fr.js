@@ -140,7 +140,7 @@ export default {
       'Bouger est la façon honnête de la remplir. La caméra compte les mouvements sur le téléphone ; la vidéo ne le quitte jamais',
     ],
     terms: '{days} jours gratuits, puis {year} par an',
-    small: 'Ou au mois : {month}, {monthDays} jours gratuits. Sur iPhone, il existe aussi « 12 mois, payés mensuellement » : {month} par mois, {commitDays} jours gratuits ; la résiliation prend effet après le 12e paiement. Vous résiliez dans les réglages de l’App Store ou de Google Play : si vous résiliez avant la fin de l’essai, rien n’est prélevé. Nous vous le rappelons 2 jours avant le premier prélèvement. L’App Store ou Google Play indique le prix exact et les formules pour votre pays.',
+    small: 'Ou au mois : {month}, {monthDays} jours gratuits. Sur iPhone, il existe aussi « 12 mois, payés mensuellement » : {month} par mois, {commitDays} jours gratuits ; la résiliation prend effet après le 12e paiement. Vous résiliez dans les réglages de l’App Store ou de Google Play : si vous résiliez au moins 24 heures avant la fin de l’essai, rien n’est prélevé. Nous vous le rappelons 2 jours avant le premier prélèvement. L’App Store ou Google Play indique le prix exact et les formules pour votre pays.',
     ios: 'Télécharger dans l’App Store',
     android: 'Disponible sur Google Play',
     soonIos: 'Bientôt dans l’App Store',
@@ -162,7 +162,7 @@ export default {
     faq: [
       { q: 'Les Chilliki, c’est de l’argent ?', a: 'Non. Ils ne s’achètent pas, et l’appli ne les transforme jamais en argent. Vous promettez les récompenses et les remettez vous-même. Si vous le souhaitez, fixez votre propre taux pour l’argent de poche (par exemple 50 Chilliki = 1 euro) : l’appli enregistre seulement l’échange, l’argent, c’est vous qui le donnez. L’argent de poche fait partie de Family.' },
       { q: 'Et si mon enfant ne fait ni les missions ni les tâches ?', a: 'Votre enfant reçoit quand même le temps de base et la réserve de la semaine. Les missions et les tâches ne font que s’y ajouter.' },
-      { q: 'Comment résilier ?', a: 'Dans les réglages de l’App Store ou de Google Play. Si vous résiliez avant la fin de l’essai, rien n’est prélevé. Avec la formule « 12 mois, payés mensuellement », la résiliation prend effet après le 12e paiement.' },
+      { q: 'Comment résilier ?', a: 'Dans les réglages de l’App Store ou de Google Play. Si vous résiliez au moins 24 heures avant la fin de l’essai, rien n’est prélevé. Avec la formule « 12 mois, payés mensuellement », la résiliation prend effet après le 12e paiement.' },
       { q: 'Faut-il la caméra ? Où va la vidéo ?', a: 'La caméra compte les répétitions sur le téléphone. La vidéo ne quitte jamais le téléphone et n’est pas enregistrée.' },
       { q: 'Qu’est-ce qui reste gratuit ?', a: 'Le blocage des applis que vous choisissez, le temps de base pour chaque jour de la semaine, un enfant et une vraie récompense. La première semaine, votre enfant a tout. Ensuite, bouger avec la caméra reste sans limite, et une mission par jour rapporte des Chilliki. Avec Family, cette limite n’existe pas.' },
     ],

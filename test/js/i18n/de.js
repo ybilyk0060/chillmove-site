@@ -140,7 +140,7 @@ export default {
       'Bewegung ist der ehrliche Weg, ihn aufzufüllen. Die Kamera zählt mit, das Video bleibt auf dem Handy',
     ],
     terms: '{days} Tage kostenlos, danach {year} pro Jahr',
-    small: 'Oder monatlich: {month}, {monthDays} Tage kostenlos. Auf dem iPhone gibt es außerdem „12 Monate, monatlich bezahlt“: {month} pro Monat, {commitDays} Tage kostenlos; die Kündigung wirkt nach der 12. Zahlung. Kündbar in den Einstellungen von App Store oder Google Play: Wer vor Ende der Probezeit kündigt, zahlt nichts. Wir erinnern Sie 2 Tage vor der ersten Abbuchung. Den genauen Preis und die Pläne für Ihr Land zeigt der Store.',
+    small: 'Oder monatlich: {month}, {monthDays} Tage kostenlos. Auf dem iPhone gibt es außerdem „12 Monate, monatlich bezahlt“: {month} pro Monat, {commitDays} Tage kostenlos; die Kündigung wirkt nach der 12. Zahlung. Kündbar in den Einstellungen von App Store oder Google Play: Wer mindestens 24 Stunden vor Ende der Probezeit kündigt, zahlt nichts. Wir erinnern Sie 2 Tage vor der ersten Abbuchung. Den genauen Preis und die Pläne für Ihr Land zeigt der Store.',
     ios: 'Laden im App Store',
     android: 'Jetzt bei Google Play',
     soonIos: 'Bald im App Store',
@@ -162,7 +162,7 @@ export default {
     faq: [
       { q: 'Sind Chilliki Geld?', a: 'Nein. Man kann sie nicht kaufen, und sie werden nie von selbst zu Geld. Die Wünsche versprechen und erfüllen Sie selbst. Wenn Sie möchten, legen Sie einen eigenen Kurs für Taschengeld fest (zum Beispiel 50 Chilliki = 1 Euro): Die App notiert nur den Tausch, das Geld geben Sie selbst. Taschengeld gehört zu Family.' },
       { q: 'Und wenn mein Kind sich nicht bewegt und keine Aufgaben erledigt?', a: 'Grundzeit und Wochenvorrat gibt es trotzdem. Mit Bewegung und Aufgaben kommt nur etwas obendrauf.' },
-      { q: 'Wie kündige ich?', a: 'In den Einstellungen von App Store oder Google Play. Wenn Sie vor Ende des Probezeitraums kündigen, wird nichts abgebucht. Im Plan „12 Monate, monatlich bezahlt“ wirkt die Kündigung nach der 12. Zahlung.' },
+      { q: 'Wie kündige ich?', a: 'In den Einstellungen von App Store oder Google Play. Wenn Sie mindestens 24 Stunden vor Ende des Probezeitraums kündigen, wird nichts abgebucht. Im Plan „12 Monate, monatlich bezahlt“ wirkt die Kündigung nach der 12. Zahlung.' },
       { q: 'Braucht die App die Kamera? Wohin geht das Video?', a: 'Die Kamera zählt mit. Das Video bleibt auf dem Handy und wird nicht gespeichert.' },
       { q: 'Was bleibt kostenlos?', a: 'Die Sperre der gewählten Apps, die Grundzeit für jeden Wochentag, ein Kind und ein echter Wunsch. In der ersten Woche hat Ihr Kind alles. Danach bleibt Bewegung mit der Kamera unbegrenzt, und eine Mission am Tag bringt Chilliki. Mit Family gibt es diese Grenze nicht.' },
     ],

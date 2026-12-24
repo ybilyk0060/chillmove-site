@@ -11,20 +11,24 @@ export const CONFIG = {
     ios: { url: 'https://apps.apple.com/app/id6835860395', live: true, providerToken: '122165152' }, // live in the App Store since 02.12.2026
     android: { url: 'https://play.google.com/store/apps/details?id=com.chillmove.app', live: true }, // live in Google Play since 02.12.2026
   },
-  // Owner 10.12.2026: the yearly plan has 14 free days (monthly 7, "12 months paid monthly" 30). All the
-  // numbers of the offer live in js/offer.js; `days` here is the yearly plan's trial, kept for the old quiz.
+  // 3 free days on every plan without a code (owner 10.12.2026, evening). All the numbers of the offer live in
+  // js/offer.js; `days` here is the yearly plan's trial, kept for the old quiz.
   // Change only together with the stores (see OFFER.inStores).
   trial: { days: 3, trialConfirmed: true },
-  // Owner 10.12.2026 evening: 3 free days by default; longer only by a store code, one per plan:
-  // MOVE7 = the monthly plan, 7 days (the quiz gives this one), MOVE14 = yearly, 14 days, MOVE30 = the 12 months
-  // paid monthly (App Store only), 30 days. App Store: custom codes on the offers "Sport 7 days free" (monthly) and
-  // "Yearly 14 days free", till 31.12.2027. Google Play: promotions "MOVE7 7 days free (monthly)" and "MOVE14 14 days
-  // free (yearly)", 11.12.2026 00:00 Kyiv till 10.12.2027 00:00 Kyiv. Outside these dates the block is hidden.
-  // QUIZ7 (yearly, 7 days, 04.12) stays valid in the stores but the site no longer gives it.
+  // The free days (owner 24.12.2026): 3 without a code; longer only by a store code, and the number at the end of a
+  // code is its days.
+  //   The site gives: MOVE7 = the monthly plan, 7 days (here); QUIZ7 = yearly, 7 days; FAMILY14 = the 12 months
+  //   paid monthly, 14 days, App Store only (planCodes below).
+  //   Bloggers give their own: <NAME>7 = yearly, 7 days; <NAME>14 = the 12 months paid monthly on iPhone, 14 days.
+  //   Old codes: MOVE14 (yearly, 14 days) and MOVE30 (the 12 months paid monthly, 30 days, App Store only) stay
+  //   valid in the stores, but nothing on the site gives them. An old code never gets a new number of days.
+  // MOVE7 in the App Store: a custom code on the offer "Sport 7 days free" (monthly), till 31.12.2027. In Google
+  // Play: the promotion "MOVE7 7 days free (monthly)", 11.12.2026 00:00 Kyiv till 10.12.2027 00:00 Kyiv. Outside
+  // these dates the block is hidden.
   quizCode: { code: 'MOVE7', days: 7, plan: 'month', live: true, from: { ios: '2026-12-10T21:00:00Z', android: '2026-12-10T22:00:00Z' }, until: '2027-12-09T22:00:00Z',
     ios: 'https://apps.apple.com/redeem?ctx=offercodes&id=6835860395&code=', android: 'https://play.google.com/redeem?code=' },
-  // Owner 13.12.2026: on the home page a parent picks a plan and gets that plan's code. Without a code the
-  // store gives 3 days. App Store: QUIZ7 = offer "Quiz 7 days free" (yearly, UPFRONT), FAMILY14 = offer
+  // Owner 13.12.2026: on the home page a parent picks a plan and gets that plan's code after the quiz. Without a
+  // code the store gives 3 days. App Store: QUIZ7 = offer "Quiz 7 days free" (yearly, UPFRONT), FAMILY14 = offer
   // "Commitment 14 days free" (12 months paid monthly, App Store only), both till 31.12.2027.
   // Google Play: the yearly promotion is typed QU1Z7; Play treats QUIZ7 as the same code (13.12.2026).
   planCodes: {

@@ -71,7 +71,7 @@ export const TEXT = {
       faq: 'No. No donations are paid inside the app, and a child never sees a payment screen. A parent who wishes to can turn the giving share into money on the website: the payment is made on a monobank page, outside the app.',
     },
     soon: 'Coming soon',
-    faqFamily: 'It is part of the Chill Move Family plan.',
+    faqFamily: '“Grown-up life” is part of the Chill Move Family plan.',
     faqSoon: 'Both are coming in one of the next versions.',
     faq: [
       { q: 'From what age is “Grown-up life”?', a: 'From age 8, and you switch it on yourself for each child. The giving share is for every child, at any age.' },
@@ -117,7 +117,7 @@ export const TEXT = {
       faq: 'Nein. In der App wird nichts für Spenden bezahlt, und ein Kind sieht nie einen Bezahlbildschirm. Wer als Elternteil möchte, wandelt den Anteil fürs Gute auf der Website in Geld um: Bezahlt wird auf einer Seite von monobank, außerhalb der App.',
     },
     soon: 'Bald',
-    faqFamily: 'Es gehört zum Abo Chill Move Family.',
+    faqFamily: '„Leben wie die Großen“ gehört zum Abo Chill Move Family.',
     faqSoon: 'Beides kommt in einer der nächsten Versionen.',
     faq: [
       { q: 'Ab welchem Alter gibt es „Leben wie die Großen“?', a: 'Ab 8 Jahren, und Sie schalten es selbst für jedes Kind ein. Den Anteil fürs Gute hat jedes Kind, in jedem Alter.' },
@@ -163,7 +163,7 @@ export const TEXT = {
       faq: 'Ні. У застосунку немає оплати пожертв, і дитина не бачить екранів оплати. Хтось із батьків, якщо захоче, перетворює частку добра на гроші на сайті: оплата проходить на сторінці monobank, поза застосунком.',
     },
     soon: 'Скоро',
-    faqFamily: 'Воно входить у план Chill Move Family.',
+    faqFamily: '«Доросле життя» входить у план Chill Move Family.',
     faqSoon: 'І те, і те з’явиться в одній із наступних версій.',
     faq: [
       { q: 'З якого віку «Доросле життя»?', a: 'З 8 років, і вмикаєте його ви самі для кожної дитини. Частка добра є в кожної дитини, у будь-якому віці.' },
@@ -209,7 +209,7 @@ export const TEXT = {
       faq: `Non. Rien n’est payé pour des dons dans l’appli, et un enfant ne voit jamais d’écran de paiement. Un parent qui le souhaite transforme la part solidaire en argent sur le site${NB}: le paiement se fait sur une page de monobank, en dehors de l’appli.`,
     },
     soon: 'Bientôt',
-    faqFamily: 'C’est inclus dans la formule Chill Move Family.',
+    faqFamily: `«${NB}La vie de grand${NB}» est incluse dans la formule Chill Move Family.`,
     faqSoon: 'Les deux arrivent dans l’une des prochaines versions.',
     faq: [
       { q: `À partir de quel âge, «${NB}La vie de grand${NB}»${NB}?`, a: 'Dès 8 ans, et vous l’activez vous-même pour chaque enfant. La part solidaire est pour chaque enfant, à tout âge.' },
@@ -301,7 +301,7 @@ export const TEXT = {
       faq: 'Нет. В приложении нет оплаты пожертвований, и ребёнок не видит экранов оплаты. Родитель, если захочет, превращает долю добра в деньги на сайте: оплата проходит на странице monobank, вне приложения.',
     },
     soon: 'Скоро',
-    faqFamily: 'Она входит в план Chill Move Family.',
+    faqFamily: '«Взрослая жизнь» входит в план Chill Move Family.',
     faqSoon: 'И то, и другое появится в одной из следующих версий.',
     faq: [
       { q: 'С какого возраста «Взрослая жизнь»?', a: 'С 8 лет, и включаете её вы сами для каждого ребёнка. Доля добра есть у каждого ребёнка, в любом возрасте.' },

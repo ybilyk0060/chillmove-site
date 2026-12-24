@@ -5,9 +5,9 @@
 <a class="brand" href="./"><img src="test/img/icon.png" alt="" width="32" height="32">Chill Move</a>
 <p class="small left"><a href="pricing.html">Pricing</a> · <a href="terms.html">Terms</a> · <a href="refund.html" data-webpay hidden>Refunds · </a><a href="test/privacy.html">Privacy</a> · <a href="test/impressum.html">Legal notice</a></p>
 <section lang="en"><h1>Refund and cancellation</h1>
-<p class="small left">Last updated 10 December 2026.</p>
+<p class="small left">Last updated 25 December 2026.</p>
 <h2>App Store and Google Play</h2>
-<p>Chill Move Family is bought in the App Store or Google Play. You cancel it in your store settings, and refunds are decided and paid by that store under its own rules. If you cancel before the free days end, nothing is charged. If something went wrong with a purchase, write to support@chill-move.com and we will help you with the store’s request.</p>
+<p>Chill Move Family is bought in the App Store or Google Play. You cancel it in your store settings, and refunds are decided and paid by that store under its own rules. If you cancel at least 24 hours before the free days end, nothing is charged. If something went wrong with a purchase, write to support@chill-move.com and we will help you with the store’s request.</p>
 <p data-nowebpay>Nothing is sold on this website at the moment, so there are no website payments to refund.</p>
 <div data-webpay hidden>
 <h2>Purchases on this website: free trial</h2>
@@ -22,14 +22,14 @@
 <p>Refunds go back to the payment method you used, usually within 3–10 business days depending on your bank. Refunds are processed by Paddle.com, our Merchant of Record.</p>
 </div>
 <p>This policy does not limit any rights you have under the consumer protection law of your country.</p></section>
+<!-- Arabic (25.12.2026): the text a reader sees today, sentence by sentence. The blocks about paying on this website (data-webpay) are not translated: js/legal.js shows English once CONFIG.webPay.live is true. Every change of the English text is made here in the same commit. -->
+<section lang="ar" dir="rtl" hidden><p class="note">هذه ترجمة عربية للتسهيل. النص الإنجليزي هو النص المُلزِم، وإذا اختلف المعنى بين النصين فالأولوية للنص الإنجليزي. <a href="?lang=en">النص الإنجليزي</a></p>
+<h1>استرداد الأموال والإلغاء</h1>
+<p class="small left">آخر تحديث: 25 ديسمبر 2026.</p>
+<h2>App Store وGoogle Play</h2>
+<p>تُشترى خطة Chill Move Family من App Store أو Google Play. تلغونها من إعدادات المتجر، وذلك المتجر هو الذي يقرر ردّ الأموال ويدفعها وفق قواعده الخاصة. إذا ألغيتم قبل 24 ساعة على الأقل من نهاية الأيام المجانية، فلن يُخصم أي مبلغ. وإذا حدثت مشكلة في عملية شراء، فاكتبوا إلى <bdi>support@chill-move.com</bdi> وسنساعدكم في الطلب لدى المتجر.</p>
+<p data-nowebpay>لا يُباع حاليًا أي شيء على هذا الموقع، ولذلك لا توجد مدفوعات عبر الموقع يمكن ردّها.</p>
+<p>لا تحدّ هذه السياسة من أي حقوق لكم بموجب قانون حماية المستهلك في بلدكم.</p></section>
 </div>
-<script type="module">
-// Paying on the website is frozen (10.12.2026). Its texts stay here, hidden, until CONFIG.webPay.live.
-import { CONFIG } from './test/js/config.js';
-if (CONFIG.webPay.live) {
-  document.querySelectorAll('[data-webpay]').forEach((n) => { n.hidden = false; });
-  document.querySelectorAll('[data-nowebpay]').forEach((n) => { n.hidden = true; });
-  document.querySelectorAll('[data-v]').forEach((n) => { n.textContent = CONFIG.webPay[n.dataset.v] ?? ''; });
-}
-</script>
+<script type="module" src="test/js/legal.js"></script>
 </body></html>

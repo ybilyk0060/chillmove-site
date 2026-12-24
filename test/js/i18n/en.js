@@ -140,7 +140,7 @@ export default {
       'Moving is the honest way to top it up. The camera counts on the phone; video never leaves it',
     ],
     terms: '{days} days free, then {year} a year',
-    small: 'Or monthly: {month}, {monthDays} days free. On iPhone there is also “12 months, paid monthly”: {month} a month, {commitDays} days free; cancelling takes effect after the 12th payment. You cancel in your App Store or Google Play settings: cancel before the trial ends and nothing is charged. We remind you 2 days before the first charge. The store shows the exact price and the plans for your country.',
+    small: 'Or monthly: {month}, {monthDays} days free. On iPhone there is also “12 months, paid monthly”: {month} a month, {commitDays} days free; cancelling takes effect after the 12th payment. You cancel in your App Store or Google Play settings: cancel at least 24 hours before the trial ends and nothing is charged. We remind you 2 days before the first charge. The store shows the exact price and the plans for your country.',
     ios: 'Download on the App Store',
     android: 'Get it on Google Play',
     soonIos: 'Coming soon to the App Store',
@@ -162,7 +162,7 @@ export default {
     faq: [
       { q: 'Are Chilliki money?', a: 'No. They cannot be bought, and the app never turns them into money. You promise the rewards and give them yourself. If you like, set your own rate for pocket money (for example 50 Chilliki = 1 euro): the app only records the exchange; you hand over the money yourself. Pocket money is part of Family.' },
       { q: 'What if my child doesn’t do the missions or tasks?', a: 'Your child still gets main time and the weekly allowance. Missions and tasks only add to them.' },
-      { q: 'How do I cancel?', a: 'In your App Store or Google Play settings. If you cancel before the trial ends, nothing is charged. In the plan “12 months, paid monthly” cancelling takes effect after the 12th payment.' },
+      { q: 'How do I cancel?', a: 'In your App Store or Google Play settings. If you cancel at least 24 hours before the trial ends, nothing is charged. In the plan “12 months, paid monthly” cancelling takes effect after the 12th payment.' },
       { q: 'Does it need the camera? Where does the video go?', a: 'The camera counts reps on the phone. Video never leaves the phone and is not saved.' },
       { q: 'What stays free?', a: 'Blocking the apps you choose, main time for each day of the week, one child and one real reward. In the first week your child has everything. After it, moving with the camera is still not limited, and one mission a day earns Chilliki. With Family there is no such limit.' },
     ],

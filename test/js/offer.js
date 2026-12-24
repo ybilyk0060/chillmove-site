@@ -11,7 +11,8 @@
 // to assemble the site while it is false: the site must never promise a trial or a price the store
 // does not give. Check with the consoles (asc-subs.mjs, Play Console), then set it to true.
 // Owner 10.12.2026 evening: «бесплатные периоды все только с применением промокодов, а без них триал
-// 3 дня только бесплатный». Longer free periods come only with a code (MOVE7 / MOVE14 / MOVE30, config.js).
+// 3 дня только бесплатный». Longer free periods come only with a code: MOVE7 (monthly, 7 days), QUIZ7 (yearly, 7 days),
+// FAMILY14 (12 months paid monthly, 14 days, iPhone). Bloggers' codes and the old ones: see config.js.
 export const OFFER = {
   decided: '2026-12-10',
   inStores: true, // 10.12.2026: both stores checked with scripts/store/prices-trials.mjs (dry run: nothing left to change); App Store prices start 11.12.2026

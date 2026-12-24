@@ -191,7 +191,7 @@ function result() {
     el('p', { class: 'under' }, el('a', { class: 'plain', href: here('mission.html'), onclick: () => track('mquiz_mission_click') }, T.mission)),
     el('button', { class: 'back', type: 'button', onclick: () => { ans = back(ans); keep(); show(); } }, S.quiz.back),
     el('footer', { class: 'links' },
-      el('a', { href: CONFIG.legal.privacy }, S.foot.privacy), ' · ', el('a', { href: CONFIG.legal.terms }, S.foot.terms),
+      el('a', { href: CONFIG.legal.privacy + '?lang=' + lang }, S.foot.privacy), ' · ', el('a', { href: CONFIG.legal.terms + '?lang=' + lang }, S.foot.terms),
       CONFIG.legal.impressum && [' · ', el('a', { href: CONFIG.legal.impressum }, S.foot.impressum)],
       el('br'), el('a', { href: 'mailto:' + CONFIG.supportEmail }, CONFIG.supportEmail)));
   root.replaceChildren(...[main, dock(main)].filter(Boolean));
