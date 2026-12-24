@@ -19,9 +19,7 @@ export const CONFIG = {
   // code is its days.
   //   The site gives: MOVE7 = the monthly plan, 7 days (here); QUIZ7 = yearly, 7 days; FAMILY14 = the 12 months
   //   paid monthly, 14 days, App Store only (planCodes below).
-  //   Bloggers give their own: <NAME>7 = yearly, 7 days; <NAME>14 = the 12 months paid monthly on iPhone, 14 days.
-  //   Old codes: MOVE14 (yearly, 14 days) and MOVE30 (the 12 months paid monthly, 30 days, App Store only) stay
-  //   valid in the stores, but nothing on the site gives them. An old code never gets a new number of days.
+  // The other codes are in README.md (it is not published).
   // MOVE7 in the App Store: a custom code on the offer "Sport 7 days free" (monthly), till 31.12.2027. In Google
   // Play: the promotion "MOVE7 7 days free (monthly)", 11.12.2026 00:00 Kyiv till 10.12.2027 00:00 Kyiv. Outside
   // these dates the block is hidden.
