@@ -1,0 +1,70 @@
+# Checks every 15 minutes that the server and the site answer.
+name: server check
+
+on:
+  schedule:
+    # Not the full hour: GitHub starts those late.
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      fail_on_purpose:
+        description: 'Fail, to see whether the e-mail arrives'
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: server-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      FUNCTIONS: https://tecjneifjlyarjdyjgqr.supabase.co/functions/v1
+    steps:
+      - name: Test of the e-mail
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.fail_on_purpose }}
+        run: |
+          echo 'Failed on purpose: now the e-mail has to come.'
+          exit 1
+
+      - name: Server and pushes (family, send-push, Firestore)
+        run: |
+          for try in 1 2 3; do
+            code=$(curl -sS -m 20 -o answer.json -w '%{http_code}' -X POST "$FUNCTIONS/family" \
+              -H 'content-type: application/json' -d '{"action":"health"}' || true)
+            push=$(grep -oE '"push":"[a-z]+"' answer.json 2>/dev/null || true)
+            echo "try $try: HTTP $code $push"
+            if [ "$code" = 200 ] && grep -q '"ok":true' answer.json; then exit 0; fi
+            [ "$try" = 3 ] || sleep 30
+          done
+          echo 'late or never = send-push does not run; 503 without push = Firestore or its key; other = family itself'
+          exit 1
+
+      - name: Site chill-move.com
+        if: ${{ !cancelled() && !inputs.fail_on_purpose }}
+        run: |
+          for try in 1 2 3; do
+            code=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' https://chill-move.com/ || true)
+            echo "try $try: HTTP $code"
+            [ "$code" = 200 ] && exit 0
+            [ "$try" = 3 ] || sleep 30
+          done
+          exit 1
+
+      # An empty event is refused with 400 and nothing goes to Meta.
+      # 401 = the token check of the gateway is on again; 503 = secrets missing.
+      - name: Ad events of the site (meta-capi)
+        if: ${{ !cancelled() && !inputs.fail_on_purpose }}
+        run: |
+          for try in 1 2 3; do
+            code=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' -X POST "$FUNCTIONS/meta-capi" \
+              -H 'content-type: application/json' -H 'Origin: https://chill-move.com' -d '{}' || true)
+            echo "try $try: HTTP $code"
+            [ "$code" = 400 ] && exit 0
+            [ "$try" = 3 ] || sleep 30
+          done
+          exit 1
