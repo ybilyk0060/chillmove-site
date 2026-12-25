@@ -34,8 +34,14 @@ const sentOnce = new Set();
 
 export const getSid = () => sid;
 
+// The EU, the EEA, the UK and the rest of Europe by the clock, with the places that belong to them and lie
+// elsewhere: Cyprus, Ceuta and Melilla, Svalbard, the overseas parts of France.
+const ASK_ZONES = new RegExp('^(Europe/|Arctic/Longyearbyen$|Atlantic/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe)$'
+  + '|Asia/(Nicosia|Famagusta)$|Africa/Ceuta$|Indian/(Reunion|Mayotte)$'
+  + '|America/(Martinique|Guadeloupe|Cayenne|Marigot|St_Barthelemy)$)');
+
 export function needsConsent(tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '', lang = '') {
-  return /^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(tz) || lang === 'de';
+  return ASK_ZONES.test(tz) || lang === 'de';
 }
 
 function store(k, v) {
