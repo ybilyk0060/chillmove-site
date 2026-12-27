@@ -29,6 +29,11 @@ export const CHILLIKI = {
   perAction: 10,         // coinsPerAction: a mission of the day or a task
   perDay: 3,             // paidActionsPerDay
   block: 15,             // timeBlockMinutes; 1 Chilliki = 1 minute
+  earnCap: 150,          // weeklyEarnCap: the most that can be earned in a week
+  earnCapSmall: 100,     // WalletRules.preschool, ages 4–6
+  harvestDays: 3,        // Harvest.keepDays: ripe Chilliki wait this long
+  swapWeekday: 30,       // blocksPerWeekday: 2 blocks, minutes for Chilliki on a weekday (the most; a parent may set less)
+  swapWeekend: 60,       // blocksPerWeekendDay: 4 blocks
   // Ready-made rewards and their prices (Reward.templates).
   rewards: { ice: 40, movie: 60, cinema: 100 },
   exampleMissions: 5,    // the week example in the result: five days with one mission

@@ -1,7 +1,10 @@
-// The words and the small rules of give.html (owner 17.12.2026, changed 18.12.2026): a parent turns the
-// Chilliki a child gave to a good cause into money. Six languages; Russian is in no list and comes only
+// The words and the small rules of give.html (owner 17.12.2026, changed 18.12.2026): a child gave Chilliki to a
+// good cause, a parent adds real help of their own. Six languages; Russian is in no list and comes only
 // from a device set to Russian (js/lang.js). The names of the four causes are those of js/mission.js
 // (TEXT[lang].give.causes).
+//
+// Chilliki are game points, never money (27.12.2026; the app's terms, §7): no line here exchanges them, prices
+// them or says they became dollars. The child gives, the parent adds. Only the app's own button keeps its name.
 //
 // House rules of these lines: few words, calm, no pressure (no countdowns, no «only N left», nothing about
 // a child waiting); no percentages; nothing about anybody's money but the parent's own payment. Who takes
@@ -91,6 +94,10 @@ export function claimNote({ time, amount, comment }) {
 }
 
 // ---- the words ----
+// Arabic comes to the app with version 1.0.11 (js/features.js: FEATURES.v1011). Until it is out, a reader of the
+// Arabic page meets English names in the app: this line gives them under the way in the app.
+export const AR_APP_IN_ENGLISH = 'ستصل اللغة العربية إلى التطبيق مع الإصدار 1.0.11. أما الآن فالأسماء فيه بالإنجليزية: «Chilliki → Good deeds → Turn into real help».';
+
 export const TEXT = {
   en: {
     title: 'Chill Move: turn the giving share into real help',
@@ -98,8 +105,8 @@ export const TEXT = {
     chiliki: (n) => `${n} Chilliki`,
     forCause: { kids: 'for children’s sport', animals: 'for helping animals', elderly: 'for helping older people', trees: 'for planting sakura trees' },
     enter: {
-      lead: 'Your child gives Chilliki to a good cause in the app. Here you can exchange them for money for that cause.',
-      where: 'The app shows an 8-character code: “Chilliki → Good deeds”.',
+      lead: 'In the app your child gives Chilliki to a good cause. Here you can support that cause with your own money.',
+      where: 'It is easiest to open this page from the app: “Chilliki → Good deeds → Turn into real help”. You need a code only if the page did not open by itself: the app then shows 8 characters that work for 30 minutes.',
       label: 'Code from the app', btn: 'Continue',
       short: 'The code has 8 characters.',
       bad: 'This code did not work. Check it in the app and type it again.',
@@ -109,12 +116,13 @@ export const TEXT = {
     list: {
       h: 'Chilliki your child gave',
       lead: 'Choose one cause: one payment goes to one cause.',
-      none: 'There is nothing to exchange right now. When your child gives Chilliki to a good cause, they will show up here.',
+      none: 'There is nothing here right now. When your child gives Chilliki to a good cause, you will see them on this page.',
       collected: (sum) => `Collected: ${sum}`,
     },
     pick: {
       h: 'How much to send',
-      rate: (r) => `${r} per Chilliki`,
+      rate: (r) => `you add ${r} per Chilliki`,
+      help: 'your help',
       least: 'the smallest sum', most: 'the largest sum',
       own: 'Your own amount, $',
       range: (min, max) => `From ${min} to ${max}.`,
@@ -151,18 +159,18 @@ export const TEXT = {
       okNote: 'If the payment went through, it will be counted, and a line will appear in the history in the app.',
     },
     done: {
-      text: (n, sum, cause) => `${n} Chilliki became ${sum} ${cause}. Thank you!`,
+      text: (n, sum, cause) => `Your child gave ${n} Chilliki, and you added ${sum} ${cause}. Thank you!`,
       hist: 'A line will appear in the history in the app.',
-      more: 'Exchange more',
+      more: 'Help again',
       close: 'You can close this page.',
     },
     err: {
       expiredH: 'This link has expired',
-      expired: 'In the app, open “Chilliki → Good deeds” and tap “Turn into real help” again. Or type a new code here.',
+      expired: 'In the app, open “Chilliki → Good deeds” and tap “Turn into real help” again. If the app shows a code, type it here: it works for 30 minutes.',
       expiredPaid: 'If you have already paid, there is no need to pay again.',
-      offH: 'The exchange is switched off for now',
+      offH: 'This page is switched off for now',
       off: 'The Chilliki stay where they are. Please look in later.',
-      notReady: 'Payments are not open yet, so nothing can be exchanged for now. The Chilliki stay where they are.',
+      notReady: 'Payments are not open yet. The Chilliki stay where they are.',
       payOff: 'The payment page is not available right now. Please try again a little later. The Chilliki stay where they are.',
       net: 'We could not reach the server. Check your connection and try again.',
       intent: 'The payment could not be started. Please try again.',
@@ -171,6 +179,7 @@ export const TEXT = {
     },
     loading: 'One moment…',
     contact: 'Questions',
+    foot: { privacy: 'Privacy', terms: 'Terms', impressum: 'Legal notice', refund: 'Refunds' },
     noDemoPay: 'Demo: the bank’s page is not opened.',
   },
   de: {
@@ -179,8 +188,8 @@ export const TEXT = {
     chiliki: (n) => `${n} Chilliki`,
     forCause: { kids: 'für den Kindersport', animals: 'für Tiere', elderly: 'für ältere Menschen', trees: 'für Sakura-Bäume' },
     enter: {
-      lead: 'Ihr Kind gibt in der App Chilliki für einen guten Zweck. Hier können Sie daraus Geld für diesen Zweck machen.',
-      where: 'Den Code mit 8 Zeichen zeigt die App: „Chilliki → Gute Taten“.',
+      lead: 'Ihr Kind gibt in der App Chilliki für einen guten Zweck. Hier können Sie diesen Zweck mit eigenem Geld unterstützen.',
+      where: 'Am einfachsten öffnen Sie diese Seite aus der App: „Chilliki → Gute Taten → In echte Hilfe verwandeln“. Einen Code brauchen Sie nur, wenn sich die Seite nicht von selbst geöffnet hat: Dann zeigt die App 8 Zeichen, sie gelten 30 Minuten.',
       label: 'Code aus der App', btn: 'Weiter',
       short: 'Der Code hat 8 Zeichen.',
       bad: 'Der Code passt nicht. Bitte prüfen Sie ihn in der App und geben Sie ihn noch einmal ein.',
@@ -190,12 +199,13 @@ export const TEXT = {
     list: {
       h: 'Chilliki, die Ihr Kind gegeben hat',
       lead: 'Wählen Sie einen Zweck: Eine Zahlung geht an einen Zweck.',
-      none: 'Im Moment gibt es nichts umzuwandeln. Wenn Ihr Kind Chilliki für einen guten Zweck gibt, erscheinen sie hier.',
+      none: 'Im Moment ist hier nichts. Wenn Ihr Kind Chilliki für einen guten Zweck gibt, sehen Sie sie auf dieser Seite.',
       collected: (sum) => `Gesammelt: ${sum}`,
     },
     pick: {
       h: 'Wie viel überweisen',
-      rate: (r) => `${r} pro Chilliki`,
+      rate: (r) => `Sie geben ${r} pro Chilliki`,
+      help: 'Ihre Hilfe',
       least: 'kleinster Betrag', most: 'größter Betrag',
       own: 'Eigener Betrag, $',
       range: (min, max) => `Von ${min} bis ${max}.`,
@@ -232,18 +242,18 @@ export const TEXT = {
       okNote: 'Wenn die Zahlung durchgegangen ist, wird sie berücksichtigt, und im Verlauf in der App erscheint ein Eintrag.',
     },
     done: {
-      text: (n, sum, cause) => `Aus ${n} Chilliki wurden ${sum} ${cause}. Danke!`,
+      text: (n, sum, cause) => `Ihr Kind hat ${n} Chilliki gegeben, Sie haben ${sum} ${cause} dazugegeben. Danke!`,
       hist: 'Der Eintrag erscheint im Verlauf in der App.',
-      more: 'Weitere umwandeln',
+      more: 'Noch einmal helfen',
       close: 'Sie können diese Seite schließen.',
     },
     err: {
       expiredH: 'Der Link ist abgelaufen',
-      expired: 'Öffnen Sie in der App „Chilliki → Gute Taten“ und tippen Sie noch einmal auf „In echte Hilfe verwandeln“. Oder geben Sie hier einen neuen Code ein.',
+      expired: 'Öffnen Sie in der App „Chilliki → Gute Taten“ und tippen Sie noch einmal auf „In echte Hilfe verwandeln“. Zeigt die App einen Code, geben Sie ihn hier ein: Er gilt 30 Minuten.',
       expiredPaid: 'Wenn Sie schon bezahlt haben, müssen Sie nicht noch einmal zahlen.',
-      offH: 'Das Umwandeln ist gerade ausgeschaltet',
+      offH: 'Diese Seite ist gerade ausgeschaltet',
       off: 'Die Chilliki bleiben erhalten. Schauen Sie später noch einmal vorbei.',
-      notReady: 'Zahlungen sind noch nicht freigeschaltet, deshalb lässt sich gerade nichts umwandeln. Die Chilliki bleiben erhalten.',
+      notReady: 'Zahlungen sind noch nicht freigeschaltet. Die Chilliki bleiben erhalten.',
       payOff: 'Die Zahlungsseite ist gerade nicht erreichbar. Bitte versuchen Sie es etwas später noch einmal. Die Chilliki bleiben erhalten.',
       net: 'Der Server ist nicht erreichbar. Bitte prüfen Sie die Verbindung und versuchen Sie es noch einmal.',
       intent: 'Die Zahlung ließ sich nicht starten. Bitte versuchen Sie es noch einmal.',
@@ -252,6 +262,7 @@ export const TEXT = {
     },
     loading: 'Einen Moment…',
     contact: 'Fragen',
+    foot: { privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', impressum: 'Impressum', refund: 'Rückerstattung' },
     noDemoPay: 'Demo: Die Seite der Bank wird nicht geöffnet.',
   },
   uk: {
@@ -260,8 +271,8 @@ export const TEXT = {
     chiliki: (n) => `${n} ${slav(n, 'чілік', 'чіліки', 'чіліків')}`,
     forCause: { kids: 'для дитячого спорту', animals: 'для допомоги тваринам', elderly: 'для допомоги літнім людям', trees: 'для висаджування сакур' },
     enter: {
-      lead: 'Дитина віддає чіліки на добру справу в застосунку. Тут ви можете обміняти їх на гроші для цієї справи.',
-      where: 'Код із 8 знаків покаже застосунок: «Чіліки → Добрі справи».',
+      lead: 'Дитина віддає чіліки на добру справу в застосунку. Тут ви можете підтримати цю справу своїми грошима.',
+      where: 'Найпростіше відкрити цю сторінку із застосунку: «Чіліки → Добрі справи → Перетворити на справжню допомогу». Код потрібен, лише якщо сторінка не відкрилася сама: тоді застосунок покаже 8 знаків, вони діють 30 хвилин.',
       label: 'Код із застосунку', btn: 'Продовжити',
       short: 'У коді 8 знаків.',
       bad: 'Код не підійшов. Перевірте його в застосунку й введіть ще раз.',
@@ -271,12 +282,13 @@ export const TEXT = {
     list: {
       h: 'Чіліки, які віддала дитина',
       lead: 'Оберіть одну справу: одна оплата йде на одну справу.',
-      none: 'Зараз обмінювати нічого. Коли дитина віддасть чіліки на добру справу, вони з’являться тут.',
+      none: 'Зараз тут нічого немає. Коли дитина віддасть чіліки на добру справу, ви побачите їх на цій сторінці.',
       collected: (sum) => `Зібрано: ${sum}`,
     },
     pick: {
       h: 'Скільки переказати',
-      rate: (r) => `${r} за чілік`,
+      rate: (r) => `ви додаєте ${r} за чілік`,
+      help: 'ваша допомога',
       least: 'найменша сума', most: 'найбільша сума',
       own: 'Своя сума, $',
       range: (min, max) => `Від ${min} до ${max}.`,
@@ -313,18 +325,18 @@ export const TEXT = {
       okNote: 'Якщо оплата пройшла, її буде зараховано, і в історії в застосунку з’явиться рядок.',
     },
     done: {
-      text: (n, sum, cause) => `${n} ${slav(n, 'чілік став', 'чіліки стали', 'чіліків стали')} ${sum} ${cause}. Дякуємо!`,
+      text: (n, sum, cause) => `Дитина віддала ${n} ${slav(n, 'чілік', 'чіліки', 'чіліків')}, ви додали ${sum} ${cause}. Дякуємо!`,
       hist: 'Рядок з’явиться в історії в застосунку.',
-      more: 'Обміняти ще',
+      more: 'Допомогти ще',
       close: 'Сторінку можна закрити.',
     },
     err: {
       expiredH: 'Посилання застаріло',
-      expired: 'Відкрийте в застосунку «Чіліки → Добрі справи» і натисніть «Перетворити на справжню допомогу» ще раз. Або введіть новий код тут.',
+      expired: 'Відкрийте в застосунку «Чіліки → Добрі справи» і натисніть «Перетворити на справжню допомогу» ще раз. Якщо застосунок покаже код, введіть його тут: він діє 30 хвилин.',
       expiredPaid: 'Якщо ви вже оплатили, платити вдруге не потрібно.',
-      offH: 'Обмін зараз вимкнено',
+      offH: 'Цю сторінку поки вимкнено',
       off: 'Чіліки лишаються на місці. Зазирніть пізніше.',
-      notReady: 'Оплату ще не підключено, тому обміняти поки не можна. Чіліки лишаються на місці.',
+      notReady: 'Оплату ще не підключено. Чіліки лишаються на місці.',
       payOff: 'Сторінка оплати зараз недоступна. Спробуйте трохи пізніше. Чіліки лишаються на місці.',
       net: 'Не вдалося зв’язатися із сервером. Перевірте інтернет і спробуйте ще раз.',
       intent: 'Не вдалося почати оплату. Спробуйте ще раз.',
@@ -333,6 +345,7 @@ export const TEXT = {
     },
     loading: 'Хвилинку…',
     contact: 'Запитання',
+    foot: { privacy: 'Конфіденційність', terms: 'Умови', impressum: 'Реквізити', refund: 'Повернення коштів' },
     noDemoPay: 'Демо: сторінка банку не відкривається.',
   },
   fr: {
@@ -341,8 +354,8 @@ export const TEXT = {
     chiliki: (n) => `${n} Chilliki`,
     forCause: { kids: 'pour le sport des enfants', animals: 'pour l’aide aux animaux', elderly: 'pour l’aide aux personnes âgées', trees: 'pour planter des sakuras' },
     enter: {
-      lead: 'Votre enfant donne des Chilliki à une bonne cause dans l’appli. Ici, vous pouvez les échanger contre de l’argent pour cette cause.',
-      where: `L’appli affiche un code de 8 caractères${NB}: «${NB}Chilliki → Bonnes actions${NB}».`,
+      lead: 'Votre enfant donne des Chilliki à une bonne cause dans l’appli. Ici, vous pouvez soutenir cette cause avec votre propre argent.',
+      where: `Le plus simple est d’ouvrir cette page depuis l’appli${NB}: «${NB}Chilliki → Bonnes actions → Transformer en vraie aide${NB}». Un code n’est nécessaire que si la page ne s’est pas ouverte toute seule${NB}: l’appli affiche alors 8 caractères, valables 30 minutes.`,
       label: 'Code de l’appli', btn: 'Continuer',
       short: 'Le code compte 8 caractères.',
       bad: 'Ce code ne convient pas. Vérifiez-le dans l’appli et saisissez-le de nouveau.',
@@ -352,12 +365,13 @@ export const TEXT = {
     list: {
       h: 'Les Chilliki donnés par votre enfant',
       lead: `Choisissez une cause${NB}: un paiement va à une seule cause.`,
-      none: 'Il n’y a rien à échanger pour le moment. Quand votre enfant donnera des Chilliki à une bonne cause, ils apparaîtront ici.',
+      none: 'Il n’y a rien ici pour le moment. Quand votre enfant donnera des Chilliki à une bonne cause, vous les verrez sur cette page.',
       collected: (sum) => `Collecté${NB}: ${sum}`,
     },
     pick: {
       h: 'Combien envoyer',
-      rate: (r) => `${r} par Chilliki`,
+      rate: (r) => `vous ajoutez ${r} par Chilliki`,
+      help: 'votre aide',
       least: 'montant minimum', most: 'montant maximum',
       own: 'Votre montant, $',
       range: (min, max) => `De ${min} à ${max}.`,
@@ -394,18 +408,18 @@ export const TEXT = {
       okNote: 'Si le paiement est passé, il sera pris en compte et une ligne apparaîtra dans l’historique de l’appli.',
     },
     done: {
-      text: (n, sum, cause) => `${n} Chilliki ${n === 1 ? 'est devenu' : 'sont devenus'} ${sum} ${cause}. Merci${NB}!`,
+      text: (n, sum, cause) => `Votre enfant a donné ${n} Chilliki, vous avez ajouté ${sum} ${cause}. Merci${NB}!`,
       hist: 'Une ligne apparaîtra dans l’historique de l’appli.',
-      more: 'Échanger encore',
+      more: 'Aider encore',
       close: 'Vous pouvez fermer cette page.',
     },
     err: {
       expiredH: 'Ce lien a expiré',
-      expired: `Dans l’appli, ouvrez «${NB}Chilliki → Bonnes actions${NB}» et touchez de nouveau «${NB}Transformer en vraie aide${NB}». Ou saisissez un nouveau code ici.`,
+      expired: `Dans l’appli, ouvrez «${NB}Chilliki → Bonnes actions${NB}» et touchez de nouveau «${NB}Transformer en vraie aide${NB}». Si l’appli affiche un code, saisissez-le ici${NB}: il est valable 30 minutes.`,
       expiredPaid: 'Si vous avez déjà payé, inutile de payer une seconde fois.',
-      offH: 'L’échange est désactivé pour le moment',
+      offH: 'Cette page est désactivée pour le moment',
       off: 'Les Chilliki restent en place. Revenez plus tard.',
-      notReady: 'Les paiements ne sont pas encore ouverts, il n’est donc pas possible d’échanger pour le moment. Les Chilliki restent en place.',
+      notReady: 'Les paiements ne sont pas encore ouverts. Les Chilliki restent en place.',
       payOff: 'La page de paiement n’est pas disponible pour le moment. Réessayez un peu plus tard. Les Chilliki restent en place.',
       net: 'Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.',
       intent: 'Le paiement n’a pas pu démarrer. Réessayez.',
@@ -414,6 +428,7 @@ export const TEXT = {
     },
     loading: 'Un instant…',
     contact: 'Questions',
+    foot: { privacy: 'Confidentialité', terms: 'Conditions d’utilisation', impressum: 'Mentions légales', refund: 'Remboursements' },
     noDemoPay: `Démo${NB}: la page de la banque ne s’ouvre pas.`,
   },
   ar: {
@@ -422,8 +437,8 @@ export const TEXT = {
     chiliki: (n) => `${n} تشيليكي`,
     forCause: { kids: 'لرياضة الأطفال', animals: 'لمساعدة الحيوانات', elderly: 'لمساعدة كبار السن', trees: 'لزراعة أشجار الساكورا' },
     enter: {
-      lead: 'يعطي طفلكم تشيليكي لعمل خير في التطبيق. وهنا يمكنكم تحويلها إلى مبلغ من المال لهذا العمل.',
-      where: 'يعرض التطبيق رمزًا من 8 خانات: «تشيليكي ← أعمال الخير».',
+      lead: 'يعطي طفلكم تشيليكي لعمل خير في التطبيق. وهنا يمكنكم دعم هذا العمل من مالكم.',
+      where: 'الأسهل أن تفتحوا هذه الصفحة من التطبيق: «تشيليكي ← أعمال الخير ← تحويل إلى مساعدة حقيقية». لا تحتاجون إلى الرمز إلا إذا لم تُفتح الصفحة تلقائيًا: عندها يعرض التطبيق رمزًا من 8 خانات، وهو صالح لمدة 30 دقيقة.',
       label: 'الرمز من التطبيق', btn: 'متابعة',
       short: 'يتكوّن الرمز من 8 خانات.',
       bad: 'لم يُقبل هذا الرمز. تحققوا منه في التطبيق واكتبوه مرة أخرى.',
@@ -433,12 +448,13 @@ export const TEXT = {
     list: {
       h: 'تشيليكي التي أعطاها طفلكم',
       lead: 'اختاروا عمل خير واحدًا: كل دفعة تذهب إلى عمل خير واحد.',
-      none: 'لا يوجد ما يمكن تحويله الآن. عندما يعطي طفلكم تشيليكي لعمل خير، ستظهر هنا.',
+      none: 'لا يوجد شيء هنا الآن. عندما يعطي طفلكم تشيليكي لعمل خير، ستظهر على هذه الصفحة.',
       collected: (sum) => `تم جمع ${sum}`,
     },
     pick: {
       h: 'كم تودون أن ترسلوا؟',
-      rate: (r) => `${r} لكل تشيليكي`,
+      rate: (r) => `تضيفون ${r} عن كل تشيليكي`,
+      help: 'مساعدتكم',
       least: 'أصغر مبلغ', most: 'أكبر مبلغ',
       own: 'مبلغ من اختياركم، $',
       range: (min, max) => `من ${min} إلى ${max}.`,
@@ -475,18 +491,18 @@ export const TEXT = {
       okNote: 'إذا تم الدفع، فستُحتسب الدفعة، وسيظهر سطر في السجل في التطبيق.',
     },
     done: {
-      text: (n, sum, cause) => `تم تحويل ${n} تشيليكي إلى ${sum} ${cause}. شكرًا لكم!`,
+      text: (n, sum, cause) => `أعطى طفلكم ${n} تشيليكي، وأضفتم ${sum} ${cause}. شكرًا لكم!`,
       hist: 'سيظهر سطر في السجل في التطبيق.',
-      more: 'تحويل المزيد',
+      more: 'تقديم مساعدة أخرى',
       close: 'يمكنكم إغلاق هذه الصفحة.',
     },
     err: {
       expiredH: 'انتهت صلاحية هذا الرابط',
-      expired: 'افتحوا في التطبيق «تشيليكي ← أعمال الخير» واضغطوا على «تحويل إلى مساعدة حقيقية» مرة أخرى. أو اكتبوا رمزًا جديدًا هنا.',
+      expired: 'افتحوا في التطبيق «تشيليكي ← أعمال الخير» واضغطوا على «تحويل إلى مساعدة حقيقية» مرة أخرى. وإذا عرض التطبيق رمزًا، فاكتبوه هنا: إنه صالح لمدة 30 دقيقة.',
       expiredPaid: 'إذا كنتم قد دفعتم بالفعل، فلا حاجة إلى الدفع مرة أخرى.',
-      offH: 'التحويل متوقف الآن',
+      offH: 'هذه الصفحة متوقفة الآن',
       off: 'تشيليكي تبقى في مكانها. عودوا لاحقًا من فضلكم.',
-      notReady: 'الدفع غير متاح بعد، لذلك لا يمكن التحويل الآن. تشيليكي تبقى في مكانها.',
+      notReady: 'الدفع غير متاح بعد. تشيليكي تبقى في مكانها.',
       payOff: 'صفحة الدفع غير متاحة الآن. حاولوا مرة أخرى بعد قليل. تشيليكي تبقى في مكانها.',
       net: 'تعذّر الاتصال بالخادم. تحققوا من الإنترنت وحاولوا مرة أخرى.',
       intent: 'تعذّر بدء الدفع. حاولوا مرة أخرى.',
@@ -495,6 +511,7 @@ export const TEXT = {
     },
     loading: 'لحظة…',
     contact: 'للأسئلة',
+    foot: { privacy: 'الخصوصية', terms: 'الشروط', impressum: 'البيانات القانونية', refund: 'استرداد الأموال' },
     noDemoPay: 'عرض تجريبي: صفحة البنك لا تُفتح.',
   },
   ru: {
@@ -503,8 +520,8 @@ export const TEXT = {
     chiliki: (n) => `${n} ${slav(n, 'чилик', 'чилика', 'чиликов')}`,
     forCause: { kids: 'для детского спорта', animals: 'для помощи животным', elderly: 'для помощи пожилым людям', trees: 'для посадки сакур' },
     enter: {
-      lead: 'Ребёнок отдаёт чилики на доброе дело в приложении. Здесь вы можете обменять их на деньги для этого дела.',
-      where: 'Код из 8 знаков покажет приложение: «Чилики → Добрые дела».',
+      lead: 'Ребёнок отдаёт чилики на доброе дело в приложении. Здесь вы можете поддержать это дело своими деньгами.',
+      where: 'Проще всего открыть эту страницу из приложения: «Чилики → Добрые дела → Превратить в настоящую помощь». Код нужен, только если страница не открылась сама: тогда приложение покажет 8 знаков, они действуют 30 минут.',
       label: 'Код из приложения', btn: 'Продолжить',
       short: 'В коде 8 знаков.',
       bad: 'Код не подошёл. Проверьте его в приложении и введите ещё раз.',
@@ -514,12 +531,13 @@ export const TEXT = {
     list: {
       h: 'Чилики, которые отдал ребёнок',
       lead: 'Выберите одно дело: одна оплата идёт на одно дело.',
-      none: 'Сейчас обменивать нечего. Когда ребёнок отдаст чилики на доброе дело, они появятся здесь.',
+      none: 'Сейчас здесь ничего нет. Когда ребёнок отдаст чилики на доброе дело, вы увидите их на этой странице.',
       collected: (sum) => `Собрано: ${sum}`,
     },
     pick: {
       h: 'Сколько перевести',
-      rate: (r) => `${r} за чилик`,
+      rate: (r) => `вы добавляете ${r} за чилик`,
+      help: 'ваша помощь',
       least: 'наименьшая сумма', most: 'наибольшая сумма',
       own: 'Своя сумма, $',
       range: (min, max) => `От ${min} до ${max}.`,
@@ -556,18 +574,18 @@ export const TEXT = {
       okNote: 'Если оплата прошла, она будет учтена, и в истории в приложении появится строка.',
     },
     done: {
-      text: (n, sum, cause) => `${n} ${slav(n, 'чилик стал', 'чилика стали', 'чиликов стали')} ${sum} ${cause}. Спасибо!`,
+      text: (n, sum, cause) => `Ребёнок отдал ${n} ${slav(n, 'чилик', 'чилика', 'чиликов')}, вы добавили ${sum} ${cause}. Спасибо!`,
       hist: 'Строка появится в истории в приложении.',
-      more: 'Обменять ещё',
+      more: 'Помочь ещё',
       close: 'Страницу можно закрыть.',
     },
     err: {
       expiredH: 'Ссылка устарела',
-      expired: 'Откройте в приложении «Чилики → Добрые дела» и нажмите «Превратить в настоящую помощь» ещё раз. Или введите новый код здесь.',
+      expired: 'Откройте в приложении «Чилики → Добрые дела» и нажмите «Превратить в настоящую помощь» ещё раз. Если приложение покажет код, введите его здесь: он действует 30 минут.',
       expiredPaid: 'Если вы уже оплатили, платить второй раз не нужно.',
-      offH: 'Обмен сейчас выключен',
+      offH: 'Эта страница пока выключена',
       off: 'Чилики остаются на месте. Загляните позже.',
-      notReady: 'Оплата ещё не подключена, поэтому обменять пока нельзя. Чилики остаются на месте.',
+      notReady: 'Оплата ещё не подключена. Чилики остаются на месте.',
       payOff: 'Страница оплаты сейчас недоступна. Попробуйте немного позже. Чилики остаются на месте.',
       net: 'Не получилось связаться с сервером. Проверьте интернет и попробуйте ещё раз.',
       intent: 'Не получилось начать оплату. Попробуйте ещё раз.',
@@ -576,6 +594,7 @@ export const TEXT = {
     },
     loading: 'Секунду…',
     contact: 'Вопросы',
+    foot: { privacy: 'Конфиденциальность', terms: 'Условия', impressum: 'Реквизиты', refund: 'Возврат средств' },
     noDemoPay: 'Демо: страница банка не открывается.',
   },
 };

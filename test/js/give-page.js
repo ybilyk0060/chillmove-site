@@ -1,5 +1,5 @@
-// The page give.html (owner 17.12.2026, changed 18.12.2026): a parent turns the Chilliki a child gave to a
-// good cause into money. The way: the door (a link from the app with a one-time token after '#', or an
+// The page give.html (owner 17.12.2026, changed 18.12.2026): a child gave Chilliki to a good cause, a parent adds
+// real help of their own. The way: the door (a link from the app with a one-time token after '#', or an
 // 8-character code) → the Chilliki by cause → one cause and a sum in dollars → monobank's payment page of
 // the invoice, in this same tab → back here («?back=<code>») → «paid» from the server.
 // Server calls: js/give-api.js (one address). Words and small rules: js/give-text.js. Styles: css/land.css
@@ -15,7 +15,7 @@ import { pickLang } from './lang.js';
 import { FEATURES } from './features.js';
 import { TEXT as MISSION } from './mission.js';
 import { createApi, CAUSES, CODE_ALPHABET, kopAtRate } from './give-api.js';
-import { TEXT, ICONS, LANG_LABEL, POLL_MS, LATE_MS, MAX_MS, normCode, tokenFromHash, parseAmount, amountOk, hintRates, usd, uahText, rateText, fmtInt, claimNote } from './give-text.js';
+import { TEXT, AR_APP_IN_ENGLISH, ICONS, LANG_LABEL, POLL_MS, LATE_MS, MAX_MS, normCode, tokenFromHash, parseAmount, amountOk, hintRates, usd, uahText, rateText, fmtInt, claimNote } from './give-text.js';
 import { bars, barAttrs, fillStyle, goalsFor } from './give-bars.js';
 
 const SAVED_KEY = 'cm_lang2'; // the same key as the other pages; set only by the language switcher
@@ -141,15 +141,17 @@ async function submitCode() {
 }
 const codeMsg = () => ({ short: T.enter.short, bad: T.enter.bad, many: T.enter.many, net: T.err.net }[S.codeErr] || '');
 
-function codeForm() {
+// `way`: how to get here from the app; left out where the page has just said it.
+function codeForm(way = true) {
   const input = el('input', { class: 'inp code', id: 'code', type: 'text', dir: 'ltr', inputmode: 'text', autocomplete: 'off', autocapitalize: 'characters', autocorrect: 'off',
     spellcheck: 'false', maxlength: '12', value: S.code, 'aria-describedby': 'code-msg', oninput: (e) => { S.code = e.target.value; } });
   return el('form', { class: 'card', novalidate: true, onsubmit: (e) => { e.preventDefault(); submitCode(); } },
+    way && el('p', { class: 'fine' }, T.enter.where),
+    lang === 'ar' && FEATURES.v1011 !== true && el('p', { class: 'fine' }, AR_APP_IN_ENGLISH),
     el('label', { class: 'lab', for: 'code' }, T.enter.label),
     input,
     el('p', { class: 'msg', id: 'code-msg', role: 'alert' }, codeMsg()),
-    el('button', { class: 'btn', type: 'submit', disabled: S.busy }, T.enter.btn),
-    el('p', { class: 'fine' }, T.enter.where));
+    el('button', { class: 'btn', type: 'submit', disabled: S.busy }, T.enter.btn));
 }
 
 // ---- the Chilliki by cause, then one cause and a sum ----
@@ -161,7 +163,8 @@ function firstSum(fam, c) {
 const left = (c) => S.fam.causes[c].left;
 const open = (c) => S.fam.causes[c].ready && left(c) > 0;
 const amount = () => (S.hint != null ? S.hint : parseAmount(S.own));
-const sumLine = (n, sum, c) => [el('span', { class: 'n' }, coin(), T.chiliki(n)), lang === 'ar' ? ' ← ' : ' → ', el('b', {}, sum), ' · ', causeTitle(c)];
+// «12 чиликов → ваша помощь $3 · Детям: спорт»: the child's part, then the parent's own.
+const sumLine = (n, sum, c) => [el('span', { class: 'n' }, coin(), T.chiliki(n)), lang === 'ar' ? ' ← ' : ' → ', T.pick.help, ' ', el('b', {}, sum), ' · ', causeTitle(c)];
 
 function causesView() {
   const any = CAUSES.some((c) => left(c) > 0);
@@ -232,7 +235,7 @@ function pickView() {
     own, range,
     total, about,
     el('p', { class: 'fine' }, T.pick.mono),
-    el('p', { class: 'fine' }, T.pick.where, ' ', el('a', { class: 'in', href: 'mission.html?lang=' + lang + '#collected', target: '_blank', rel: 'noopener' }, T.pick.stats)),
+    el('p', { class: 'fine' }, T.pick.where, ' ', el('a', { class: 'in', href: 'mission.html?lang=' + lang + '#give', target: '_blank', rel: 'noopener' }, T.pick.stats)),
     msg, go);
 }
 async function start() {
@@ -427,6 +430,10 @@ function claimView() {
 }
 
 // ---- the page ----
+// The small print, as on the other pages (the legal notice only when it is published: CONFIG.legal), and the
+// refunds, since a parent pays from here. In a new tab: the token lives in this one's memory.
+const smallPrint = () => ['privacy', 'terms', 'impressum', 'refund'].filter((k) => CONFIG.legal[k]).map((k) =>
+  [el('a', { href: CONFIG.legal[k] + (k === 'impressum' ? '' : '?lang=' + lang), target: '_blank', rel: 'noopener' }, T.foot[k]), ' · ']);
 function setLang(x) {
   lang = x; T = TEXT[x] || TEXT.en;
   ls.set(SAVED_KEY, x);
@@ -444,7 +451,7 @@ function body() {
         el('p', { class: 'thanks' }, T.done.text(S.done.chiliki, usd(S.done.cents, lang), T.forCause[S.done.cause])),
         el('p', { class: 'fine center' }, T.done.hist)),
       S.done.more ? el('button', { class: 'btn', type: 'button', onclick: () => load(S.token) }, T.done.more) : el('p', { class: 'fine center' }, T.done.close)];
-    case 'expired': return [el('h2', {}, T.err.expiredH), el('p', { class: 'lead' }, T.err.expired), S.paidBefore && el('p', { class: 'note' }, T.err.expiredPaid), codeForm()];
+    case 'expired': return [el('h2', {}, T.err.expiredH), el('p', { class: 'lead' }, T.err.expired), S.paidBefore && el('p', { class: 'note' }, T.err.expiredPaid), codeForm(false)];
     case 'off': return [el('h2', {}, T.err.offH), el('p', { class: 'lead' }, T.err.off)];
     default: return [el('p', { class: 'lead', role: 'alert' }, T.err.net), el('button', { class: 'btn', type: 'button', onclick: () => (S.retry ? S.retry() : boot()) }, T.err.retry)];
   }
@@ -461,7 +468,7 @@ function render() {
       el('nav', {}, CONFIG.langs.filter((x) => x !== lang).map((x) => el('button', { type: 'button', lang: x, onclick: () => setLang(x) }, LANG_LABEL[x])))),
     el('h1', {}, T.h),
     body(),
-    el('footer', { class: 'foot' }, el('a', { href: 'mailto:' + CONFIG.supportEmail }, T.contact + (lang === 'fr' ? '\u202f: ' : ': ') + CONFIG.supportEmail))));
+    el('footer', { class: 'foot' }, smallPrint(), el('a', { href: 'mailto:' + CONFIG.supportEmail }, T.contact + (lang === 'fr' ? '\u202f: ' : ': ') + CONFIG.supportEmail))));
   if (at) document.getElementById(at)?.focus({ preventScroll: true });
 }
 // The door. A payment of this tab that is still open comes first (the way back from monobank's page); then

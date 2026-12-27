@@ -20,10 +20,17 @@
 // payment, and no page asks the server (no counter of the money collected anywhere). Set it to true only on the
 // owner's word.
 //
-// `lifeInFamily` (owner 22.12.2026: «grown-up life» is part of the Family plan): the answer about the age says so.
-// The app has it from version 1.0.10; set it to true when that version is out in both stores.
+// `lifeInFamily` (owner 22.12.2026: «grown-up life» is part of the Family plan): while it is false the block
+// «Grown-up life» and the Family list (js/full.js) say «from version 1.0.10»; true drops that. Set it to true when
+// 1.0.10 is out in both stores.
+//
+// `v1011` (27.12.2026): whether 1.0.11 is out in both stores. Then the home page also shows the morning routine, the
+// three push-ups, entering as the child for 10 minutes, and Arabic among the languages (js/full.js); the quiz answer
+// about mornings names the routine (js/land.js); the Arabic line «the app has no Arabic yet» goes (js/land.js,
+// js/app.js, js/mquiz-page.js, js/give-page.js). Switch `var V1011` in home/pair.html and home/get.html with it.
 export const FEATURES = {
   life: true,
   lifeInFamily: false,
+  v1011: false,
   giving: true, // owner 18.12.2026: «Выкладывай» (the function is deployed; the merchant token is the owner's to enter)
 };

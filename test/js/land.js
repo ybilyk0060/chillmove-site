@@ -13,6 +13,7 @@ import { detect } from './env.js';
 import { initAnalytics, track, needsConsent } from './analytics.js';
 import { PAGES, offerVars } from './offer.js';
 import { storeLink, readMarks, passOn, consentGiven } from './storelink.js';
+import { FEATURES } from './features.js';
 
 const PAGE = document.documentElement.dataset.page === 'quiz' ? 'quiz3' : 'go';
 const ASSETS = new URL('..', import.meta.url); // the folder that holds js/, img/, css/
@@ -32,6 +33,7 @@ const picked = pickLang([...CONFIG.langs, ...(CONFIG.autoLangs || [])], params, 
 if (picked.save) ls.set(SAVED_KEY, picked.lang);
 const lang = picked.lang;
 let T; // the dictionary of this language, loaded in start() (no top-level await: older in-app browsers)
+let note; // Arabic only, until 1.0.11 is out: the app does not speak it yet
 const shot = (CONFIG.shotLangs || ['en', 'de', 'uk']).includes(lang) ? lang : 'en'; // store screenshots exist in these
 
 const vars = { ...offerVars(lang), v: CONFIG.minIos, allowance: CHILLIKI.allowance, perAction: CHILLIKI.perAction };
@@ -59,7 +61,8 @@ const icon = (s) => { const i = el('span', { class: 'ico', 'aria-hidden': 'true'
 // into the paywall by itself (Install Referrer). Apple passes nothing to the app: there the code goes by its
 // own redeem sheet (gift() below).
 // Owner 13.12.2026: the 7- and 14-day codes are given only after the quiz. A parent who picked a plan on the home
-// page comes with ?plan=year|commit and gets that plan's code (CONFIG.planCodes); without it, the quiz code (MOVE7).
+// page comes with ?plan=year|commit and gets that plan's code (CONFIG.planCodes); without it or with ?plan=month, the
+// quiz code (MOVE7), which is the monthly plan's.
 const PLAN = ['year', 'commit'].includes(params.get('plan')) ? params.get('plan') : '';
 const planCode = (s) => { const c = PLAN && CONFIG.planCodes?.[PLAN]; return c && c[s] ? c : null; };
 const codeUrl = (s) => { const c = planCode(s); return c ? CONFIG.quizCode[s] + encodeURIComponent(c.code) : promoUrl(s, CONFIG); };
@@ -74,12 +77,13 @@ function storeBtn(s, via, cls, label) {
 }
 const mine = E.ios ? 'ios' : E.android ? 'android' : null;
 function buttons(via) {
+  const said = note && via !== 'end' && el('p', { class: 'under' }, note); // once on the page
   if (mine) {
     const other = mine === 'ios' ? 'android' : 'ios';
-    return [storeBtn(mine, via, 'btn'), el('p', { class: 'under' }, storeBtn(other, via + '_other', 'plain', other === 'ios' ? T.otherIos : T.otherAndroid))];
+    return [storeBtn(mine, via, 'btn'), el('p', { class: 'under' }, storeBtn(other, via + '_other', 'plain', other === 'ios' ? T.otherIos : T.otherAndroid)), said];
   }
   // A computer: both stores, and a hint to open the page on the phone.
-  return [el('div', { class: 'two' }, storeBtn('ios', via, 'btn'), storeBtn('android', via, 'btn')), el('p', { class: 'under' }, T.desktop)];
+  return [el('div', { class: 'two' }, storeBtn('ios', via, 'btn'), storeBtn('android', via, 'btn')), el('p', { class: 'under' }, T.desktop), said];
 }
 
 // ---- pieces ----
@@ -92,10 +96,10 @@ const brand = (home = false) => el('header', { class: 'top' },
 
 // Three frames from the store page; a short video takes the first place when there is one.
 function frames() {
-  const shots = ['01-limit', '02-camera', '03-choice'].map((n, i) =>
+  const shots = ['v4-1-choice', 'v4-2-move', 'v4-3-limit'].map((n, i) =>
     el('img', { src: img(`store-${shot}-${n}.jpg`), alt: T.frames[i], width: 414, height: 900, loading: i ? 'lazy' : 'eager', decoding: 'async' }));
   const src = PAGES.video?.[lang];
-  const video = src && el('video', { src, poster: img(`store-${shot}-01-limit.jpg`), controls: '', playsinline: '', muted: '', preload: 'none',
+  const video = src && el('video', { src, poster: img(`store-${shot}-v4-1-choice.jpg`), controls: '', playsinline: '', muted: '', preload: 'none',
     'aria-label': T.video, width: 414, height: 900, onplay: () => track('video_play', {}, { once: true }) });
   return el('div', { class: 'frames', 'aria-label': T.framesH }, video, shots);
 }
@@ -117,6 +121,14 @@ function hero() {
     PAGE === 'go' && el('p', { class: 'under' }, el('a', { class: 'plain', href: here('quiz.html'), onclick: () => track('go_quiz_click') }, T.quizLink)));
 }
 
+// What Family gives: the same list as on the home page (js/full.js). Loaded after the page is shown: it is under
+// the first screen, and the file has every language.
+function family() {
+  const box = el('div', {});
+  import('./full.js').then(({ familyList }) => { const { h, list } = familyList(lang); box.append(el('h3', {}, h), el('ul', { class: 'list' }, list.map((t) => el('li', {}, check(), t)))); }).catch(() => {});
+  return box;
+}
+
 function below() {
   const plan = (k, main) => { const [name, price, trial] = T.plans[k].map((s) => fmt(s)); return el('div', { class: 'plan' + (main ? ' main' : '') }, el('span', {}, name), el('b', {}, price), el('em', {}, trial)); };
   const principles = PAGES.principles?.live && el('p', { class: 'under left' }, el('a', { class: 'plain', href: here(PAGES.principles.url) }, T.principles));
@@ -126,7 +138,7 @@ function below() {
     el('section', { class: 'sec' }, el('h2', {}, T.seesH), el('p', { class: 'body' }, T.sees), chips(T.nos), principles),
     el('section', { class: 'sec' }, el('h2', {}, T.plansH),
       el('div', { class: 'plans' }, plan('year', true), plan('commit'), plan('month')),
-      el('p', { class: 'fine' }, T.plansNote),
+      el('p', { class: 'fine' }, T.plansNote), family(),
       el('h3', {}, T.freeH), el('ul', { class: 'list' }, T.free.map((t) => el('li', {}, check(), fmt(t))))),
     el('section', { class: 'sec' }, el('h2', {}, T.faqH),
       T.faq.map((f, i) => el('details', { class: 'faq', ontoggle: (e) => e.target.open && track('faq_open', { n: i + 1 }) }, el('summary', {}, f.q), el('p', {}, fmt(f.a))))),
@@ -225,10 +237,10 @@ function mainTime(min) {
 // lines from the answers, the store button and the gift. How it works, the plans and the questions wait
 // behind one "more" line.
 function result() {
-  const [age, device, , content, , timesup, tried, active, kids, goal] = answers, Q = T.quiz;
+  const [age, device, , content, hard, timesup, tried, active, kids, goal] = answers, Q = T.quiz;
   const tile = (big, text) => el('div', { class: 'tile' }, el('b', {}, big), el('span', {}, text));
-  // At most five short lines; the device line is small print under them.
-  const lines = [Q.rStop[timesup], Q.rContent[content], Q.rActive[active], Q.rTried[tried], kids > 0 && Q.rKids].filter(Boolean);
+  // Five short lines, the hard moment second; the device line is small print under them, the children's stands with the price.
+  const lines = [Q.rStop[timesup], hard === 0 && FEATURES.v1011 === true ? Q.rMorning : Q.rHard[hard], Q.rContent[content], Q.rActive[active], Q.rTried[tried]];
   const rest = below(); // how, sees, plans, faq, end, footer
   const main = el('main', { class: 'lp' }, brand(true),
     el('section', { class: 'res' },
@@ -242,7 +254,7 @@ function result() {
     el('section', { class: 'hero' },
       el('div', { class: 'acts', id: 'acts' }, buttons('result')),
       gift(),
-      el('p', { class: 'terms' }, fmt(T.terms), ' ', T.freeLine)),
+      el('p', { class: 'terms' }, fmt(T.terms), ' ', T.freeLine, kids > 0 && [' ', Q.rKids])),
     el('details', { class: 'more', ontoggle: (e) => e.target.open && track('more_open') }, el('summary', {}, Q.more), rest.slice(0, 4)),
     rest[5]);
   root.replaceChildren(...[main, dock(main)].filter(Boolean));
@@ -287,7 +299,9 @@ function askConsent(done) {
 }
 
 async function start() {
-  T = (await import(`./i18n/land-${lang}.js`)).default;
+  const D = await import(`./i18n/land-${lang}.js`);
+  T = D.default;
+  note = FEATURES.v1011 !== true && D.APP_NOTE;
   // Only now: go.html shows its English lines until this moment, and they must not turn round before they are replaced.
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';

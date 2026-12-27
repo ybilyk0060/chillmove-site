@@ -35,6 +35,7 @@ if (picked.save) ls.set(SAVED_KEY, picked.lang);
 const lang = picked.lang;
 const T = TEXT[lang] || TEXT.en;
 let S; // store buttons, the gift and the cookie line: loaded in start()
+let note; // Arabic only, until 1.0.11 is out: the app does not speak it yet
 document.documentElement.lang = lang;
 document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
 
@@ -68,7 +69,8 @@ const ICON = {
 };
 const icon = (s) => { const i = el('span', { class: 'ico', 'aria-hidden': 'true' }); i.innerHTML = ICON[s]; return i; };
 // A parent who picked a plan on the mission page comes with ?plan=year|commit and gets that plan's code
-// (CONFIG.planCodes); without it, the quiz code (CONFIG.quizCode), exactly as in the quiz of the home page.
+// (CONFIG.planCodes); without it or with ?plan=month, the quiz code (CONFIG.quizCode), which is the monthly plan's,
+// exactly as in the quiz of the home page.
 const PLAN = ['year', 'commit'].includes(params.get('plan')) ? params.get('plan') : '';
 const planCode = (s) => { const c = PLAN && CONFIG.planCodes?.[PLAN]; return c && c[s] ? c : null; };
 const codeUrl = (s) => { const c = planCode(s); return c ? CONFIG.quizCode[s] + encodeURIComponent(c.code) : promoUrl(s, CONFIG); };
@@ -83,11 +85,12 @@ function storeBtn(s, via, cls, label) {
 }
 const mine = E.ios ? 'ios' : E.android ? 'android' : null;
 function buttons(via) {
+  const said = note && el('p', { class: 'under' }, note);
   if (mine) {
     const other = mine === 'ios' ? 'android' : 'ios';
-    return [storeBtn(mine, via, 'btn'), el('p', { class: 'under' }, storeBtn(other, via + '_other', 'plain', other === 'ios' ? S.otherIos : S.otherAndroid))];
+    return [storeBtn(mine, via, 'btn'), el('p', { class: 'under' }, storeBtn(other, via + '_other', 'plain', other === 'ios' ? S.otherIos : S.otherAndroid)), said];
   }
-  return [el('div', { class: 'two' }, storeBtn('ios', via, 'btn'), storeBtn('android', via, 'btn')), el('p', { class: 'under' }, S.desktop)];
+  return [el('div', { class: 'two' }, storeBtn('ios', via, 'btn'), storeBtn('android', via, 'btn')), el('p', { class: 'under' }, S.desktop), said];
 }
 function gift() {
   let which = (mine ? [mine] : ['ios', 'android']).filter((s) => codeUrl(s));
@@ -216,7 +219,9 @@ function askConsent(done) {
 }
 
 async function start() {
-  S = lang === 'ru' ? SHARED_RU : (await import(`./i18n/land-${lang}.js`)).default;
+  const D = lang === 'ru' ? { default: SHARED_RU } : await import(`./i18n/land-${lang}.js`);
+  S = D.default;
+  note = FEATURES.v1011 !== true && D.APP_NOTE;
   document.title = T.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', T.desc);
   const device = E.ios ? 'ios' : E.android ? 'android' : 'desktop';

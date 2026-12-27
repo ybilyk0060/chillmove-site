@@ -11,7 +11,7 @@
 // builds only the blocks listed here. Every name below must have a builder in home/index.html (BLOCK).
 export const PAGE_PLAN = {
   home: {
-    blocks: ['hero', 'helper', 'how', 'inside', 'choice', 'give', 'life', 'safe', 'price', 'faq', 'missionLink', 'end'],
+    blocks: ['hero', 'helper', 'how', 'inside', 'choice', 'give', 'life', 'full', 'safe', 'price', 'faq', 'missionLink', 'end'],
     site: 'chill-move-home', quiz: 'quiz-mission.html',
   },
   mission: {
@@ -48,12 +48,13 @@ const NB = '\u202f'; // French: a narrow no-break space before : ; ? ! and insid
 // where to cancel, that nothing is charged when it is done at least 24 hours before the trial ends (Apple's
 // rule, support page 118428), the reminder, and that the store shows the exact price. (The old quiz at /test/ has
 // no plan cards and keeps its own longer line: fin.small in js/i18n.)
-// The plan is named exactly as on its card (perCommit in home/index.html, without «(iPhone)»).
+// The plan is named exactly as on its card (perCommit in home/index.html, without «(iPhone)») and in the app
+// (familyCommitTitle).
 export const PRICE_NOTE = {
   en: 'Cancelling “12 months, paid monthly” takes effect after the 12th payment. You cancel in your App Store or Google Play settings: cancel at least 24 hours before the trial ends and nothing is charged. We remind you 2 days before the first charge. The store shows the exact price and the plans for your country.',
-  de: 'Bei „12 Monate, monatlich bezahlt“ wirkt die Kündigung nach der 12. Zahlung. Kündbar in den Einstellungen von App Store oder Google Play: Wer mindestens 24 Stunden vor Ende der Probezeit kündigt, zahlt nichts. Wir erinnern Sie 2 Tage vor der ersten Abbuchung. Den genauen Preis und die Pläne für Ihr Land zeigt der Store.',
-  uk: 'Скасування плану «12 місяців з оплатою щомісяця» діє після 12-го платежу. Скасувати можна в налаштуваннях App Store чи Google Play: якщо зробити це щонайменше за 24 години до кінця пробного періоду, нічого не спишеться. Нагадаємо за 2 дні до першого списання. Точну ціну і плани для вашої країни показує магазин.',
-  fr: `Pour «${NB}12 mois, payés mensuellement${NB}», la résiliation prend effet après le 12e paiement. Vous résiliez dans les réglages de l’App Store ou de Google Play${NB}: si vous résiliez au moins 24 heures avant la fin de l’essai, rien n’est prélevé. Nous vous le rappelons 2 jours avant le premier prélèvement. L’App Store ou Google Play indique le prix exact et les formules pour votre pays.`,
-  ar: 'إلغاء خطة «12 شهرًا بدفعات شهرية» يسري بعد الدفعة رقم 12. يمكنكم الإلغاء من إعدادات App Store أو Google Play: عند الإلغاء قبل 24 ساعة على الأقل من نهاية الفترة التجريبية لا يُخصم أي مبلغ. نذكّركم قبل أول خصم بيومين. يعرض المتجر السعر الدقيق والخطط المتاحة لبلدكم.',
-  ru: 'Отмена плана «12 месяцев с оплатой помесячно» действует после 12-го платежа. Отменить можно в настройках App Store или Google Play: если сделать это не позднее чем за 24 часа до конца пробного периода, ничего не спишется. Напомним за 2 дня до первого списания. Точную цену и планы для вашей страны показывает магазин.',
+  de: 'Bei „12 Monate, monatlich zahlen“ wirkt die Kündigung nach der 12. Zahlung. Kündbar in den Einstellungen von App Store oder Google Play: Wer mindestens 24 Stunden vor Ende der Probezeit kündigt, zahlt nichts. Wir erinnern Sie 2 Tage vor der ersten Abbuchung. Den genauen Preis und die Pläne für Ihr Land zeigt der Store.',
+  uk: 'Скасування плану «12 місяців, оплата щомісяця» діє після 12-го платежу. Скасувати можна в налаштуваннях App Store чи Google Play: якщо зробити це щонайменше за 24 години до кінця пробного періоду, нічого не спишеться. Нагадаємо за 2 дні до першого списання. Точну ціну і плани для вашої країни показує магазин.',
+  fr: `Pour «${NB}12 mois, paiement mensuel${NB}», la résiliation prend effet après le 12e paiement. Vous résiliez dans les réglages de l’App Store ou de Google Play${NB}: si vous résiliez au moins 24 heures avant la fin de l’essai, rien n’est prélevé. Nous vous le rappelons 2 jours avant le premier prélèvement. L’App Store ou Google Play indique le prix exact et les formules pour votre pays.`,
+  ar: 'إلغاء خطة «12 شهرًا، والدفع شهري» يسري بعد الدفعة رقم 12. يمكنكم الإلغاء من إعدادات App Store أو Google Play: عند الإلغاء قبل 24 ساعة على الأقل من نهاية الفترة التجريبية لا يُخصم أي مبلغ. نذكّركم قبل أول خصم بيومين. يعرض المتجر السعر الدقيق والخطط المتاحة لبلدكم.',
+  ru: 'Отмена плана «12 месяцев, оплата ежемесячно» действует после 12-го платежа. Отменить можно в настройках App Store или Google Play: если сделать это не позднее чем за 24 часа до конца пробного периода, ничего не спишется. Напомним за 2 дня до первого списания. Точную цену и планы для вашей страны показывает магазин.',
 };

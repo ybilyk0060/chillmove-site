@@ -7,7 +7,7 @@
 <meta name="description" content="Our task is to help you raise an independent child: one who makes their own decisions, sets priorities and gets ready for grown-up life. With Chill Move they practise it every week, starting with screen time.">
 <meta property="og:title" content="Chill Move: less arguing about screens, a calmer home">
 <meta property="og:description" content="A parent’s helper: you set the rules once, the app says “time’s up”. Your child moves, earns Chilliki and decides what to spend them on.">
-<meta property="og:image" content="https://chill-move.com/test/img/store-en-01-limit.jpg">
+<meta property="og:image" content="https://chill-move.com/test/img/store-en-v4-1-choice.jpg">
 <meta name="theme-color" content="#111316">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://chill-move.com/mission.html">
@@ -150,6 +150,7 @@ button.plan{display:block;width:100%;text-align:start;font:inherit;color:inherit
 .price .acts{margin-top:16px}
 .freep{margin-top:12px;padding:18px 20px}
 .freep h3{font-size:16px;font-weight:600}
+.freep h3.plus{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.09)}
 .freep ul{list-style:none;padding:0;margin-top:6px}
 .freep li{display:flex;gap:10px;align-items:flex-start;margin-top:8px;color:var(--cm-body);font-size:15px;line-height:1.35}
 .freep li span{flex:none;width:18px;height:18px;color:var(--cm-green);margin-top:1px}.freep svg{width:18px;height:18px}
@@ -265,6 +266,8 @@ import { blocks as missionBlocks, TEXT as MISSION_TEXT } from './test/js/mission
 // Owner 18.12.2026: shorter pages. js/pages.js says which blocks a page shows; home/mission.build.mjs makes
 // mission.html out of this file by turning the name below into 'mission'.
 import { PAGE_PLAN, BACK_HOME, PRICE_NOTE, MISSION_END } from './test/js/pages.js';
+// 27.12.2026: everything the app does by topic, what Family adds, and two more questions.
+import { fullBlock, familyList, questions } from './test/js/full.js';
 const PAGE = 'mission';
 const PLAN = PAGE_PLAN[PAGE];
 const has = (name) => PLAN.blocks.includes(name);
@@ -278,13 +281,13 @@ const OWN = {
     soon: 'Coming soon to the App Store and Google Play',
     play: 'Get it on Google Play', soonIos: 'App Store coming soon', pricing: 'Pricing', refund: 'Refunds',
     install: 'Install free', lang: 'EN',
-    freeH: 'Free, with no end date', freeList: ['Blocking the apps you choose and main time for each day of the week', 'One child, the weekly allowance and 1 real reward', 'First week: everything. After it moving is still not limited, and {perDayFree} mission a day earns Chilliki'],
+    freeH: 'Free, with no end date', freeList: ['Blocking the apps you choose and main time for each day of the week', 'One child, the weekly allowance and 1 real reward', 'In the first week the hero shop is open too. After it moving is still not limited, and {perDayFree} mission a day brings Chilliki and hero growth'],
     devQ: 'Which phones does it work on?', devA: 'Android: on Google Play now. iPhone: coming soon to the App Store, iOS {v} or later.',
     priceH: 'Start free', perYear: 'Yearly', perMonth: 'Monthly', perCommit: '12 months, paid monthly (iPhone)',
     aYear: '{year} a year', aMonth: '{month} a month', trial: '{d} days free',
     withCode: (d) => `${d} days free after the quiz`, pick: 'Tap a plan to see how to get more free days', codeH: 'Take the quiz and get a code for {d} free days', copy: 'Copy', copied: 'Copied', redeemIos: 'Redeem in the App Store', redeemPlay: 'Redeem in Google Play', codeNote: 'Redeem the code before you subscribe. Without a code: {t}.', noCode: 'This plan has no code: {t}.',
     sees: 'What Chill Move sees',
-    seesText: 'Which apps are open and for how long. On Android, Chill Move also checks the site address in the browser, to close the site of an app you chose (for example, youtube.com for YouTube). The address stays on the phone: it is not saved or sent.',
+    seesText: 'Which apps are open and for how long. On Android, Chill Move also checks the site address in the browser, to close the site of an app you chose (for example, youtube.com for YouTube). The address stays on the phone: it is not saved or sent. If you switch on Chilliki for walking, also the number of steps a day, without location or routes. On an iPhone the apps are picked on the child’s phone: Apple does not show them to other phones.',
     nos: ['No location', 'No messages', 'No browser history'],
     principles: 'Our principles and your family’s privacy',
     endH: 'Start with a short quiz', endH2: 'Ready to try?', endSub2: 'Install the app, or take a short quiz first and get a plan for the first week.',
@@ -298,13 +301,13 @@ const OWN = {
     soon: 'Bald im App Store und bei Google Play',
     play: 'Jetzt bei Google Play', soonIos: 'App Store folgt bald', pricing: 'Preise', refund: 'Rückerstattung',
     install: 'Kostenlos installieren', lang: 'DE',
-    freeH: 'Kostenlos, ohne Ablaufdatum', freeList: ['Sperre der gewählten Apps und Grundzeit für jeden Wochentag', 'Ein Kind, der Wochenvorrat und 1 echter Wunsch', 'Erste Woche: alles. Danach bleibt Bewegung unbegrenzt, und {perDayFree} Mission am Tag bringt Chilliki'],
+    freeH: 'Kostenlos, ohne Ablaufdatum', freeList: ['Sperre der gewählten Apps und Grundzeit für jeden Wochentag', 'Ein Kind, der Wochenvorrat und 1 echter Wunsch', 'In der ersten Woche ist auch der Helden-Shop offen. Danach bleibt Bewegung unbegrenzt, und {perDayFree} Mission am Tag bringt Chilliki und Helden-Wachstum'],
     devQ: 'Auf welchen Handys läuft die App?', devA: 'Android: jetzt bei Google Play. iPhone: bald im App Store, ab iOS {v}.',
-    priceH: 'Kostenlos starten', perYear: 'Jährlich', perMonth: 'Monatlich', perCommit: '12 Monate, monatlich bezahlt (iPhone)',
+    priceH: 'Kostenlos starten', perYear: 'Jährlich', perMonth: 'Monatlich', perCommit: '12 Monate, monatlich zahlen (iPhone)',
     aYear: '{year} pro Jahr', aMonth: '{month} pro Monat', trial: '{d} Tage kostenlos',
-    withCode: (d) => `${d} Tage kostenlos nach dem Quiz`, pick: 'Tippen Sie auf einen Tarif und sehen Sie, wie Sie mehr kostenlose Tage bekommen', codeH: 'Machen Sie das Quiz und erhalten Sie einen Code für {d} kostenlose Tage', copy: 'Kopieren', copied: 'Kopiert', redeemIos: 'Im App Store einlösen', redeemPlay: 'Bei Google Play einlösen', codeNote: 'Lösen Sie den Code ein, bevor Sie das Abo abschließen. Ohne Code: {t}.', noCode: 'Für diesen Tarif gibt es keinen Code: {t}.',
+    withCode: (d) => `${d} Tage kostenlos nach dem Quiz`, pick: 'Tippen Sie auf einen Plan und sehen Sie, wie Sie mehr kostenlose Tage bekommen', codeH: 'Machen Sie das Quiz und erhalten Sie einen Code für {d} kostenlose Tage', copy: 'Kopieren', copied: 'Kopiert', redeemIos: 'Im App Store einlösen', redeemPlay: 'Bei Google Play einlösen', codeNote: 'Lösen Sie den Code ein, bevor Sie das Abo abschließen. Ohne Code: {t}.', noCode: 'Für diesen Plan gibt es keinen Code: {t}.',
     sees: 'Was Chill Move sieht',
-    seesText: 'Welche Apps geöffnet sind und wie lange. Auf Android prüft Chill Move im Browser auch die Adresse der Website, um die Website einer gewählten App zu schließen (zum Beispiel youtube.com für YouTube). Die Adresse bleibt auf dem Handy: Sie wird nicht gespeichert und nicht gesendet.',
+    seesText: 'Welche Apps geöffnet sind und wie lange. Auf Android prüft Chill Move im Browser auch die Adresse der Website, um die Website einer gewählten App zu schließen (zum Beispiel youtube.com für YouTube). Die Adresse bleibt auf dem Handy: Sie wird nicht gespeichert und nicht gesendet. Wenn Sie Chilliki fürs Gehen einschalten, auch die Zahl der Schritte pro Tag, ohne Standort und Wege. Auf dem iPhone werden die Apps auf dem Handy des Kindes ausgewählt: Apple zeigt sie anderen Handys nicht.',
     nos: ['Kein Standort', 'Keine Nachrichten', 'Kein Browserverlauf'],
     principles: 'Unsere Prinzipien und die Privatsphäre Ihrer Familie',
     endH: 'Beginnen Sie mit einem kurzen Quiz', endH2: 'Bereit zum Ausprobieren?', endSub2: 'Installieren Sie die App oder machen Sie zuerst ein kurzes Quiz: Sie bekommen einen Startplan für die erste Woche.',
@@ -318,13 +321,13 @@ const OWN = {
     soon: 'Скоро в App Store і Google Play',
     play: 'Завантажити в Google Play', soonIos: 'App Store — скоро', pricing: 'Ціни', refund: 'Повернення коштів',
     install: 'Встановити безкоштовно', lang: 'UA',
-    freeH: 'Безкоштовно, без кінцевої дати', freeList: ['Блокування вибраних застосунків і основний час на кожен день тижня', 'Одна дитина, тижневий запас і 1 справжня нагорода', 'Перший тиждень — усе. Далі рух так само не обмежений, а чіліки приносить {perDayFree} місія на день'],
+    freeH: 'Безкоштовно, без кінцевої дати', freeList: ['Блокування вибраних застосунків і основний час на кожен день тижня', 'Одна дитина, тижневий запас і 1 справжня нагорода', 'У перший тиждень відкрита й крамниця героя. Далі рух так само не обмежений, а чіліки й ріст героя приносить {perDayFree} місія на день'],
     devQ: 'На яких телефонах працює?', devA: 'Android: уже в Google Play. iPhone: скоро в App Store, потрібна iOS {v} або новіша.',
-    priceH: 'Почніть безкоштовно', perYear: 'На рік', perMonth: 'На місяць', perCommit: '12 місяців з оплатою щомісяця (iPhone)',
+    priceH: 'Почніть безкоштовно', perYear: 'На рік', perMonth: 'На місяць', perCommit: '12 місяців, оплата щомісяця (iPhone)',
     aYear: '{year} на рік', aMonth: '{month} на місяць', trial: (d) => `${d} ${d % 10 === 1 && d % 100 !== 11 ? 'день' : [2, 3, 4].includes(d % 10) && ![12, 13, 14].includes(d % 100) ? 'дні' : 'днів'} безкоштовно`,
     withCode: (d) => `${d} ${d % 10 === 1 && d % 100 !== 11 ? 'день' : [2, 3, 4].includes(d % 10) && ![12, 13, 14].includes(d % 100) ? 'дні' : 'днів'} безкоштовно після квізу`, pick: 'Натисніть на план, щоб дізнатися, як отримати більше безкоштовних днів', codeH: 'Пройдіть квіз і отримайте код на {d} безкоштовних днів', copy: 'Скопіювати', copied: 'Скопійовано', redeemIos: 'Активувати в App Store', redeemPlay: 'Активувати в Google Play', codeNote: 'Активуйте код до оформлення підписки. Без коду: {t}.', noCode: 'Для цього плану коду немає: {t}.',
     sees: 'Що бачить Chill Move',
-    seesText: 'Які застосунки відкриті й скільки часу. На Android Chill Move звіряє ще й адресу сайту в браузері, щоб закрити сайт вибраного застосунку (наприклад, youtube.com для YouTube). Адреса лишається на телефоні: вона не зберігається й не передається.',
+    seesText: 'Які застосунки відкриті й скільки часу. На Android Chill Move звіряє ще й адресу сайту в браузері, щоб закрити сайт вибраного застосунку (наприклад, youtube.com для YouTube). Адреса лишається на телефоні: вона не зберігається й не передається. Якщо ви ввімкнете чіліки за прогулянку, ще й кількість кроків за день, без місця й маршрутів. На iPhone застосунки вибирають на телефоні дитини: Apple не показує їх іншим телефонам.',
     nos: ['Без геолокації', 'Без листування', 'Без історії браузера'],
     principles: 'Наші принципи і приватність родини',
     endH: 'Почніть із короткого квізу', endH2: 'Готові спробувати?', endSub2: 'Встановіть застосунок або спершу пройдіть короткий квіз і отримайте план на перший тиждень.',
@@ -338,13 +341,13 @@ const OWN = {
     soon: 'Bientôt dans l’App Store et sur Google Play',
     play: 'Disponible sur Google Play', soonIos: 'App Store : bientôt', pricing: 'Tarifs', refund: 'Remboursements',
     install: 'Installer gratuitement', lang: 'FR',
-    freeH: 'Gratuit, sans date de fin', freeList: ['Blocage des applis que vous choisissez et temps de base pour chaque jour de la semaine', 'Un enfant, la réserve de la semaine et 1 vraie récompense', 'Première semaine : tout. Ensuite, bouger reste sans limite, et {perDayFree} mission par jour rapporte des Chilliki'],
+    freeH: 'Gratuit, sans date de fin', freeList: ['Blocage des applis que vous choisissez et temps de base pour chaque jour de la semaine', 'Un enfant, la réserve de la semaine et 1 vraie récompense', 'La première semaine, la boutique du héros est ouverte aussi. Ensuite, bouger reste sans limite, et {perDayFree} mission par jour rapporte des Chilliki et fait grandir le héros'],
     devQ: 'Sur quels téléphones ça marche ?', devA: 'Android : déjà sur Google Play. iPhone : bientôt dans l’App Store, iOS {v} ou plus récent.',
-    priceH: 'Commencer gratuitement', perYear: 'Annuel', perMonth: 'Mensuel', perCommit: '12 mois, payés mensuellement (iPhone)',
+    priceH: 'Commencer gratuitement', perYear: 'Annuel', perMonth: 'Mensuel', perCommit: '12 mois, paiement mensuel (iPhone)',
     aYear: '{year} par an', aMonth: '{month} par mois', trial: '{d} jours gratuits',
     withCode: (d) => `${d} jours gratuits après le quiz`, pick: 'Touchez une formule pour savoir comment obtenir plus de jours gratuits', codeH: 'Faites le quiz et recevez un code pour {d} jours gratuits', copy: 'Copier', copied: 'Copié', redeemIos: 'Utiliser dans l’App Store', redeemPlay: 'Utiliser sur Google Play', codeNote: 'Utilisez le code avant de vous abonner. Sans code\u202f: {t}.', noCode: 'Cette formule n’a pas de code\u202f: {t}.',
     sees: 'Ce que voit Chill Move',
-    seesText: 'Quelles applis sont ouvertes et pendant combien de temps. Sur Android, Chill Move vérifie aussi l’adresse du site dans le navigateur, pour fermer le site d’une appli que vous avez choisie (par exemple youtube.com pour YouTube). L’adresse reste sur le téléphone : elle n’est ni conservée ni transmise.',
+    seesText: 'Quelles applis sont ouvertes et pendant combien de temps. Sur Android, Chill Move vérifie aussi l’adresse du site dans le navigateur, pour fermer le site d’une appli que vous avez choisie (par exemple youtube.com pour YouTube). L’adresse reste sur le téléphone : elle n’est ni conservée ni transmise. Si vous activez les Chilliki pour la marche, aussi le nombre de pas par jour, sans position ni trajets. Sur iPhone, les applis se choisissent sur le téléphone de l’enfant : Apple ne les montre pas aux autres téléphones.',
     nos: ['Pas de localisation', 'Pas de messages', 'Pas d’historique de navigation'],
     principles: 'Nos principes et la confidentialité de votre famille',
     endH: 'Commencez par un court quiz', endH2: 'Envie d’essayer ?', endSub2: 'Installez l’appli, ou faites d’abord un court quiz et recevez un plan de départ pour la première semaine.',
@@ -358,13 +361,13 @@ const OWN = {
     soon: 'قريبًا على App Store وGoogle Play',
     play: 'التنزيل من Google Play', soonIos: 'قريبًا على App Store', pricing: 'الأسعار', refund: 'استرداد الأموال',
     install: 'تثبيت مجاني', lang: 'العربية',
-    freeH: 'مجاني، بلا تاريخ انتهاء', freeList: ['إغلاق التطبيقات التي تختارونها ووقت أساسي لكل يوم من أيام الأسبوع', 'طفل واحد، والرصيد الأسبوعي، ومكافأة حقيقية واحدة', 'الأسبوع الأول: كل شيء. بعده تبقى الحركة بلا حدود، والمهام التي تضيف تشيليكي: {perDayFree} في اليوم'],
+    freeH: 'مجاني، بلا تاريخ انتهاء', freeList: ['إغلاق التطبيقات التي تختارونها ووقت أساسي لكل يوم من أيام الأسبوع', 'طفل واحد، والرصيد الأسبوعي، ومكافأة حقيقية واحدة', 'في الأسبوع الأول متجر البطل مفتوح أيضًا. بعده تبقى الحركة بلا حدود، والمهام التي تضيف تشيليكي ونموّ البطل: {perDayFree} في اليوم'],
     devQ: 'على أي هواتف يعمل التطبيق؟', devA: 'Android: متوفر الآن على Google Play. iPhone: قريبًا على App Store، ويتطلب iOS {v} أو أحدث.',
-    priceH: 'البدء مجانًا', perYear: 'سنويًا', perMonth: 'شهريًا', perCommit: '12 شهرًا بدفعات شهرية (iPhone)',
+    priceH: 'البدء مجانًا', perYear: 'سنويًا', perMonth: 'شهريًا', perCommit: '12 شهرًا، والدفع شهري (iPhone)',
     aYear: '{year} في السنة', aMonth: '{month} في الشهر', trial: (d) => `${{ one: 'يوم واحد', two: 'يومان', few: `${d} أيام`, many: `${d} يومًا` }[new Intl.PluralRules('ar').select(d)] || `${d} يوم`} مجانًا`,
     withCode: (d) => `${{ one: 'يوم واحد', two: 'يومان', few: `${d} أيام`, many: `${d} يومًا` }[new Intl.PluralRules('ar').select(d)] || `${d} يوم`} مجانًا بعد الاختبار`, pick: 'اضغطوا على إحدى الخطط لمعرفة طريقة الحصول على أيام مجانية أكثر', codeH: 'أكملوا الاختبار واحصلوا على رمز يمنحكم {d} من الأيام المجانية', copy: 'نسخ', copied: 'تم النسخ', redeemIos: 'استخدام الرمز في App Store', redeemPlay: 'استخدام الرمز في Google Play', codeNote: 'استخدموا الرمز قبل الاشتراك. من دون الرمز: {t}.', noCode: 'لا يوجد رمز لهذه الخطة: {t}.',
     sees: 'ماذا يرى Chill Move',
-    seesText: 'التطبيقات المفتوحة ومدة استخدامها. وعلى Android يتحقق Chill Move أيضًا من عنوان الموقع الإلكتروني في المتصفح، ليغلق موقع التطبيق الذي اخترتموه (مثل youtube.com لتطبيق YouTube). يبقى العنوان على الهاتف: لا يُحفظ ولا يُرسل.',
+    seesText: 'التطبيقات المفتوحة ومدة استخدامها. وعلى Android يتحقق Chill Move أيضًا من عنوان الموقع الإلكتروني في المتصفح، ليغلق موقع التطبيق الذي اخترتموه (مثل youtube.com لتطبيق YouTube). يبقى العنوان على الهاتف: لا يُحفظ ولا يُرسل. وإذا فعّلتم تشيليكي مقابل المشي، فعدد الخطوات في اليوم أيضًا، بلا موقع جغرافي وبلا مسارات. وعلى iPhone تُختار التطبيقات على هاتف الطفل: لا تعرضها Apple على الهواتف الأخرى.',
     nos: ['لا موقع جغرافي', 'لا رسائل', 'لا سجل تصفح'],
     principles: 'مبادئنا وخصوصية عائلتكم',
     endH: 'البداية مع اختبار قصير', endH2: 'مستعدون للتجربة؟', endSub2: 'ثبّتوا التطبيق، أو أكملوا أولًا اختبارًا قصيرًا واحصلوا على خطة للأسبوع الأول.',
@@ -525,7 +528,7 @@ const legal = [
 ];
 // The pieces the motion below needs (the swipe rows, the first buttons, the fixed button) are made only on a
 // page that shows their block.
-const shots = has('inside') && el('div', { cls: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((n) => el('img', { src: `test/img/store-${(CONFIG.shotLangs || ['en', 'de', 'uk']).includes(lang) ? lang : 'en'}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 })));
+const shots = has('inside') && el('div', { cls: 'shots' }, ['v4-1-choice', 'v4-2-move', 'v4-3-limit'].map((n) => el('img', { src: `test/img/store-${(CONFIG.shotLangs || ['en', 'de', 'uk']).includes(lang) ? lang : 'en'}-${n}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 })));
 const dots = el('div', { cls: 'dots', 'aria-hidden': 'true' }, [0, 1, 2].map((i) => el('i', i ? {} : { cls: 'on' })));
 // The fixed button belongs to the page with the first screen; a short page has its buttons at the end.
 const dock = has('hero') && el('div', { cls: 'dock' }, canInstall ? store('dock', 'btn', O.install) : cta('dock'));
@@ -549,6 +552,7 @@ const end = el('section', { cls: 'sec end' },
 // The blocks of js/home-new.js and of js/mission.js, built with this page's helpers and numbers.
 const NS = homeSections({ el, rv, fmt, vars, lang, missionHref: 'mission.html?' + passOn(marks, { lang }) });
 const MS = missionBlocks({ el, rv, coin, svg, vars, lang, live: FEATURES.life, page: PAGE });
+const FAMILY = familyList(lang), Q = questions(lang);
 
 // Every block a page may show, by its name in js/pages.js. A page builds only its own.
 const BLOCK = {
@@ -581,6 +585,9 @@ const BLOCK = {
 
   life: () => MS.life,
 
+  // Everything else the app does, by topic, folded (js/full.js).
+  full: () => fullBlock({ el, rv, svg, fmt, lang }),
+
   safe: () => el('section', { cls: 'sec', id: 'safe' },
     NS.safe,
     rv(el('h3', { cls: 'hn-sub' }, O.sees)),
@@ -600,13 +607,16 @@ const BLOCK = {
         el('p', { cls: 'small' }, fmt(T.fin.web.note, vars))),
       canInstall ? [el('div', { cls: 'acts buyrow' }, store('price', 'btn', O.install)), under()] : under(),
       el('p', { cls: 'small' }, PRICE_NOTE[lang] || PRICE_NOTE.en))),
+    // What is free and what Family adds, side by side with the plans.
     rv(el('div', { cls: 'freep glass' },
       el('h3', {}, O.freeH),
-      el('ul', {}, O.freeList.map((t) => el('li', {}, svg('check', 'span'), fmt(t, vars))))))),
+      el('ul', {}, O.freeList.map((t) => el('li', {}, svg('check', 'span'), fmt(t, vars)))),
+      el('h3', { cls: 'plus' }, FAMILY.h),
+      el('ul', {}, FAMILY.list.map((t) => el('li', {}, svg('check', 'span'), t)))))),
 
   faq: () => el('section', { cls: 'sec faqs' },
     rv(el('h2', {}, T.fin.faqH)),
-    [...T.fin.faq, ...MS.faq, ...(CONFIG.stores.ios.live ? [] : [{ q: O.devQ, a: O.devA }])].map((f) => rv(el('details', { cls: 'faq' }, el('summary', {}, f.q), el('p', { cls: 'body' }, fmt(f.a, vars)))))),
+    [Q.age, ...T.fin.faq, Q.langs, ...MS.faq, ...(CONFIG.stores.ios.live ? [] : [{ q: O.devQ, a: O.devA }])].map((f) => rv(el('details', { cls: 'faq' }, el('summary', {}, f.q), el('p', { cls: 'body' }, fmt(f.a, vars)))))),
 
   missionLink: () => NS.mission,
 
@@ -632,6 +642,8 @@ document.getElementById('app').replaceChildren(
   ),
   ...(dock ? [dock] : []),
 );
+// The blocks are built here, so a link to one of them (mission.html#give) finds it only now.
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
 // Motion: blocks come in on scroll, numbers count up, the hero at the end starts cheering when seen.
 const countUp = (b) => {

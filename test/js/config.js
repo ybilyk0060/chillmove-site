@@ -1,4 +1,9 @@
 // Every switch and outside value of the funnel lives here.
+
+// When the code MOVE7 works in each store (see quizCode below).
+const MOVE7_FROM = { ios: '2026-12-10T21:00:00Z', android: '2026-12-10T22:00:00Z' }, MOVE7_UNTIL = '2027-12-09T22:00:00Z';
+const move7 = (store) => Date.now() >= Date.parse(MOVE7_FROM[store]) && Date.now() < Date.parse(MOVE7_UNTIL);
+
 export const CONFIG = {
   name: 'Chill Move',
   supportEmail: 'support@chill-move.com', // forwards to the owner (mail redirect of the domain at the registrar)
@@ -17,13 +22,13 @@ export const CONFIG = {
   trial: { days: 3, trialConfirmed: true },
   // The free days (owner 24.12.2026): 3 without a code; longer only by a store code, and the number at the end of a
   // code is its days.
-  //   The site gives: MOVE7 = the monthly plan, 7 days (here); QUIZ7 = yearly, 7 days; FAMILY14 = the 12 months
+  //   The site gives: MOVE7 = the monthly plan, 7 days (here and planCodes.month); QUIZ7 = yearly, 7 days; FAMILY14 = the 12 months
   //   paid monthly, 14 days, App Store only (planCodes below).
   // The other codes are in README.md (it is not published).
   // MOVE7 in the App Store: a custom code on the offer "Sport 7 days free" (monthly), till 31.12.2027. In Google
   // Play: the promotion "MOVE7 7 days free (monthly)", 11.12.2026 00:00 Kyiv till 10.12.2027 00:00 Kyiv. Outside
   // these dates the block is hidden.
-  quizCode: { code: 'MOVE7', days: 7, plan: 'month', live: true, from: { ios: '2026-12-10T21:00:00Z', android: '2026-12-10T22:00:00Z' }, until: '2027-12-09T22:00:00Z',
+  quizCode: { code: 'MOVE7', days: 7, plan: 'month', live: true, from: MOVE7_FROM, until: MOVE7_UNTIL,
     ios: 'https://apps.apple.com/redeem?ctx=offercodes&id=6835860395&code=', android: 'https://play.google.com/redeem?code=' },
   // Owner 13.12.2026: on the home page a parent picks a plan and gets that plan's code after the quiz. Without a
   // code the store gives 3 days. App Store: QUIZ7 = offer "Quiz 7 days free" (yearly, UPFRONT), FAMILY14 = offer
@@ -32,6 +37,8 @@ export const CONFIG = {
   planCodes: {
     year: { code: 'QUIZ7', days: 7, ios: true, android: true }, // Play: promotion QU1Z7 (04.12–03.12.2027); Play refused a second one «QUIZ7» as «already used», so it reads I = 1, O = 0
     commit: { code: 'FAMILY14', days: 14, ios: true, android: false },
+    // The monthly plan has the quiz code itself. Outside its dates neither store has it, and the plan shows its own trial.
+    month: { code: 'MOVE7', days: 7, from: MOVE7_FROM, until: MOVE7_UNTIL, get ios() { return move7('ios'); }, get android() { return move7('android'); } },
   },
   // Owner 10.12.2026: 9.99 a month, 89.99 a year. The pages read js/offer.js; these stay for the old quiz.
   prices: {
@@ -60,6 +67,7 @@ export const CONFIG = {
   // Russian gets it by itself (js/lang.js). Pages without Russian texts (the legal ones) show their own languages.
   autoLangs: ['ru'],
   langNames: { en: 'English', de: 'Deutsch', uk: 'Українська', fr: 'Français', ar: 'العربية' },
-  shotLangs: ['en', 'de', 'uk'],
+  // Set v4 of the store frames (27.12.2026): the child's choice, moving, the parent's screen rules. Arabic pages show the English ones.
+  shotLangs: ['en', 'de', 'uk', 'fr', 'ru'],
   analytics: { posthogKey: 'phc_AfhhsP7znm7dZiNtsycEcsq8R6qhMcqjdUaLb9vY72yn', posthogHost: 'https://eu.i.posthog.com', pixelId: '2160352391354705', capiUrl: 'https://tecjneifjlyarjdyjgqr.supabase.co/functions/v1/meta-capi' },
 };

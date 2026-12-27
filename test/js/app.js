@@ -7,12 +7,15 @@ import { detect } from './env.js';
 import { initAnalytics, track, needsConsent } from './analytics.js';
 import { offerVars } from './offer.js';
 import { storeLink, readMarks, consentGiven } from './storelink.js';
+import { FEATURES } from './features.js';
+import { familyList } from './full.js';
 import en from './i18n/en.js';
 import de from './i18n/de.js';
 import uk from './i18n/uk.js';
 import ru from './i18n/ru.js';
 import fr from './i18n/fr.js';
 import ar from './i18n/ar.js';
+import { APP_NOTE } from './i18n/land-ar.js';
 
 const DICT = { en, de, uk, ru, fr, ar };
 // Russian (owner 17.12.2026, as in the app): not in the switcher, never saved; a device set to Russian gets it.
@@ -242,8 +245,7 @@ function codeBlock() {
     el('div', { class: 'code' }, el('b', {}, CONFIG.quizCode.code), copy),
     el('p', { class: 'body' }, fmt(C.body, trialVars)),
     which.map((s) => el('a', { class: 'btn store', href: promoUrl(s, CONFIG), rel: 'noopener',
-      onclick: () => track('promo_click', { store: s, via: 'result' }) }, storeIcon(s), s === 'ios' ? C.ios : C.android)),
-    el('p', { class: 'small' }, fmt(C.plain, trialVars)));
+      onclick: () => track('promo_click', { store: s, via: 'result' }) }, storeIcon(s), s === 'ios' ? C.ios : C.android)));
 }
 
 function result() {
@@ -292,14 +294,19 @@ function result() {
 
   // The download block: one headline, three points, the price line, the button. The rest is folded.
   const promo = codeBlock();
+  const inside = familyList(lang); // the same list as on the home page
   const final = el('section', { class: 'final', id: 'final' },
     el('h2', {}, T.fin.h),
     el('p', { class: 'trial' }, el('span', { class: 'chip' }, fmt(promo ? T.fin.code.chip : T.fin.chip, trialVars)), ' ', T.fin.family),
     el('ul', { class: 'checks plain' }, T.fin.points.map((t) => el('li', {}, t))),
     promo,
     storeButtons(),
+    // The store versions have no Arabic until 1.0.11.
+    lang === 'ar' && FEATURES.v1011 !== true && el('p', { class: 'small' }, APP_NOTE),
     el('p', { class: 'terms' }, fmt(promo ? T.fin.code.terms : T.fin.terms, trialVars)),
-    el('p', { class: 'small' }, fmt(T.fin.small, trialVars)),
+    // With the code the line above is the monthly plan with its {codeDays} days: here both plans without the code.
+    el('p', { class: 'small' }, fmt((promo ? T.fin.code.plain : T.fin.monthly) + ' ' + T.fin.small, trialVars)),
+    el('details', { class: 'card faq' }, el('summary', {}, inside.h), el('ul', { class: 'checks plain' }, inside.list.map((t) => el('li', {}, t)))),
     // The same plan paid on the website, cheaper than in the stores.
     CONFIG.webPay.live && el('div', { class: 'card web' },
       el('h3', {}, fmt(T.fin.web.title, trialVars)),
@@ -323,7 +330,7 @@ function result() {
     plan,
     el('p', { class: 'tiny left' }, T.res.planNote),
     week, talk, about, start,
-    el('div', { class: 'shots' }, ['01-limit', '02-camera', '03-choice'].map((v) => el('img', { src: `img/store-${pubLang}-${v}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 }))),
+    el('div', { class: 'shots' }, ['v4-1-choice', 'v4-2-move', 'v4-3-limit'].map((v) => el('img', { src: `img/store-${pubLang}-${v}.jpg`, alt: '', loading: 'lazy', width: 414, height: 900 }))),
     final,
     el('p', { class: 'tiny' }, T.res.disclaimer),
     footer(),
