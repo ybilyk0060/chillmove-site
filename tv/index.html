@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Chill Move on TV</title>
+<!-- What a family's TV shows during an exercise (Google Cast opens this page). It has no analytics, no cookies, no
+     storage; it records nothing and writes no name anywhere. The child's picture comes straight from the phone. -->
+<style>
+@font-face { font-family: Fixel; font-weight: 700; src: url(../test/fonts/FixelText-Bold.woff2) format('woff2'); }
+@font-face { font-family: Fixel; font-weight: 600; src: url(../test/fonts/FixelText-SemiBold.woff2) format('woff2'); }
+html, body { margin: 0; height: 100%; background: #0E1524; overflow: hidden; }
+#stage { position: absolute; overflow: hidden; background: #0E1524; font-family: Fixel, sans-serif; }
+#stage > * { position: absolute; }
+#child, #panda { overflow: hidden; }
+#child video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+#cover { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #0E1524; opacity: 1; }
+#cover.open { opacity: 0; transition: opacity .3s; }
+.corners { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: var(--corner); box-shadow: 0 0 0 200px #0E1524; }
+#pandaPicture { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+#pandaPicture.still { object-fit: contain; }
+#panda.empty { visibility: hidden; }
+#step, #title, #note { overflow: hidden; text-align: start; overflow-wrap: normal; }
+#step { color: rgba(255,255,255,.85); font-weight: 600; white-space: nowrap; }
+#title { color: #fff; font-weight: 700; }
+#note { color: #FBCD43; font-weight: 700; }
+#number.jump { animation: jump .26s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes jump { from { transform: scale(1.35); } to { transform: scale(1); } }
+#stage.rest > * { visibility: hidden; }
+#stage.rest #cover { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="stage" class="rest">
+  <div id="child"><video id="video" muted autoplay playsinline></video><div id="cover"></div><div class="corners"></div></div>
+  <div id="panda" class="empty"><img id="pandaPicture" alt=""><div class="corners"></div></div>
+  <div id="step"></div><div id="title"></div><div id="note"></div>
+  <canvas id="under"></canvas><canvas id="number"></canvas>
+</div>
+<script type="module" src="tv.js"></script>
+</body>
+</html>
