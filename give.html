@@ -53,9 +53,11 @@ textarea.inp{min-height:88px;resize:vertical;line-height:1.4}
 .cause b small{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:var(--body)}
 .cause .bar{display:block;height:8px;margin-top:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
 .cause .bar i{display:block;height:100%;border-radius:inherit;transform-origin:left center;animation:bar-in .9s cubic-bezier(.2,.7,.2,1) .1s both}
+.cause .bar.to-goal i{animation-name:bar-left}
 .cause .bar.still i{animation:none}
+@keyframes bar-left{from{width:100%}}
 @keyframes bar-in{from{transform:scaleX(0)}}
-@media (prefers-reduced-motion:reduce){.cause .bar i{animation:none}}
+@media (prefers-reduced-motion:reduce){.cause .bar i,.cause .bar.to-goal i{animation:none}}
 .n{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cause .n{flex:none;min-width:60px;justify-content:flex-end;font-size:18px} /* the same room on every row, so the bars end in one line */
 .c{flex:none;width:20px;height:20px}

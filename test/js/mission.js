@@ -7,12 +7,15 @@
 //   low-income families and children who suffered from the war. Once the exchange is out (js/features.js:
 //   FEATURES.giving, on the owner's word) the same cards carry the money collected: the block asks the giving
 //   function (js/give-api.js, action «public») and, as soon as it answers, every card shows «collected $…»
-//   with a bar (js/give-bars.js; «$0» with an empty track while nothing is collected, owner 18.12.2026) and,
-//   where the owner entered it, «passed on» with its report; one date stands under the cards. No answer: the
-//   cards stay as they are, with no number, no bar, no date and no error line. One closing line says how a
+//   with a bar (js/give-bars.js; «$0» with a full bar while nothing is collected: all of the goal is ahead) and,
+//   where the owner entered it, «passed on»; one date stands under the cards. No answer: the cards stay
+//   with no number, no bar, no goal, no report button, no date and no error line. One closing line says how a
 //   parent backs the child's choice (from the app, with their own payment on a monobank page; the Chilliki are
-//   never money, 27.12.2026) and that Chill Move directs what is collected itself and publishes the reports: no
-//   organisation in between is named or promised, and nothing is said as already handed over. With the switch
+//   never money, 27.12.2026) and that Chill Move directs what is collected itself and publishes the reports;
+//   nothing is said as already handed over. Owner 30.12.2026: every cause has a goal of $1,000 (js/give-bars.js),
+//   the bar is what is left to it, and in small print: at the goal the money is passed on; the partners of sport
+//   and of the animals are named with a button to their Instagram, the other two causes say that a partner will be
+//   added later; beside them the button «Report» (until the first goal: why there is none yet). With the switch
 //   off: the cards and the lead only, no closing line, the old answer about donations, and the server is not asked.
 //   «Grown-up life» (blocks().life, the home page): the week's Chilliki as pay, «My week» as the child sees it,
 //   and three short lines: the room, the family tax, pocket money (owner 17.12.2026). Age 8 is advice, the parent
@@ -28,7 +31,18 @@
 import { FEATURES } from './features.js';
 import { createApi, CAUSES as CAUSE_IDS } from './give-api.js';
 import { usd } from './give-text.js';
+// No new name is imported from a file that is out already: for some minutes after a publication a browser may
+// still hold the older copy of it, and a missing name would leave the page empty (the cache incident of 08.12).
 import { bars, barAttrs, fillStyle, goalsFor } from './give-bars.js';
+
+// The partners of the causes (owner 30.12.2026), by name, with their public Instagram pages. A cause with none
+// says that a partner will be added later.
+const IG = 'https://www.instagram.com/';
+export const PARTNERS = Object.freeze({
+  kids: [['Yalos Gymnastics', IG + 'sport_center_yalos/'], ['Combat Aikido', IG + 'aikido_combat/']],
+  animals: [['Big Heart UA', IG + 'big_heart_ua/']],
+  elderly: [], trees: [],
+});
 
 const NB = '\u202f'; // French: before : ; ? ! and inside « »
 
@@ -68,7 +82,13 @@ export const TEXT = {
     },
     stats: {
       money: 'collected', passed: 'passed on', report: 'Report',
-      close: 'If you wish, back your child’s choice with real help: from the app, with your own payment on a monobank page. What is collected we direct to these causes ourselves, straight to those who need help, and we publish the reports here.',
+      goal: 'Goal: {g}. Once this goal is reached, the money will be passed on.',
+      goalEach: 'The goal for each cause: {g}. Once this goal is reached, the money will be passed on.',
+      goalMet: 'The goal of {g} has been reached. The money will be passed on, and the report will appear here.',
+      noReport: 'We have not reached the first goal yet, so there are no reports. As soon as it is reached, the money will be passed on, and full reports on how it was spent will appear here.',
+      reportSoon: 'The report is being prepared and will appear here.',
+      partners: ['Sports partners', 'Animal aid partner'], later: 'A partner will be added later.',
+      close: 'If you wish, back your child’s choice with real help: from the app, with your own payment on a monobank page. What is collected we direct to these causes ourselves, straight to those who need help, and we will publish the reports here.',
       updated: 'Updated {d}',
       faq: 'No. No donations are paid inside the app, and a child never sees a payment screen. A parent who wishes to can add real help of their own on the website: the payment is made on a monobank page, outside the app.',
     },
@@ -114,7 +134,13 @@ export const TEXT = {
     },
     stats: {
       money: 'gesammelt', passed: 'weitergegeben', report: 'Bericht',
-      close: 'Wenn Sie möchten, unterstützen Sie die Wahl Ihres Kindes mit echter Hilfe: aus der App heraus, mit Ihrer eigenen Zahlung auf einer Seite von monobank. Was zusammenkommt, leiten wir selbst an diese guten Zwecke weiter, direkt an die, die Hilfe brauchen, und veröffentlichen die Berichte hier.',
+      goal: 'Ziel: {g}. Sobald dieses Ziel erreicht ist, wird das Geld weitergegeben.',
+      goalEach: 'Das Ziel für jeden guten Zweck: {g}. Sobald dieses Ziel erreicht ist, wird das Geld weitergegeben.',
+      goalMet: 'Das Ziel von {g} ist erreicht. Das Geld wird weitergegeben, und der Bericht erscheint hier.',
+      noReport: 'Das erste Ziel ist noch nicht erreicht, deshalb gibt es noch keine Berichte. Sobald es erreicht ist, wird das Geld weitergegeben, und hier erscheinen vollständige Berichte darüber, wofür es ausgegeben wurde.',
+      reportSoon: 'Der Bericht wird vorbereitet und erscheint hier.',
+      partners: ['Partner im Sport', 'Partner für die Tierhilfe'], later: 'Ein Partner kommt später dazu.',
+      close: 'Wenn Sie möchten, unterstützen Sie die Wahl Ihres Kindes mit echter Hilfe: aus der App heraus, mit Ihrer eigenen Zahlung auf einer Seite von monobank. Was zusammenkommt, leiten wir selbst an diese guten Zwecke weiter, direkt an die, die Hilfe brauchen, und wir werden die Berichte hier veröffentlichen.',
       updated: 'Stand vom {d}',
       faq: 'Nein. In der App wird nichts für Spenden bezahlt, und ein Kind sieht nie einen Bezahlbildschirm. Wer als Elternteil möchte, gibt auf der Website eigene, echte Hilfe dazu: Bezahlt wird auf einer Seite von monobank, außerhalb der App.',
     },
@@ -160,7 +186,13 @@ export const TEXT = {
     },
     stats: {
       money: 'зібрано', passed: 'передано', report: 'Звіт',
-      close: 'Якщо захочете, підтримайте вибір дитини справжньою допомогою: із застосунку, власною оплатою на сторінці monobank. Зібране ми самі спрямовуємо на ці справи, напряму тим, кому потрібна допомога, і публікуємо звіти тут.',
+      goal: 'Ціль: {g}. Коли цієї цілі буде досягнуто, гроші буде передано.',
+      goalEach: 'Ціль для кожної справи: {g}. Коли цієї цілі буде досягнуто, гроші буде передано.',
+      goalMet: 'Цілі {g} досягнуто. Гроші буде передано, і тут з’явиться звіт.',
+      noReport: 'Ми ще не досягли першої цілі, тому звітів поки немає. Щойно її буде досягнуто, гроші буде передано, а тут з’являться повні звіти про те, на що витрачено гроші.',
+      reportSoon: 'Звіт готується і з’явиться тут.',
+      partners: ['Партнери в спорті', 'Партнер у допомозі тваринам'], later: 'Партнера додамо пізніше.',
+      close: 'Якщо захочете, підтримайте вибір дитини справжньою допомогою: із застосунку, власною оплатою на сторінці monobank. Зібране ми самі спрямовуємо на ці справи, напряму тим, кому потрібна допомога, і публікуватимемо звіти тут.',
       updated: 'Оновлено {d}',
       faq: 'Ні. У застосунку немає оплати пожертв, і дитина не бачить екранів оплати. Хтось із батьків, якщо захоче, додає справжню допомогу від себе на сайті: оплата проходить на сторінці monobank, поза застосунком.',
     },
@@ -206,7 +238,13 @@ export const TEXT = {
     },
     stats: {
       money: 'collecté', passed: 'transmis', report: 'Rapport',
-      close: `Si vous le souhaitez, soutenez le choix de votre enfant par une aide réelle${NB}: depuis l’appli, avec votre propre paiement sur une page de monobank. Ce qui est collecté, nous le dirigeons nous-mêmes vers ces causes, directement à ceux qui ont besoin d’aide, et nous publions les rapports ici.`,
+      goal: `Objectif${NB}: {g}. Dès que cet objectif sera atteint, l’argent sera transmis.`,
+      goalEach: `L’objectif pour chaque cause${NB}: {g}. Dès que cet objectif sera atteint, l’argent sera transmis.`,
+      goalMet: 'L’objectif de {g} est atteint. L’argent sera transmis et le rapport paraîtra ici.',
+      noReport: 'Le premier objectif n’est pas encore atteint, il n’y a donc pas encore de rapport. Dès que cet objectif sera atteint, l’argent sera transmis et des rapports complets sur son utilisation paraîtront ici.',
+      reportSoon: 'Le rapport est en préparation et paraîtra ici.',
+      partners: ['Partenaires pour le sport', 'Partenaire pour l’aide aux animaux'], later: 'Un partenaire sera ajouté plus tard.',
+      close: `Si vous le souhaitez, soutenez le choix de votre enfant par une aide réelle${NB}: depuis l’appli, avec votre propre paiement sur une page de monobank. Ce qui est collecté, nous le dirigeons nous-mêmes vers ces causes, directement à ceux qui ont besoin d’aide, et nous publierons les rapports ici.`,
       updated: 'Mis à jour le {d}',
       faq: `Non. Rien n’est payé pour des dons dans l’appli, et un enfant ne voit jamais d’écran de paiement. Un parent qui le souhaite ajoute une aide réelle de sa part sur le site${NB}: le paiement se fait sur une page de monobank, en dehors de l’appli.`,
     },
@@ -252,7 +290,13 @@ export const TEXT = {
     },
     stats: {
       money: 'ما جُمع', passed: 'ما سُلّم', report: 'التقرير',
-      close: 'إن أردتم، ادعموا اختيار طفلكم بمساعدة حقيقية: من التطبيق، بدفعة منكم على صفحة monobank. وما يُجمع نوجّهه بأنفسنا إلى هذه المجالات، مباشرة إلى من يحتاج إلى المساعدة، وننشر التقارير هنا.',
+      goal: 'الهدف: {g}. وعند بلوغ هذا الهدف ستُسلَّم الأموال.',
+      goalEach: 'الهدف لكل مجال: {g}. وعند بلوغ هذا الهدف ستُسلَّم الأموال.',
+      goalMet: 'تم بلوغ الهدف: {g}. ستُسلَّم الأموال، وسيظهر التقرير هنا.',
+      noReport: 'لم نبلغ الهدف الأول بعد، لذلك لا توجد تقارير حتى الآن. وفور بلوغه ستُسلَّم الأموال، وستظهر هنا تقارير كاملة توضح أوجه إنفاق هذه الأموال.',
+      reportSoon: 'التقرير قيد الإعداد وسيظهر هنا.',
+      partners: ['شركاؤنا في الرياضة', 'شريكنا في مساعدة الحيوانات'], later: 'سيُضاف شريك لاحقًا.',
+      close: 'إن أردتم، ادعموا اختيار طفلكم بمساعدة حقيقية: من التطبيق، بدفعة منكم على صفحة monobank. وما يُجمع نوجّهه بأنفسنا إلى هذه المجالات، مباشرة إلى من يحتاج إلى المساعدة، وسننشر التقارير هنا.',
       updated: 'آخر تحديث: {d}',
       faq: 'لا. لا تُدفع أي تبرعات داخل التطبيق، ولا يرى الطفل شاشة دفع أبدًا. ويمكن لأحد الوالدين، عند الرغبة، إضافة مساعدة حقيقية من عنده على الموقع: يتم الدفع على صفحة monobank، خارج التطبيق.',
     },
@@ -298,7 +342,13 @@ export const TEXT = {
     },
     stats: {
       money: 'собрано', passed: 'передано', report: 'Отчёт',
-      close: 'Если захотите, поддержите выбор ребёнка настоящей помощью: из приложения, своей оплатой на странице monobank. Собранное мы сами направляем на эти дела, напрямую тем, кому нужна помощь, и публикуем отчёты здесь.',
+      goal: 'Цель: {g}. При достижении этой цели деньги будут переданы.',
+      goalEach: 'Цель для каждого дела: {g}. При достижении этой цели деньги будут переданы.',
+      goalMet: 'Цель {g} достигнута. Деньги будут переданы, и здесь появится отчёт.',
+      noReport: 'Мы пока не достигли первой цели, поэтому отчётов ещё нет. Как только она будет достигнута, деньги будут переданы, а здесь появятся полные отчёты о том, на что потрачены деньги.',
+      reportSoon: 'Отчёт готовится и появится здесь.',
+      partners: ['Партнёры по спорту', 'Партнёр по помощи животным'], later: 'Партнёр будет добавлен позже.',
+      close: 'Если захотите, поддержите выбор ребёнка настоящей помощью: из приложения, своей оплатой на странице monobank. Собранное мы сами направляем на эти дела, напрямую тем, кому нужна помощь, и будем публиковать отчёты здесь.',
       updated: 'Обновлено {d}',
       faq: 'Нет. В приложении нет оплаты пожертвований, и ребёнок не видит экранов оплаты. Родитель, если захочет, добавляет настоящую помощь от себя на сайте: оплата проходит на странице monobank, вне приложения.',
     },
@@ -359,7 +409,7 @@ export const CSS = `
 .ms .small+.small{margin-top:6px}
 .ms-close{margin-top:14px;color:var(--cm-body);font-size:14px;line-height:1.45;max-width:46em;text-wrap:pretty}
 .ms-causes{display:grid;gap:10px;margin-top:18px}
-.ms-cause{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:start;padding:14px 16px}
+.ms-cause{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:start;align-content:start;padding:14px 16px}
 .ms-cause h3{font-size:17px;line-height:1.2;letter-spacing:-.015em;font-weight:700;text-wrap:balance}
 .ms-cause p{margin-top:4px;color:var(--cm-body);font-size:14.5px;line-height:1.4;text-wrap:pretty}
 .ms-sum{grid-column:1 / -1;display:grid;gap:7px;margin-top:12px}
@@ -367,14 +417,32 @@ export const CSS = `
 .ms-got{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .ms-got span{color:var(--cm-body);font-size:14.5px;line-height:1.3}
 .ms-got b{flex:none;font-size:16px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ms-got a{display:inline-block;margin:-13px 0;padding:13px 4px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ms-got{flex-wrap:wrap;row-gap:2px}
+.ms-got .ms-left2{font-size:13.5px;color:var(--cm-text);font-variant-numeric:tabular-nums}
+.ms-got .ms-sum1{display:inline-flex;align-items:baseline;gap:8px}
+.ms-got .ms-sum1 b{color:var(--cm-text)}
+.ms-cause .ms-goal{margin:0;color:var(--cm-gray);font-size:12.5px;line-height:1.35}
+.ms-foot{grid-column:1 / -1;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.ms-cause .ms-who{margin:0 0 8px;font-size:13.5px;color:var(--cm-body)}
+.ms-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ms-acts .ms-later{flex:1 1 0;min-width:9em;color:var(--cm-body);font-size:13.5px;line-height:1.35}
+.ms-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:var(--cm-text);font:inherit;font-size:14px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.ms-btn:hover{background:rgba(255,255,255,.13)}
+.ms-btn.ig:before{content:"";flex:none;width:17px;height:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='5.5'/%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Ccircle cx='17.2' cy='6.8' r='.7' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
+.ms-btn.rep{background:transparent;margin-inline-start:auto}
+.ms-btn[aria-expanded]:after{content:"";width:7px;height:7px;margin:-3px 1px 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.ms-btn[aria-expanded=true]:after{transform:rotate(225deg);margin-top:4px}
+.ms-cause .ms-rep{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);font-size:13.5px;line-height:1.45}
+.ms-cause .ms-rep[hidden]{display:none}
 .ms-track{display:block;height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
 .ms-track i{display:block;height:100%;border-radius:inherit;transform-origin:left center}
 .rv.in .ms-track i{animation:ms-grow .9s cubic-bezier(.2,.7,.2,1) .15s both}
 @keyframes ms-grow{from{transform:scaleX(0)}}
+.rv.in .ms-track.to-goal i{animation-name:ms-shrink}
+@keyframes ms-shrink{from{width:100%}}
 [dir=rtl] .ms-track i{transform-origin:right center}
 html:lang(ar) .ms-card b,html:lang(ar) .ms-t b{line-height:1.4}
-@media (prefers-reduced-motion:reduce){.rv.in .ms-track i{animation:none}}
+@media (prefers-reduced-motion:reduce){.rv.in .ms-track i,.rv.in .ms-track.to-goal i{animation:none}.ms-btn[aria-expanded]:after{transition:none}}
 .ms-upd{margin-top:10px;color:var(--cm-gray);font-size:13px}
 .ms-upd:empty{display:none}
 @media (min-width:760px){
@@ -457,35 +525,58 @@ export function blocks({ el, rv, coin, svg, vars, lang, live = false, page = 'ho
 
   // The giving share: the four causes, one card each (icon, name, one line). With the exchange out the block
   // asks the server once; as soon as it answers (zeros too), every card gets
-  // «collected $…» (with a goal: «$186.50 of $500»), a bar in the cause's colour (js/give-bars.js: the cause's
-  // part of all the money, or of its goal) and, where the owner entered it, «passed on» with its report; one
-  // date goes under the cards. No answer: the cards stay as they are, with no number, no bar, no date and no
-  // error line.
+  // «collected $…» and what is left to the goal, a bar in the cause's colour (js/give-bars.js: what is left to
+  // the goal), the goal in small print and, where the owner entered it, «passed on»; one date goes under the
+  // cards. Under a line, the partners (named without the server too) and, beside them, «Report»: a link once the
+  // owner entered one, else a button that opens the reason why there is none yet. No answer: no number, no bar,
+  // no goal, no report button (what it says depends on the money), no date and no error line.
   const cells = M.give.causes.map(([t, d], i) => {
     const sum = el('div', { cls: 'ms-sum' });
-    return { sum, card: el('div', { cls: 'ms-cause glass' },
+    const partners = PARTNERS[CAUSE_IDS[i]];
+    const who = partners.length
+      ? partners.map(([name, href]) => el('a', { cls: 'ms-btn ig', href, target: '_blank', rel: 'noopener noreferrer', dir: 'ltr', 'aria-label': name + ' (Instagram)' }, name))
+      : [el('span', { cls: 'ms-later' }, M.stats.later)];
+    const acts = el('div', { cls: 'ms-acts' }, who);
+    const why = el('div', { cls: 'ms-why' });
+    const foot = on && el('div', { cls: 'ms-foot' }, partners.length ? el('p', { cls: 'ms-who' }, M.stats.partners[i]) : null, acts, why);
+    return { sum, who, acts, why, card: el('div', { cls: 'ms-cause glass' },
       el('span', { cls: 'ms-ico', 'aria-hidden': 'true' }, CAUSE_ICONS[i]),
       el('div', {}, el('h3', {}, t), el('p', {}, d)),
-      sum) };
+      sum, foot) };
   });
+  // «Report»: the owner's link, or a button that opens and closes one line under it.
+  const reportOf = (r, b, i) => {
+    if (r.reportUrl) return [el('a', { cls: 'ms-btn rep', href: r.reportUrl, rel: 'noopener' }, M.stats.report)];
+    const id = 'ms-rep-' + CAUSE_IDS[i];
+    const line = el('p', { cls: 'ms-rep', id, hidden: '' }, r.passedCents || b.left === 0 ? M.stats.reportSoon : M.stats.noReport);
+    const btn = el('button', { cls: 'ms-btn rep', type: 'button', 'aria-expanded': 'false', 'aria-controls': id, onclick: () => {
+      line.hidden = !line.hidden;
+      btn.setAttribute('aria-expanded', String(!line.hidden));
+    } }, M.stats.report);
+    return [btn, line];
+  };
   const upd = el('p', { cls: 'ms-upd' });
   const load = on && (loadStats || api.publicStats);
   if (load) Promise.resolve().then(load).then((data) => {
     const rows = statRows(data);
     // Owner 18.12.2026: «почему там нет полосы… у каждого направления сколько собрано»: the sums and the bars
-    // show as soon as the server answers, «$0» with an empty track too. No answer: no rows.
+    // show as soon as the server answers, «$0» with a full bar too. No answer: no rows.
     if (!rows) return;
     const title = (c) => M.give.causes[CAUSE_IDS.indexOf(c)][0];
-    const bs = bars(Object.fromEntries(rows.map((r) => [r.id, r.receivedCents])), lang, title, goals || goalsFor(api.demo));
+    const by = (k) => Object.fromEntries(rows.map((r) => [r.id, r[k]]));
+    const bs = bars(by('receivedCents'), lang, title, goals || goalsFor(api.demo), by('passedCents'));
     rows.forEach((r, i) => {
       const b = bs[r.id];
-      const report = r.reportUrl && el('a', { href: r.reportUrl, rel: 'noopener' }, M.stats.report);
+      const goal = b.goal && (b.left === 0 ? M.stats.goalMet : M.stats.goal).replace('{g}', usd(b.goal, lang));
       cells[i].sum.replaceChildren(...[
-        el('div', { cls: 'ms-got' }, el('span', {}, M.stats.money), el('b', {}, b.text)),
-        el('span', { cls: 'ms-track', ...barAttrs(b) }, el('i', { style: fillStyle(b) })),
-        r.passedCents ? el('div', { cls: 'ms-got' }, el('span', {}, M.stats.passed, report && [' · ', report]), el('b', {}, usd(r.passedCents, lang)))
-          : report && el('div', { cls: 'ms-got' }, el('span', {}, report)),
+        el('div', { cls: 'ms-got' }, el('span', { cls: 'ms-sum1' }, M.stats.money, el('b', {}, b.sum ?? b.text)), b.togo && el('span', { cls: 'ms-left2' }, b.togo)),
+        el('span', { cls: 'ms-track' + (b.goal ? ' to-goal' : ''), ...barAttrs(b) }, el('i', { style: fillStyle(b) })),
+        goal && el('p', { cls: 'ms-goal' }, goal),
+        r.passedCents ? el('div', { cls: 'ms-got' }, el('span', {}, M.stats.passed), el('b', {}, usd(r.passedCents, lang))) : null,
       ].filter(Boolean));
+      const [btn, ...line] = reportOf(r, b, i);
+      cells[i].acts.replaceChildren(...cells[i].who, btn);
+      cells[i].why.replaceChildren(...line);
     });
     const date = statDate(data.updatedAt);
     if (date) upd.replaceChildren(M.stats.updated.replace('{d}', date));

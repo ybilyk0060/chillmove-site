@@ -169,30 +169,39 @@ const sumLine = (n, sum, c) => [el('span', { class: 'n' }, coin(), T.chiliki(n))
 function causesView() {
   const any = CAUSES.some((c) => left(c) > 0);
   const can = CAUSES.some(open);
-  // The bars (js/give-bars.js): each cause's part of all the money collected, or of its goal once there is one.
-  const bs = collected && bars(Object.fromEntries(CAUSES.map((c) => [c, collected[c].receivedCents])), lang, causeTitle, goalsFor(api.demo));
+  // The bars (js/give-bars.js): what is left to each cause's goal (owner 30.12.2026).
+  const by = (k) => Object.fromEntries(CAUSES.map((c) => [c, collected[c][k]]));
+  const bs = collected && bars(by('receivedCents'), lang, causeTitle, goalsFor(api.demo), by('passedCents'));
+  // Once a sum has been passed on it stands in the row too: what is left belongs to the next goal, and without it
+  // «$1,300 collected, $700 to go» would not add up.
+  const handed = (c) => (collected[c].passedCents > 0 ? ' · ' + (MISSION[lang] || MISSION.en).stats.passed + ' ' + usd(collected[c].passedCents, lang) : '');
   const still = drawn;
   drawn ||= !!bs;
   const list = el('div', { class: 'causes' }, CAUSES.map((c) => {
     const n = left(c);
     // Under the name: how much has been collected for this cause by everybody («$0» while it is nothing; with a
-    // goal «$186.50 из $500»), and the bar. Inside a button the bar is only drawn: the button's name already
+    // goal «$1 · до цели осталось $999»), and the bar. Inside a button the bar is only drawn: the button's name already
     // says the cause and the sum.
-    const bar = bs && el('span', { class: 'bar' + (still ? ' still' : ''), ...barAttrs(bs[c], can) }, el('i', { style: fillStyle(bs[c]) }));
+    const bar = bs && el('span', { class: 'bar' + (bs[c].goal ? ' to-goal' : '') + (still ? ' still' : ''), ...barAttrs(bs[c], can) }, el('i', { style: fillStyle(bs[c]) }));
     const inside = [el('span', { class: 'ico', 'aria-hidden': 'true' }, ICONS[c]),
-      el('b', {}, causeTitle(c), bs && el('small', {}, T.list.collected(bs[c].text)), bar),
+      el('b', {}, causeTitle(c), bs && el('small', {}, T.list.collected(bs[c].text) + handed(c)), bar),
       el('span', { class: 'n', 'aria-label': T.chiliki(n) }, coin(), fmtInt(n, lang))];
     return can
       ? el('button', { class: 'cause', type: 'button', disabled: !open(c), 'aria-pressed': String(S.cause === c), onclick: () => choose(c) }, inside)
       : el('div', { class: 'cause' + (n === 0 ? ' zero' : '') }, inside);
   }));
+  // In small print: the goal, and that the money is passed on when it is reached (every goal is the same sum).
+  const goal = bs && bs[CAUSES[0]].goal;
+  const each = (MISSION[lang] || MISSION.en).stats.goalEach; // not there while a browser still holds an older mission.js
+  const note = goal && each && CAUSES.every((c) => bs[c].goal === goal) && el('p', { class: 'fine', id: 'goal' }, each.replace('{g}', usd(goal, lang)));
   const pick = can && S.cause && open(S.cause) && pickView();
   const single = CAUSES.filter(open).length === 1;
-  if (pick && single) return [pick, el('h2', {}, T.list.h), list];
+  if (pick && single) return [pick, el('h2', {}, T.list.h), list, note];
   return [
     el('h2', {}, T.list.h),
     !any ? el('p', { class: 'lead' }, T.list.none) : can ? el('p', { class: 'lead' }, T.list.lead) : null,
     list,
+    note,
     any && !can && el('p', { class: 'note' }, T.err.notReady),
     pick,
   ];
