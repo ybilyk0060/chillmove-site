@@ -99,7 +99,8 @@ export default {
       'Le soir : l’horaire « Nuit » ferme les applis choisies à l’heure que vous fixez, jusqu’au matin.',
       'Le week-end : vous fixez le temps de base séparément pour chaque jour de la semaine.',
     ],
-    rMorning: 'Le matin : la « Routine du matin » rappelle l’eau, les dents et quelques exercices. Vous l’activez dans l’appli.', // instead of rHard[0] once 1.0.11 is out (FEATURES.v1011)
+    rMorning: 'Le matin : la « Routine du matin » rappelle le lit à faire, l’eau, les dents et un peu de gym. Vous l’activez dans l’appli.', // instead of rHard[0] once 1.0.11 is out (FEATURES.v1011)
+    rVisit: 'Pas encore d’appareil ? Essayez sur votre téléphone : 10 minutes en tant qu’enfant, avec le héros et la mission du jour.', // instead of rDevice[3] once 1.0.11 is out (FEATURES.v1011)
     rDevice: [
       'Fonctionne sur l’iPhone ou l’iPad de l’enfant (iOS {v} ou plus). Choisissez-y les applis : Apple ne les montre pas ailleurs.',
       'Fonctionne sur le téléphone ou la tablette Android de votre enfant.',

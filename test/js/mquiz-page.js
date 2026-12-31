@@ -221,7 +221,7 @@ function askConsent(done) {
 async function start() {
   const D = lang === 'ru' ? { default: SHARED_RU } : await import(`./i18n/land-${lang}.js`);
   S = D.default;
-  note = FEATURES.v1011 !== true && D.APP_NOTE;
+  note = FEATURES.v1011 !== true && !E.android && D.APP_NOTE; // Google Play has Arabic since 112
   document.title = T.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', T.desc);
   const device = E.ios ? 'ios' : E.android ? 'android' : 'desktop';

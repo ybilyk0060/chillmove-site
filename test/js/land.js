@@ -250,7 +250,7 @@ function result() {
         tile(String(age === 0 ? CHILLIKI.allowanceSmall : CHILLIKI.allowance), Q.tAllow),
         tile((lang === 'ar' ? '\u200e' : '') + '+' + CHILLIKI.perAction, Q.tEarn)),
       el('ul', { class: 'list' }, lines.map((t) => el('li', {}, check(), t))),
-      el('p', { class: 'fine' }, fmt(Q.rDevice[device]), ' ', Q.note, age === 0 && [' ', Q.small])),
+      el('p', { class: 'fine' }, fmt(device === 3 && FEATURES.v1011 === true ? Q.rVisit : Q.rDevice[device]), ' ', Q.note, age === 0 && [' ', Q.small])),
     el('section', { class: 'hero' },
       el('div', { class: 'acts', id: 'acts' }, buttons('result')),
       gift(),
@@ -301,7 +301,7 @@ function askConsent(done) {
 async function start() {
   const D = await import(`./i18n/land-${lang}.js`);
   T = D.default;
-  note = FEATURES.v1011 !== true && D.APP_NOTE;
+  note = FEATURES.v1011 !== true && !E.android && D.APP_NOTE; // Google Play has Arabic since 112
   // Only now: go.html shows its English lines until this moment, and they must not turn round before they are replaced.
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';

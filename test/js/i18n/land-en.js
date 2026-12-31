@@ -97,7 +97,8 @@ export default {
       'Evenings: the “Night” schedule closes the chosen apps at the hour you set, until morning.',
       'Weekends: you set main time separately for each day of the week.',
     ],
-    rMorning: 'Mornings: the “Morning routine” reminds your child of water, teeth and short exercises. You switch it on in the app.', // instead of rHard[0] once 1.0.11 is out (FEATURES.v1011)
+    rMorning: 'Mornings: the “Morning routine” reminds your child to make the bed, drink water, brush teeth and exercise. You switch it on.', // instead of rHard[0] once 1.0.11 is out (FEATURES.v1011)
+    rVisit: 'No device yet? Try it on your phone: enter as your child for 10 minutes, with the hero and the mission of the day.', // instead of rDevice[3] once 1.0.11 is out (FEATURES.v1011)
     rDevice: [
       'Works on your child’s iPhone or iPad (iOS {v} or later). You pick the apps on it: Apple does not show them to other phones.',
       'Works on your child’s Android phone or tablet.',

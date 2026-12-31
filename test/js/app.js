@@ -301,8 +301,8 @@ function result() {
     el('ul', { class: 'checks plain' }, T.fin.points.map((t) => el('li', {}, t))),
     promo,
     storeButtons(),
-    // The store versions have no Arabic until 1.0.11.
-    lang === 'ar' && FEATURES.v1011 !== true && el('p', { class: 'small' }, APP_NOTE),
+    // The App Store version has no Arabic until 1.0.11.
+    lang === 'ar' && FEATURES.v1011 !== true && !E.android && el('p', { class: 'small' }, APP_NOTE),
     el('p', { class: 'terms' }, fmt(promo ? T.fin.code.terms : T.fin.terms, trialVars)),
     // With the code the line above is the monthly plan with its {codeDays} days: here both plans without the code.
     el('p', { class: 'small' }, fmt((promo ? T.fin.code.plain : T.fin.monthly) + ' ' + T.fin.small, trialVars)),

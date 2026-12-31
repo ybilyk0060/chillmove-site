@@ -5,7 +5,7 @@
 // \u200e (left-to-right mark) stands before a price and before «+10», so that the sign stays on its side of the number.
 // The store versions have no Arabic until 1.0.11 (js/features.js, v1011): said once beside the store buttons.
 // «Usually»: on a phone set to a German-speaking country the app opens in German.
-export const APP_NOTE = 'تصل العربية إلى التطبيق مع الإصدار 1.0.11، وحتى ذلك الحين يُفتح عادةً بالإنجليزية.';
+export const APP_NOTE = 'على Android يتوفر التطبيق بالعربية من الآن. وعلى iPhone تصل العربية مع الإصدار 1.0.11، وحتى ذلك الحين يُفتح التطبيق عادةً بالإنجليزية.';
 
 export default {
   lang: 'ar',
@@ -105,7 +105,8 @@ export default {
       'مساءً: جدول «الليل» يغلق التطبيقات المختارة في الساعة التي تحددونها، حتى الصباح.',
       'في عطلة نهاية الأسبوع: تحددون الوقت الأساسي لكل يوم من أيام الأسبوع على حدة.',
     ],
-    rMorning: 'صباحًا: «روتين الصباح» يذكّر طفلكم بالماء والأسنان وتمارين قصيرة. وأنتم تفعّلونه في التطبيق.', // instead of rHard[0] once 1.0.11 is out (FEATURES.v1011)
+    rMorning: 'صباحًا: «روتين الصباح» يذكّر طفلكم بترتيب السرير والماء والأسنان وتمارين قصيرة. وأنتم تفعّلونه في التطبيق.', // instead of rHard[0] once 1.0.11 is out (FEATURES.v1011)
+    rVisit: 'لا جهاز بعد؟ جرّبوه على هاتفكم: ادخلوا باسم طفلكم لمدة 10 دقائق، مع البطل ومهمة اليوم.', // instead of rDevice[3] once 1.0.11 is out (FEATURES.v1011)
     rDevice: [
       'يعمل على iPhone أو iPad الخاص بطفلكم (iOS {v} أو أحدث). تُختار التطبيقات عليه: لا تعرضها Apple على الهواتف الأخرى.',
       'يعمل على هاتف طفلكم أو جهازه اللوحي بنظام Android.',

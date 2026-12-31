@@ -68,9 +68,10 @@ export const FULL = {
     ]],
     v1011: {
       morning: ['Morning routine', [
-        'First a glass of slightly warm water, then brushing teeth for 2 minutes and light exercises.',
-        'You switch it on. Weekdays and weekends have their own time.',
-        'A morning can bring up to 10 Chilliki. Without Family the exercises count as the one mission of the day that earns them.',
+        'First the bed, then a glass of slightly warm water, 2 minutes of brushing teeth and light exercises.',
+        'You switch it on. Weekdays and weekends have their own time, and the bed step is optional.',
+        'For the bed, the water and the teeth, Chilliki come after your “yes”. When your child has marked them, you get a notification.',
+        'A morning can bring up to 13 Chilliki. Without Family the exercises count as the one mission of the day that earns them.',
       ]],
       pushups: 'Push-ups in three ways: classic, up from the floor or from the knees. All three count.',
       visit: 'You can enter as your child for 10 minutes and see the app through their eyes.',
@@ -131,9 +132,10 @@ export const FULL = {
     ]],
     v1011: {
       morning: ['Morgenroutine', [
-        'Erst ein Glas leicht warmes Wasser, dann 2 Minuten Zähneputzen und leichter Frühsport.',
-        'Sie schalten sie ein. Für Werktage und Wochenende gilt jeweils eine eigene Zeit.',
-        'Ein Morgen bringt bis zu 10 Chilliki. Ohne Family zählt der Frühsport als die eine Mission des Tages, die Chilliki bringt.',
+        'Erst das Bett machen, dann ein Glas leicht warmes Wasser, 2 Minuten Zähneputzen und leichter Frühsport.',
+        'Sie schalten sie ein. Für Werktage und Wochenende gilt jeweils eine eigene Zeit, und das Bett können Sie weglassen.',
+        'Für Bett, Wasser und Zähne gibt es Chilliki erst nach Ihrem „Ja“. Hat Ihr Kind sie abgehakt, bekommen Sie eine Mitteilung.',
+        'Ein Morgen bringt bis zu 13 Chilliki. Ohne Family zählt der Frühsport als die eine Mission des Tages, die Chilliki bringt.',
       ]],
       pushups: 'Liegestütze auf drei Arten: normal, vom Boden hoch oder auf den Knien. Alle drei zählen.',
       visit: 'Sie können für 10 Minuten als Ihr Kind in die App gehen und sie mit seinen Augen sehen.',
@@ -194,9 +196,10 @@ export const FULL = {
     ]],
     v1011: {
       morning: ['Ранкова рутина', [
-        'Спершу склянка трохи теплої води, потім зуби 2 хвилини й легка зарядка.',
-        'Вмикаєте ви, час для буднів і вихідних окремий.',
-        'За ранок можна отримати до 10 чіліків. Без Family зарядка займає ту одну місію дня, яка їх приносить.',
+        'Спершу застелити ліжко, потім склянка трохи теплої води, зуби 2 хвилини й легка зарядка.',
+        'Вмикаєте ви, час для буднів і вихідних окремий. Крок із ліжком можна вимкнути.',
+        'За ліжко, воду й зуби чіліки приходять після вашого «так». Коли дитина позначить зроблене, вам прийде сповіщення.',
+        'За ранок можна отримати до 13 чіліків. Без Family зарядка займає ту одну місію дня, яка їх приносить.',
       ]],
       pushups: 'Віджимання трьома способами: звичайні, підйом із положення лежачи або з колін. Зараховуються всі три.',
       visit: 'Можна на 10 хвилин увійти як дитина й побачити застосунок її очима.',
@@ -257,9 +260,10 @@ export const FULL = {
     ]],
     v1011: {
       morning: ['Routine du matin', [
-        'D’abord un verre d’eau tiède, puis les dents pendant 2 minutes et une gym légère.',
-        'C’est vous qui l’activez, avec une heure pour la semaine et une autre pour le week-end.',
-        'Une matinée peut rapporter jusqu’à 10 Chilliki. Sans Family, la gym compte comme la seule mission du jour qui en rapporte.',
+        'D’abord faire son lit, puis un verre d’eau tiède, les dents pendant 2 minutes et une gym légère.',
+        'C’est vous qui l’activez, avec une heure pour la semaine et une autre pour le week-end. Vous pouvez retirer l’étape du lit.',
+        `Pour le lit, l’eau et les dents, les Chilliki arrivent après votre «${NB}oui${NB}». Quand votre enfant les a cochés, vous recevez une notification.`,
+        'Une matinée peut rapporter jusqu’à 13 Chilliki. Sans Family, la gym compte comme la seule mission du jour qui en rapporte.',
       ]],
       pushups: `Des pompes de trois façons${NB}: classiques, en partant à plat ventre ou sur les genoux. Les trois comptent.`,
       visit: 'Vous pouvez entrer comme votre enfant pendant 10 minutes et voir l’appli avec ses yeux.',
@@ -322,9 +326,10 @@ export const FULL = {
     ]],
     v1011: {
       morning: ['روتين الصباح', [
-        'أولًا كوب ماء دافئ قليلًا، ثم تنظيف الأسنان دقيقتين، ثم تمارين خفيفة.',
-        'أنتم تفعّلونه، ولأيام الأسبوع وقت ولأيام العطلة وقت آخر.',
-        'يمكن كسب ما يصل إلى 10 تشيليكي في الصباح. ومن دون Family تُحسب هذه التمارين مهمة اليوم الوحيدة التي تضيف تشيليكي.',
+        'أولًا ترتيب السرير، ثم كوب ماء دافئ قليلًا، ثم تنظيف الأسنان دقيقتين، ثم تمارين خفيفة.',
+        'أنتم تفعّلونه، ولأيام الأسبوع وقت ولأيام العطلة وقت آخر. ويمكنكم إيقاف خطوة السرير.',
+        'تشيليكي السرير والماء والأسنان تأتي بعد موافقتكم. وعندما يسجّل طفلكم ما أنجزه يصلكم إشعار.',
+        'يمكن كسب ما يصل إلى 13 تشيليكي في الصباح. ومن دون Family تُحسب التمارين مهمة اليوم الوحيدة التي تضيف تشيليكي.',
       ]],
       pushups: 'تمرين الضغط بثلاث طرق: العادي، أو النهوض من الأرض، أو من الركبتين. والطرق الثلاث كلها تُحتسب.',
       visit: 'يمكنكم الدخول باسم طفلكم لمدة 10 دقائق ورؤية التطبيق كما يراه.',
@@ -341,7 +346,7 @@ export const FULL = {
     life: ['«حياة الكبار»', '«حياة الكبار» (من الإصدار 1.0.10)'],
     age: ['من أي عمر؟', 'من عمر 4 سنوات، ويناسب المراهقين أيضًا. يقترح التطبيق التمارين والوقت الأساسي حسب العمر.'],
     langs: ['ما لغات التطبيق والصوت؟',
-      'الأوكرانية والإنجليزية والألمانية والفرنسية. تصل العربية مع الإصدار 1.0.11، وحتى ذلك الحين يُفتح التطبيق عادةً بالإنجليزية. ويمكنكم اختيار لغة أخرى في الإعدادات.',
+      'الأوكرانية والإنجليزية والألمانية والفرنسية. والعربية متوفرة الآن على Android، وتصل إلى iPhone مع الإصدار 1.0.11، وحتى ذلك الحين يُفتح التطبيق عليه عادةً بالإنجليزية. ويمكنكم اختيار لغة أخرى في الإعدادات.',
       'الأوكرانية والإنجليزية والألمانية والفرنسية والعربية. يُفتح التطبيق بلغة الهاتف، ويمكنكم اختيار لغة أخرى في الإعدادات.'],
   },
   ru: {
@@ -385,9 +390,10 @@ export const FULL = {
     ]],
     v1011: {
       morning: ['Утренняя рутина', [
-        'Сначала стакан чуть тёплой воды, потом зубы 2 минуты и лёгкая зарядка.',
-        'Включаете вы, время для будней и выходных своё.',
-        'За утро можно получить до 10 чиликов. Без Family зарядка занимает ту одну миссию дня, которая их приносит.',
+        'Сначала застелить кровать, потом стакан чуть тёплой воды, зубы 2 минуты и лёгкая зарядка.',
+        'Включаете вы, время для будней и выходных своё. Шаг с кроватью можно выключить.',
+        'За кровать, воду и зубы чилики приходят после вашего «да». Когда ребёнок отметит сделанное, вам придёт уведомление.',
+        'За утро можно получить до 13 чиликов. Без Family зарядка занимает ту одну миссию дня, которая их приносит.',
       ]],
       pushups: 'Отжимания тремя способами: обычные, подъём из положения лёжа или с колен. Засчитываются все три.',
       visit: 'Можно на 10 минут войти как ребёнок и увидеть приложение его глазами.',

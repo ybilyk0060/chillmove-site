@@ -96,7 +96,7 @@ export function claimNote({ time, amount, comment }) {
 // ---- the words ----
 // Arabic comes to the app with version 1.0.11 (js/features.js: FEATURES.v1011). Until it is out, a reader of the
 // Arabic page meets English names in the app: this line gives them under the way in the app.
-export const AR_APP_IN_ENGLISH = 'ستصل اللغة العربية إلى التطبيق مع الإصدار 1.0.11. أما الآن فالأسماء فيه بالإنجليزية: «Chilliki → Good deeds → Turn into real help».';
+export const AR_APP_IN_ENGLISH = 'على Android يتوفر التطبيق بالعربية من الآن. وعلى iPhone تصل العربية مع الإصدار 1.0.11، والأسماء فيه حتى ذلك الحين بالإنجليزية: «Chilliki → Good deeds → Turn into real help».';
 
 export const TEXT = {
   en: {

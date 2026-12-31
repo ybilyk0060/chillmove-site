@@ -44,7 +44,7 @@ export const NEW = {
         ['Your child moves in front of the camera', 'The mission of the day or a workout from you: the camera counts reps right on the phone, no video is recorded.'],
         ['And earns Chilliki', 'Chilliki are the app’s own points. They cannot be bought: your child earns them for the mission of the day and for tasks. They ripen by morning, and your child picks the harvest. A weekly allowance comes on top.'],
       ],
-      nums: ['Chilliki a week, no conditions', 'for a mission of the day or a task', 'times a day Chilliki can be earned'],
+      nums: ['Chilliki a week, no conditions', 'for a mission of the day or a task', 'times a day at most, for missions and tasks'],
     },
     choice: {
       h: 'They earned it, they decide what to spend it on',
@@ -94,7 +94,7 @@ export const NEW = {
         ['Ihr Kind bewegt sich vor der Kamera', 'Die Mission des Tages oder ein Training von Ihnen: Die Kamera zählt die Wiederholungen direkt auf dem Handy, ein Video wird nicht aufgezeichnet.'],
         ['Und bekommt Chilliki', 'Chilliki sind die Punkte der App. Kaufen kann man sie nicht: Ihr Kind verdient sie mit der Mission des Tages und mit Aufgaben. Bis zum Morgen reifen sie, und Ihr Kind pflückt die Ernte. Dazu kommt jede Woche ein eigener Vorrat.'],
       ],
-      nums: ['Chilliki pro Woche, ohne Bedingungen', 'für eine Mission des Tages oder eine Aufgabe', 'Mal am Tag lassen sich Chilliki verdienen'],
+      nums: ['Chilliki pro Woche, ohne Bedingungen', 'für eine Mission des Tages oder eine Aufgabe', 'Mal am Tag höchstens, für Missionen und Aufgaben'],
     },
     choice: {
       h: 'Selbst verdient, selbst entschieden',
@@ -144,7 +144,7 @@ export const NEW = {
         ['Дитина рухається перед камерою', 'Місія дня або тренування від вас: камера рахує повтори просто на телефоні, відео не записується.'],
         ['І отримує чіліки', 'Чіліки — це бали застосунку. Купити їх не можна: дитина заробляє їх за місію дня та завдання. До ранку вони дозрівають, і дитина сама збирає врожай. А ще щотижня вона отримує власний запас.'],
       ],
-      nums: ['чіліків на тиждень, без умов', 'за місію дня або завдання', 'рази на день можна заробити чіліки'],
+      nums: ['чіліків на тиждень, без умов', 'за місію дня або завдання', 'рази на день, не більше, за місії та завдання'],
     },
     choice: {
       h: 'Заробила — і сама вирішує, на що витратити',
@@ -194,7 +194,7 @@ export const NEW = {
         ['Votre enfant bouge devant la caméra', `La mission du jour ou un entraînement de votre part${NB}: la caméra compte les répétitions directement sur le téléphone, aucune vidéo n’est enregistrée.`],
         ['Et gagne des Chilliki', `Les Chilliki sont les points de l’appli. Ils ne s’achètent pas${NB}: votre enfant les gagne avec la mission du jour et les tâches. Ils sont mûrs le lendemain matin, et votre enfant cueille sa récolte. Une réserve arrive en plus chaque semaine.`],
       ],
-      nums: ['Chilliki par semaine, sans condition', 'pour une mission du jour ou une tâche', 'fois par jour, on peut gagner des Chilliki'],
+      nums: ['Chilliki par semaine, sans condition', 'pour une mission du jour ou une tâche', 'fois par jour au maximum, pour les missions et les tâches'],
     },
     choice: {
       h: 'Il les a gagnés, il décide à quoi les dépenser',
@@ -244,7 +244,7 @@ export const NEW = {
         ['يتحرك طفلكم أمام الكاميرا', 'مهمة اليوم أو تدريب منكم: تعدّ الكاميرا مرات الأداء على الهاتف مباشرة، ولا يُسجَّل أي فيديو.'],
         ['ويكسب تشيليكي', 'تشيليكي هي نقاط التطبيق. لا يمكن شراؤها: يكسبها طفلكم من مهمة اليوم ومن المهام المنزلية. تنضج في الصباح، ويجمع طفلكم الحصاد بنفسه. ويصله فوق ذلك رصيد كل أسبوع.'],
       ],
-      nums: ['تشيليكي في الأسبوع، بلا شروط', 'مقابل مهمة اليوم أو مهمة منزلية', 'عدد مرات كسب تشيليكي في اليوم'],
+      nums: ['تشيليكي في الأسبوع، بلا شروط', 'مقابل مهمة اليوم أو مهمة منزلية', 'عدد المرات في اليوم على الأكثر، لمهمة اليوم والمهام المنزلية'],
     },
     choice: {
       h: 'من يكسبها يقرر على ماذا ينفقها',
@@ -294,7 +294,7 @@ export const NEW = {
         ['Ребёнок двигается перед камерой', 'Миссия дня или тренировка от вас: камера считает повторы прямо на телефоне, видео не записывается.'],
         ['И получает чилики', 'Чилики — это баллы приложения. Купить их нельзя: ребёнок зарабатывает их за миссию дня и задания. К утру они созревают, и ребёнок сам собирает урожай. А ещё каждую неделю он получает свой запас.'],
       ],
-      nums: ['чиликов в неделю, без условий', 'за миссию дня или задание', 'раза в день можно заработать чилики'],
+      nums: ['чиликов в неделю, без условий', 'за миссию дня или задание', 'раза в день, не больше, за миссии и задания'],
     },
     choice: {
       h: 'Заработал — и сам решает, на что потратить',

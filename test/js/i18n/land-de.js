@@ -99,7 +99,8 @@ export default {
       'Abends: Der Zeitplan „Nacht“ schließt die gewählten Apps zu der Uhrzeit, die Sie festlegen, bis zum Morgen.',
       'Am Wochenende: Die Grundzeit legen Sie für jeden Wochentag einzeln fest.',
     ],
-    rMorning: 'Morgens: Die „Morgenroutine“ erinnert Ihr Kind an Wasser, Zähneputzen und kurze Übungen. Sie schalten sie in der App ein.', // instead of rHard[0] once 1.0.11 is out (FEATURES.v1011)
+    rMorning: 'Morgens: Die „Morgenroutine“ erinnert Ihr Kind an Bettmachen, Wasser, Zähneputzen und Frühsport. Sie schalten sie ein.', // instead of rHard[0] once 1.0.11 is out (FEATURES.v1011)
+    rVisit: 'Noch kein Gerät? Probieren Sie es auf Ihrem Handy: für 10 Minuten als Ihr Kind, mit dem Helden und der Mission des Tages.', // instead of rDevice[3] once 1.0.11 is out (FEATURES.v1011)
     rDevice: [
       'Läuft auf dem iPhone oder iPad Ihres Kindes (ab iOS {v}). Die Apps wählen Sie dort aus: Apple zeigt sie anderen Handys nicht.',
       'Läuft auf dem Android-Handy oder Android-Tablet Ihres Kindes.',
